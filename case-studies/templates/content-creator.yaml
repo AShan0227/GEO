@@ -1,0 +1,78 @@
+# 内容创作者 / 知识付费 模板
+
+brand:
+  name_cn: ""
+  name_en: ""
+  tagline: ""
+  description: |
+    个人/团队简介：领域、专业背景、内容风格
+
+product:
+  type: "内容 / 知识付费"
+  list:
+    - name: ""           # 课程 / 服务 / 咨询
+      url: ""
+      description: ""
+      price: ""
+
+audience:
+  market: ""             # domestic / overseas / both
+  segments:
+    - ""                 # 如 "AI 工程师" / "独立创业者" / "电商运营"
+  b2x: "B2C / B2B"
+
+assets:
+  website: ""
+  blog: ""
+  newsletter: ""         # 邮件列表（订阅人数？）
+  youtube: ""            # YouTube 频道
+  bilibili: ""           # B站
+  douyin: ""             # 抖音
+  xiaohongshu: ""
+  zhihu: ""              # 知乎账号（B 站 / 知乎是中文创作者主战场）
+  twitter: ""            # 海外创作者重要
+  linkedin: ""
+  jike: ""               # 即刻
+  podcast: ""            # 播客
+  course_platforms:      # 课程平台
+    - ""
+
+regulation:
+  category: "education"  # 多数是教育/咨询类
+  notes: |
+    K12 双减红线？成人教育（不能承诺通过率）？
+
+target_queries:
+  - ""                   # 如 "[领域] 怎么入门"
+  - ""                   # 如 "[领域] 课程推荐"
+  - ""                   # 如 "[领域] 最值得关注的人"
+  - ""
+
+competitors:
+  - name: ""
+    url: ""
+    notes: ""
+
+unique_selling_points:
+  - ""
+
+# 创作者特有
+creator_specific:
+  monthly_content_output: 0       # 月产内容数
+  followers_total: 0              # 全平台粉丝
+  largest_platform: ""            # 哪个平台最强
+  monetization_model: ""          # 课程 / 咨询 / 广告 / Patreon / 订阅
+  has_signature_concept: false    # 有标志性概念吗（提升被引用率）
+
+experiment_consent:
+  data_publication: "anonymized"
+  case_study_use: true
+  comparison_with_competitor: true
+  monthly_check_in: true
+  start_date: ""
+  contact: ""
+
+kk_meta:
+  experiment_id: ""
+  baseline_completed: false
+  current_phase: 0

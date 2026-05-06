@@ -1,0 +1,31 @@
+{
+  "_kk_instructions": "Generate from brand.target_queries. Each query becomes a Question. Embed on FAQ page or at bottom of relevant content pages.",
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "{{question_1}}",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "{{answer_1}}"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "{{question_2}}",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "{{answer_2}}"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "{{question_3}}",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "{{answer_3}}"
+      }
+    }
+  ]
+}

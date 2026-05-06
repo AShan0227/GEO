@@ -1,0 +1,85 @@
+# B2B SaaS / 工具品牌模板（种子用户用）
+
+brand:
+  name_cn: ""
+  name_en: ""
+  tagline: ""
+  description: |
+    SaaS / 工具描述：解决什么问题、目标用户、核心功能
+
+product:
+  type: "SaaS / B2B"
+  list:
+    - name: ""           # 产品名
+      url: ""            # 落地页或产品页
+      description: ""
+      pricing: |
+        定价模型（freemium / 月费 / 年费 / 按用量）
+      free_tier: false
+      target_use_case: ""
+
+audience:
+  market: "both"         # 多数 SaaS 跨境
+  segments:
+    - "决策者层级"        # IC / 经理 / VP / CXO
+    - "公司规模"          # 1-10 / 10-100 / 100+
+    - "行业"
+  b2x: "B2B"
+
+assets:
+  website: ""
+  blog: ""
+  documentation: ""
+  github: ""             # 开源 SaaS 还应填这个
+  app_store: ""
+  product_hunt: ""
+  g2: ""                 # G2 评测（B2B SaaS 必备）
+  capterra: ""
+  trustpilot: ""
+  linkedin: ""
+  twitter: ""
+  zhihu_account: ""      # 中国市场 SaaS 还需要
+
+regulation:
+  category: "general"    # 大多数 SaaS 是 general
+  data_handling: |
+    SOC2 / ISO27001 / GDPR compliance status
+
+target_queries:
+  - ""                   # 如 "best [category] tool"
+  - ""                   # 如 "[competitor] alternatives"
+  - ""                   # 如 "how to [task] for [audience]"
+  - ""
+  - ""
+
+competitors:
+  - name: ""
+    url: ""
+    notes: ""
+  - name: ""
+
+unique_selling_points:
+  - ""
+  - ""
+
+# B2B SaaS 特有
+b2b_specific:
+  case_studies_count: 0          # 当前案例数（≥10 才适合 GEO）
+  customer_logos_publishable: 0  # 可公开的客户 logo 数
+  has_api_docs: false            # 有 API 文档（开发者 GEO 加分）
+  has_changelog: false           # 有 changelog（新鲜度信号）
+  blog_posts_count: 0            # 现有博客数
+  monthly_traffic_estimate: 0    # 月流量估算
+
+experiment_consent:
+  data_publication: "anonymized"
+  case_study_use: true
+  comparison_with_competitor: true
+  monthly_check_in: true
+  start_date: ""
+  contact: ""
+
+kk_meta:
+  experiment_id: ""
+  baseline_completed: false
+  current_phase: 0

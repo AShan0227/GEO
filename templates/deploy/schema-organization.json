@@ -1,0 +1,41 @@
+{
+  "_kk_instructions": "Replace all {{...}} placeholders with brand data from output/brand.yaml. Embed in <head> as <script type='application/ld+json'>. Delete _kk_instructions field.",
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "{{brand_name}}",
+  "alternateName": "{{brand_name_alt}}",
+  "url": "{{website_url}}",
+  "logo": "{{logo_url}}",
+  "description": "{{brand_description}}",
+  "foundingDate": "{{founding_date_or_remove}}",
+  "founders": [
+    {
+      "@type": "Person",
+      "name": "{{founder_name}}"
+    }
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "{{street}}",
+    "addressLocality": "{{city}}",
+    "addressRegion": "{{region}}",
+    "postalCode": "{{postal_code}}",
+    "addressCountry": "{{country}}"
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "{{phone}}",
+    "contactType": "customer service",
+    "availableLanguage": ["English", "Chinese"]
+  },
+  "sameAs": [
+    "{{social_url_1}}",
+    "{{social_url_2}}",
+    "{{social_url_3}}"
+  ],
+  "knowsAbout": [
+    "{{category_1}}",
+    "{{category_2}}"
+  ],
+  "slogan": "{{tagline}}"
+}

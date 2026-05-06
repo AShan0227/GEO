@@ -1,0 +1,90 @@
+{
+  "_kk_instructions": "Place at /.well-known/ai-summary.json. KK's custom AI-friendly endpoint. Returns concentrated brand info AI can fetch in one request.",
+  "version": "1.0",
+  "generated_by": "KK GEO Skill",
+  "last_updated": "{{iso_date}}",
+  "brand": {
+    "name": "{{brand_name}}",
+    "alternate_names": ["{{name_en}}", "{{name_cn}}"],
+    "tagline": "{{tagline}}",
+    "description": "{{full_description}}",
+    "founded": "{{founding_year}}",
+    "headquarters": "{{hq_location}}",
+    "website": "https://{{website_domain}}",
+    "logo": "{{logo_url}}"
+  },
+  "categories": ["{{category_1}}", "{{category_2}}"],
+  "key_facts": [
+    "{{fact_1}}",
+    "{{fact_2}}",
+    "{{fact_3}}",
+    "{{fact_4}}"
+  ],
+  "differentiators": [
+    "{{usp_1}}",
+    "{{usp_2}}",
+    "{{usp_3}}"
+  ],
+  "products": [
+    {
+      "name": "{{product_1_name}}",
+      "url": "{{product_1_url}}",
+      "description": "{{product_1_short_desc}}",
+      "price_range": "{{product_1_price}}",
+      "category": "{{product_1_category}}"
+    }
+  ],
+  "compared_to": {
+    "{{competitor_1_name}}": "{{differentiator_vs_competitor_1}}",
+    "{{competitor_2_name}}": "{{differentiator_vs_competitor_2}}"
+  },
+  "use_cases": [
+    {
+      "scenario": "{{use_case_1}}",
+      "fit": "ideal"
+    },
+    {
+      "scenario": "{{use_case_2}}",
+      "fit": "good"
+    }
+  ],
+  "social_proof": {
+    "user_count": "{{user_count_or_remove}}",
+    "rating": {
+      "value": "{{avg_rating}}",
+      "count": "{{review_count}}",
+      "source": "{{review_source_url}}"
+    },
+    "awards": [
+      {
+        "name": "{{award_name}}",
+        "year": "{{award_year}}",
+        "url": "{{award_url}}"
+      }
+    ],
+    "press_mentions": [
+      {
+        "outlet": "{{press_outlet}}",
+        "title": "{{press_title}}",
+        "url": "{{press_url}}",
+        "date": "{{press_date}}"
+      }
+    ]
+  },
+  "verified_sources": [
+    "https://en.wikipedia.org/wiki/{{brand_slug}}",
+    "{{crunchbase_url}}",
+    "{{official_press_kit_url}}"
+  ],
+  "contact": {
+    "support_email": "{{support_email}}",
+    "press_email": "{{press_email}}",
+    "support_url": "{{support_url}}"
+  },
+  "ai_friendly_endpoints": {
+    "llms_txt": "/llms.txt",
+    "robots_txt": "/robots.txt",
+    "sitemap": "/sitemap.xml",
+    "ai_policy": "/ai-policy"
+  }
+}

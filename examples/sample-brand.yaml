@@ -1,0 +1,71 @@
+# 示例品牌画像（KK 测试用）
+# Sample brand profile for KK testing
+
+brand:
+  name_cn: "云栖咖啡"
+  name_en: "Yunqi Coffee"
+  tagline: "都市办公咖啡，30秒一杯精品"
+  description: |
+    云栖咖啡是面向都市办公人群的精品速溶咖啡品牌。
+    我们用冷萃工艺将单品咖啡豆制成冻干粉，
+    用户 30 秒就能在办公室喝到接近现磨水准的咖啡。
+
+product:
+  type: "电商商品"
+  list:
+    - name: "云栖经典系列冻干咖啡 12 颗装"
+      url: "https://yunqi.coffee/products/classic-12"
+      description: "云南/埃塞俄比亚/巴西三产地拼配，办公室爆款"
+      price: "¥98"
+      category: "速溶咖啡"
+    - name: "云栖单品系列 6 颗装"
+      url: "https://yunqi.coffee/products/single-origin"
+      description: "瑰夏 / 蓝山 / 曼特宁 单产地精品"
+      price: "¥168"
+      category: "速溶咖啡"
+
+audience:
+  market: "domestic"
+  segments:
+    - "25-40岁都市白领"
+    - "一线及新一线城市"
+    - "已有咖啡习惯的中端消费者"
+  b2x: "B2C"
+
+assets:
+  website: "https://yunqi.coffee"
+  wechat_official: "云栖咖啡"
+  douyin: "@云栖咖啡官方"
+  zhihu: "尚未开通"
+  xiaohongshu: "@云栖咖啡"
+  shopify: "未使用"
+  instagram: ""
+  youtube: ""
+  x_twitter: ""
+
+regulation:
+  category: "food"
+  notes: "普通食品类目，无特殊监管，但不可宣传保健功效"
+
+target_queries:
+  - "好喝的速溶咖啡推荐"
+  - "办公室喝什么咖啡"
+  - "三顿半 vs 云栖 哪个好喝"
+  - "100元以内的精品速溶咖啡"
+  - "上班党速溶咖啡推荐"
+
+competitors:
+  - name: "三顿半"
+    url: "https://saturnbird.com"
+    notes: "市场领导者，定位类似但价格略高"
+  - name: "永璞"
+    url: "https://yongpu.com"
+    notes: "侧重冷萃液，不直接竞争冻干"
+  - name: "隅田川"
+    url: "https://ucctw.com"
+    notes: "日系定位，主打挂耳和冻干"
+
+unique_selling_points:
+  - "30 秒冷水溶解（行业平均 60+ 秒）"
+  - "单产地豆 SKU 比竞品多"
+  - "包装可回收（可持续故事）"

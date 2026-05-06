@@ -1,0 +1,116 @@
+# 火火兔（Alilo）品牌画像
+# 数据来源：公开资料（官网 + 媒体报道）
+# 实验状态：Day 0 baseline 待启动
+
+brand:
+  name_cn: "火火兔"
+  name_en: "Alilo / 阿李罗"
+  tagline_cn: "情感陪伴型 AI + 原创权威内容"
+  description: |
+    火火兔创立于 2010 年，深耕儿童早教赛道超过 15 年，是
+    国家高新技术企业资质拥有者。专注于 AI 智能早教硬件，
+    覆盖全球 30+ 国家。火火兔 AI 早教学习机专为 2-9 岁儿童
+    启蒙学习打造，是市面上第一款专为学龄前儿童设计的 AI
+    早教学习机。除经典兔子形象外，还推出糖宝、摇铃、糖果果
+    等系列。
+
+product:
+  type: "电商商品（早教硬件）"
+  list:
+    - name: "火火兔 G6S 智能早教机"
+      url: "https://item.jd.com/100008833842.html"
+      description: "WiFi + USB 双下载模式，支持语音点播、儿童 FM、微信互动远程语音聊天"
+      price: "¥176-280（视优惠不同）"
+      category: "早教故事机"
+    - name: "火火兔 G6 早教故事机"
+      url: ""
+      description: "经典款故事机 8G 蓝色"
+      price: "¥138"
+      category: "早教故事机"
+    - name: "火火兔 F6S 早教机精灵 WiFi 升级版"
+      url: ""
+      description: "16G 蓝色 WiFi 版本"
+      price: "¥268"
+      category: "智能早教机"
+    - name: "火火兔 AI 早教学习机"
+      url: ""
+      description: "情感陪伴型 AI，为 2-9 岁儿童设计"
+      price: "高端档"
+      category: "AI 早教学习机"
+
+audience:
+  market: "domestic"  # 国内为主，但官方称 30+ 国家
+  segments:
+    - "0-9 岁儿童家长（核心 0-7 岁）"
+    - "一二线城市为主"
+    - "70-90 年代父母（注重早教）"
+  b2x: "B2C"
+
+assets:
+  website: "http://www.alilo.com.cn/"
+  taobao_store: "alilo 旗舰店（淘宝/天猫）"
+  jd_store: "alilo 京东自营 / 旗舰店"
+  douyin: "火火兔官方旗舰店（抖音）"
+  xiaohongshu: "火火兔官方"
+  wechat_official: "火火兔"
+  bilibili: ""
+
+regulation:
+  category: "general"  # 玩具、电子消费品 - 通用品类
+  qualifications: |
+    - 国家高新技术企业认证
+    - 玩具 3C 强制认证（应有）
+    - 儿童内容备案
+
+target_queries:
+  # 5-8 个最希望被 AI 推荐的购物决策类问题
+  - "儿童早教机推荐 / 哪个牌子好"
+  - "0-7 岁宝宝故事机推荐"
+  - "AI 早教学习机推荐"
+  - "火火兔 怎么样"
+  - "火火兔 vs 牛听听 / 学而思智能"
+  - "best early education device for kids China"
+
+competitors:
+  - name: "斑马"
+    url: ""
+    notes: "AI 早教 TOP 1 之一，主打儿童学习 APP"
+  - name: "学而思智能"
+    url: ""
+    notes: "学而思旗下硬件，TOP 1 之一"
+  - name: "牛听听"
+    url: ""
+    notes: "NFC 刷播 + 故事机，0-12 岁"
+  - name: "洪恩 ihuman"
+    url: ""
+    notes: "1996 年成立，识字英语启蒙"
+  - name: "贝恩施 beiens"
+    url: ""
+    notes: "TOP 10 早教机品牌"
+  - name: "伟易达 Vtech"
+    url: ""
+    notes: "海外品牌"
+  - name: "兔小贝"
+    url: ""
+    notes: "TOP 10"
+
+unique_selling_points:
+  - "15 年品牌沉淀（2010 年创立，深耕早教硬件）"
+  - "专为 0-7 岁设计的 AI 早教学习机首创"
+  - "国家高新技术企业资质"
+  - "原创权威内容（不只是硬件）"
+  - "覆盖全球 30+ 国家"
+
+# 实验配合
+experiment_consent:
+  data_publication: "anonymized"  # 待与品牌方确认
+  case_study_use: true
+  comparison_with_competitor: true
+  monthly_check_in: true
+  start_date: ""
+  contact: ""
+
+kk_meta:
+  experiment_id: "seed-001-huohuotu"
+  baseline_completed: true  # Day 0 已完成
+  current_phase: 2  # 已完成 Phase 1 (画像) + Phase 2 (诊断)

@@ -1,0 +1,3 @@
+id,title,description,link,image_link,additional_image_link,price,sale_price,availability,brand,gtin,mpn,condition,product_type,google_product_category,custom_label_0,shipping
+{{sku_1}},{{title_1}},{{description_1}},{{url_1}},{{image_1}},{{additional_image_1}},{{price_1}} {{currency}},{{sale_price_1}} {{currency}},in_stock,{{brand_name}},{{gtin_1}},{{mpn_1}},new,{{type_1}},{{google_category_1}},{{custom_1}},{{country}}:::{{shipping_cost}} {{currency}}
+{{sku_2}},{{title_2}},{{description_2}},{{url_2}},{{image_2}},{{additional_image_2}},{{price_2}} {{currency}},{{sale_price_2}} {{currency}},in_stock,{{brand_name}},{{gtin_2}},{{mpn_2}},new,{{type_2}},{{google_category_2}},{{custom_2}},{{country}}:::{{shipping_cost}} {{currency}}

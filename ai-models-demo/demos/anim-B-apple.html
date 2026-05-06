@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>B · Apple Keynote · AI 三国杀（Animation）</title>
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: #111;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui,
+                 'PingFang SC', 'Helvetica Neue', sans-serif;
+  }
+  /* 衬线中文 display 用 system 自带：苹方 / Songti / PingFang */
+  .serif-cn {
+    font-family: 'Songti SC', 'STSong', 'Noto Serif SC', 'PingFang SC', serif;
+  }
+</style>
+
+<script crossorigin src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script crossorigin src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+
+</head>
+<body>
+<div id="root"></div>
+
+<script id="anim-source" type="text/jsx-source">
+const { useState, useEffect, useRef, createContext, useContext } = React;
+
+const Easing = {
+  linear: t => t,
+  easeIn:  t => t * t,
+  easeOut: t => 1 - (1 - t) * (1 - t),
+  easeInOut: t => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2,
+  expoOut: t => t === 1 ? 1 : 1 - Math.pow(2, -10 * t),
+};
+
+function interpolate(t, input, output, easing) {
+  const [a, b] = input;
+  const [oa, ob] = output;
+  if (t <= a) return oa;
+  if (t >= b) return ob;
+  let p = (t - a) / (b - a);
+  if (easing) p = easing(p);
+  return oa + (ob - oa) * p;
+}
+
+const TimeContext = createContext({ time: 0, duration: 10 });
+function useTime() { return useContext(TimeContext).time; }
+
+function Stage({ duration = 10, width = 1080, height = 1920, bgColor = '#000', children }) {
+  const [time, setTime] = useState(0);
+  const [scale, setScale] = useState(1);
+
+  useEffect(() => {
+    function updateScale() {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      setScale(Math.min(vw / width, vh / height));
+    }
+    updateScale();
+    window.addEventListener('resize', updateScale);
+    return () => window.removeEventListener('resize', updateScale);
+  }, [width, height]);
+
+  useEffect(() => {
+    let raf;
+    let last = null;
+    let cancelled = false;
+
+    function tick(now) {
+      if (cancelled) return;
+      if (last === null) {
+        last = now;
+        if (typeof window !== 'undefined') window.__ready = true;
+      }
+      const dt = (now - last) / 1000;
+      last = now;
+      setTime(prev => {
+        const next = prev + dt;
+        if (next >= duration) {
+          return (typeof window !== 'undefined' && window.__recording)
+            ? duration - 0.001
+            : 0;
+        }
+        return next;
+      });
+      raf = requestAnimationFrame(tick);
+    }
+
+    const start = () => {
+      if (cancelled) return;
+      raf = requestAnimationFrame(tick);
+    };
+    if (typeof document !== 'undefined' && document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(start);
+    } else {
+      start();
+    }
+
+    window.__seek = (t) => { last = null; setTime(Math.max(0, Math.min(duration, t))); };
+
+    return () => { cancelled = true; cancelAnimationFrame(raf); };
+  }, [duration]);
+
+  return (
+    <TimeContext.Provider value={{ time, duration }}>
+      <div style={{ position: 'fixed', inset: 0, background: '#111', overflow: 'hidden' }}>
+        <div style={{
+          position: 'absolute',
+          top: '50%', left: '50%',
+          width, height,
+          background: bgColor,
+          overflow: 'hidden',
+          transform: `translate(-50%, -50%) scale(${scale})`,
+          transformOrigin: 'center center',
+        }}>
+          {children}
+        </div>
+      </div>
+    </TimeContext.Provider>
+  );
+}
+
+function GlowBackground() {
+  const t = useTime();
+  const ramp = interpolate(t, [0, 2.5], [0, 1], Easing.expoOut);
+  const dim = interpolate(t, [8.0, 10.0], [1, 0.85], Easing.easeOut);
+  const k = ramp * dim;
+  return (
+    <div style={{
+      position: 'absolute', inset: 0,
+      background: `
+        radial-gradient(circle 540px at 25% 32%, rgba(16, 163, 127, ${0.55 * k}) 0%, transparent 65%),
+        radial-gradient(circle 580px at 75% 42%, rgba(204, 120, 92, ${0.62 * k}) 0%, transparent 65%),
+        radial-gradient(circle 700px at 50% 72%, rgba(155, 114, 203, ${0.55 * k}) 0%, transparent 70%),
+        radial-gradient(ellipse 1200px 800px at 50% 50%, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.85) 100%)
+      `,
+      filter: 'blur(50px)',
+    }} />
+  );
+}
+
+function Stars() {
+  return (
+    <div style={{
+      position: 'absolute', inset: 0,
+      backgroundImage: `
+        radial-gradient(rgba(255,255,255,0.55) 1.2px, transparent 1.2px),
+        radial-gradient(rgba(255,255,255,0.3) 0.7px, transparent 0.7px)
+      `,
+      backgroundSize: '80px 80px, 38px 38px',
+      backgroundPosition: '30px 30px, 0 0',
+      opacity: 0.25,
+      mixBlendMode: 'screen',
+      pointerEvents: 'none',
+    }} />
+  );
+}
+
+function TopMeta() {
+  const t = useTime();
+  const op = interpolate(t, [0.4, 1.5], [0, 0.62], Easing.easeOut);
+  return (
+    <div style={{
+      position: 'absolute', top: 110, left: 0, right: 0,
+      textAlign: 'center',
+      fontSize: 14,
+      letterSpacing: '0.55em',
+      color: '#fff',
+      textTransform: 'uppercase',
+      textIndent: '0.55em',
+      opacity: op,
+      fontWeight: 300,
+    }}>
+      2026 · APRIL <span style={{ color: 'rgba(255,255,255,0.45)', margin: '0 16px' }}>●</span> AI Flagship Keynote
+    </div>
+  );
+}
+
+function PreTitle() {
+  const t = useTime();
+  const op = interpolate(t, [1.5, 3.0], [0, 0.62], Easing.expoOut);
+  const y = interpolate(t, [1.5, 3.0], [30, 0], Easing.expoOut);
+  const dimOnHero = interpolate(t, [3.5, 4.5], [1, 0.65], Easing.easeOut);
+  return (
+    <div style={{
+      position: 'absolute', top: 540, left: 0, right: 0,
+      textAlign: 'center',
+      fontSize: 22,
+      letterSpacing: '0.55em',
+      color: '#fff',
+      textTransform: 'uppercase',
+      textIndent: '0.55em',
+      opacity: op * dimOnHero,
+      fontWeight: 300,
+      transform: `translateY(${y}px)`,
+    }}>
+      14 天 · 三家 · 三个旗舰
+    </div>
+  );
+}
+
+function HeroTitle() {
+  const t = useTime();
+  const op = interpolate(t, [3.0, 4.0], [0, 1], Easing.easeOut);
+  const scale = interpolate(t, [3.0, 4.5], [0.84, 1.0], Easing.expoOut);
+  const fadeEnd = interpolate(t, [9.0, 10.0], [1, 0.85], Easing.easeOut);
+
+  return (
+    <div className="serif-cn" style={{
+      position: 'absolute', top: 720, left: 0, right: 0,
+      textAlign: 'center',
+      transform: `scale(${scale})`,
+      transformOrigin: 'center center',
+      opacity: op * fadeEnd,
+    }}>
+      <h1 style={{
+        fontSize: 280,
+        fontWeight: 200,
+        lineHeight: 0.88,
+        letterSpacing: '0.12em',
+        textIndent: '0.12em',
+        color: 'transparent',
+        backgroundImage: 'linear-gradient(180deg, #ffffff 0%, #ffffff 55%, rgba(255,255,255,0.55) 100%)',
+        WebkitBackgroundClip: 'text',
+        backgroundClip: 'text',
+        margin: 0,
+      }}>
+        对
+        <span style={{
+          display: 'inline-block',
+          width: 18, height: 18,
+          background: 'rgba(255,255,255,0.55)',
+          borderRadius: '50%',
+          margin: '0 0.18em',
+          transform: 'translateY(-90px)',
+          verticalAlign: 'middle',
+        }} />
+        <span style={{ fontWeight: 900 }}>决</span>
+      </h1>
+    </div>
+  );
+}
+
+function Subtitle() {
+  const t = useTime();
+  const op = interpolate(t, [4.5, 5.8], [0, 0.92], Easing.easeOut);
+  return (
+    <div style={{
+      position: 'absolute', top: 1130, left: 0, right: 0,
+      textAlign: 'center',
+      opacity: op,
+    }}>
+      <div style={{
+        fontSize: 32,
+        fontWeight: 300,
+        color: '#fff',
+        letterSpacing: '0.05em',
+        lineHeight: 1.4,
+      }}>
+        OpenAI · Anthropic · Google
+      </div>
+      <div style={{
+        fontSize: 18,
+        color: 'rgba(255,255,255,0.55)',
+        letterSpacing: '0.32em',
+        textIndent: '0.32em',
+        marginTop: 14,
+        textTransform: 'uppercase',
+      }}>
+        谁才是真正的 SOTA
+      </div>
+    </div>
+  );
+}
+
+function Logo({ t, start, src, size, invert, glowColor }) {
+  const op = interpolate(t, [start, start + 0.7], [0, 1], Easing.expoOut);
+  const y = interpolate(t, [start, start + 0.7], [50, 0], Easing.expoOut);
+  const elapsed = Math.max(0, t - start);
+  const pulse = 0.65 + 0.35 * (Math.sin((elapsed / 2) * Math.PI * 2) * 0.5 + 0.5);
+
+  return (
+    <div style={{
+      position: 'relative',
+      width: 180, height: 110,
+      display: 'flex', alignItems: 'center', justifyContent: 'center',
+      opacity: op,
+      transform: `translateY(${y}px)`,
+    }}>
+      <div style={{
+        position: 'absolute', inset: -50,
+        background: glowColor,
+        borderRadius: '50%',
+        filter: 'blur(40px)',
+        opacity: pulse * op,
+        zIndex: 0,
+        pointerEvents: 'none',
+      }} />
+      <img src={src} style={{
+        height: size,
+        filter: invert ? 'brightness(0) invert(1)' : 'none',
+        position: 'relative',
+        zIndex: 1,
+        userSelect: 'none',
+        pointerEvents: 'none',
+      }} />
+    </div>
+  );
+}
+
+function LogoRow() {
+  const t = useTime();
+  return (
+    <div style={{
+      position: 'absolute', top: 1340, left: 0, right: 0,
+      display: 'flex', justifyContent: 'center', alignItems: 'center',
+      gap: 90,
+    }}>
+      <Logo t={t} start={6.0}
+        src="../assets/openai-brand/logo-symbol.svg"
+        size={68} invert={true}
+        glowColor="rgba(16, 163, 127, 0.85)" />
+      <Logo t={t} start={6.4}
+        src="../assets/anthropic-brand/logo-symbol.svg"
+        size={68} invert={false}
+        glowColor="rgba(204, 120, 92, 0.95)" />
+      <Logo t={t} start={6.8}
+        src="../assets/google-brand/logo-symbol.svg"
+        size={56} invert={false}
+        glowColor="rgba(155, 114, 203, 0.85)" />
+    </div>
+  );
+}
+
+function BottomCTA() {
+  const t = useTime();
+  const op = interpolate(t, [8.0, 9.0], [0, 1], Easing.expoOut);
+  const y = interpolate(t, [8.0, 9.0], [20, 0], Easing.expoOut);
+  return (
+    <div style={{
+      position: 'absolute', bottom: 110, left: 0, right: 0,
+      textAlign: 'center',
+      opacity: op,
+      transform: `translateY(${y}px)`,
+    }}>
+      <div style={{
+        fontSize: 36,
+        fontWeight: 300,
+        color: 'rgba(255,255,255,0.92)',
+        letterSpacing: '0.06em',
+        marginBottom: 12,
+      }}>本期视频 · 横评全集</div>
+      <div style={{
+        fontSize: 16,
+        color: 'rgba(255,255,255,0.45)',
+        letterSpacing: '0.32em',
+        textIndent: '0.32em',
+        textTransform: 'uppercase',
+      }}>04.30 · Coming Up Next</div>
+    </div>
+  );
+}
+
+function Watermark() {
+  return (
+    <div style={{
+      position: 'absolute', bottom: 28, right: 36,
+      fontSize: 10,
+      letterSpacing: '0.18em',
+      color: 'rgba(255,255,255,0.4)',
+      fontFamily: 'ui-monospace, monospace',
+      zIndex: 100,
+      pointerEvents: 'none',
+    }}>
+      Created by Huashu-Design
+    </div>
+  );
+}
+
+function Scene() {
+  return (
+    <Stage duration={10} width={1080} height={1920} bgColor="#000">
+      <GlowBackground />
+      <Stars />
+      <TopMeta />
+      <PreTitle />
+      <HeroTitle />
+      <Subtitle />
+      <LogoRow />
+      <BottomCTA />
+      <Watermark />
+    </Stage>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<Scene />);
+</script>
+
+<script id="anim-compiled">
+(() => {
+  const { useState, useEffect, useRef, createContext, useContext } = React;
+  const Easing = {
+    linear: (t) => t,
+    easeIn: (t) => t * t,
+    easeOut: (t) => 1 - (1 - t) * (1 - t),
+    easeInOut: (t) => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2,
+    expoOut: (t) => t === 1 ? 1 : 1 - Math.pow(2, -10 * t)
+  };
+  function interpolate(t, input, output, easing) {
+    const [a, b] = input;
+    const [oa, ob] = output;
+    if (t <= a) return oa;
+    if (t >= b) return ob;
+    let p = (t - a) / (b - a);
+    if (easing) p = easing(p);
+    return oa + (ob - oa) * p;
+  }
+  const TimeContext = createContext({ time: 0, duration: 10 });
+  function useTime() {
+    return useContext(TimeContext).time;
+  }
+  function Stage({ duration = 10, width = 1080, height = 1920, bgColor = "#000", children }) {
+    const [time, setTime] = useState(0);
+    const [scale, setScale] = useState(1);
+    useEffect(() => {
+      function updateScale() {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        setScale(Math.min(vw / width, vh / height));
+      }
+      updateScale();
+      window.addEventListener("resize", updateScale);
+      return () => window.removeEventListener("resize", updateScale);
+    }, [width, height]);
+    useEffect(() => {
+      let raf;
+      let last = null;
+      let cancelled = false;
+      function tick(now) {
+        if (cancelled) return;
+        if (last === null) {
+          last = now;
+          if (typeof window !== "undefined") window.__ready = true;
+        }
+        const dt = (now - last) / 1e3;
+        last = now;
+        setTime((prev) => {
+          const next = prev + dt;
+          if (next >= duration) {
+            return typeof window !== "undefined" && window.__recording ? duration - 1e-3 : 0;
+          }
+          return next;
+        });
+        raf = requestAnimationFrame(tick);
+      }
+      const start = () => {
+        if (cancelled) return;
+        raf = requestAnimationFrame(tick);
+      };
+      if (typeof document !== "undefined" && document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(start);
+      } else {
+        start();
+      }
+      window.__seek = (t) => {
+        last = null;
+        setTime(Math.max(0, Math.min(duration, t)));
+      };
+      return () => {
+        cancelled = true;
+        cancelAnimationFrame(raf);
+      };
+    }, [duration]);
+    return /* @__PURE__ */ React.createElement(TimeContext.Provider, { value: { time, duration } }, /* @__PURE__ */ React.createElement("div", { style: { position: "fixed", inset: 0, background: "#111", overflow: "hidden" } }, /* @__PURE__ */ React.createElement("div", { style: {
+      position: "absolute",
+      top: "50%",
+      left: "50%",
+      width,
+      height,
+      background: bgColor,
+      overflow: "hidden",
+      transform: `translate(-50%, -50%) scale(${scale})`,
+      transformOrigin: "center center"
+    } }, children)));
+  }
+  function GlowBackground() {
+    const t = useTime();
+    const ramp = interpolate(t, [0, 2.5], [0, 1], Easing.expoOut);
+    const dim = interpolate(t, [8, 10], [1, 0.85], Easing.easeOut);
+    const k = ramp * dim;
+    return /* @__PURE__ */ React.createElement("div", { style: {
+      position: "absolute",
+      inset: 0,
+      background: `
+        radial-gradient(circle 540px at 25% 32%, rgba(16, 163, 127, ${0.55 * k}) 0%, transparent 65%),
+        radial-gradient(circle 580px at 75% 42%, rgba(204, 120, 92, ${0.62 * k}) 0%, transparent 65%),
+        radial-gradient(circle 700px at 50% 72%, rgba(155, 114, 203, ${0.55 * k}) 0%, transparent 70%),
+        radial-gradient(ellipse 1200px 800px at 50% 50%, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.85) 100%)
+      `,
+      filter: "blur(50px)"
+    } });
+  }
+  function Stars() {
+    return /* @__PURE__ */ React.createElement("div", { style: {
+      position: "absolute",
+      inset: 0,
+      backgroundImage: `
+        radial-gradient(rgba(255,255,255,0.55) 1.2px, transparent 1.2px),
+        radial-gradient(rgba(255,255,255,0.3) 0.7px, transparent 0.7px)
+      `,
+      backgroundSize: "80px 80px, 38px 38px",
+      backgroundPosition: "30px 30px, 0 0",
+      opacity: 0.25,
+      mixBlendMode: "screen",
+      pointerEvents: "none"
+    } });
+  }
+  function TopMeta() {
+    const t = useTime();
+    const op = interpolate(t, [0.4, 1.5], [0, 0.62], Easing.easeOut);
+    return /* @__PURE__ */ React.createElement("div", { style: {
+      position: "absolute",
+      top: 110,
+      left: 0,
+      right: 0,
+      textAlign: "center",
+      fontSize: 14,
+      letterSpacing: "0.55em",
+      color: "#fff",
+      textTransform: "uppercase",
+      textIndent: "0.55em",
+      opacity: op,
+      fontWeight: 300
+    } }, "2026 \xB7 APRIL ", /* @__PURE__ */ React.createElement("span", { style: { color: "rgba(255,255,255,0.45)", margin: "0 16px" } }, "\u25CF"), " AI Flagship Keynote");
+  }
+  function PreTitle() {
+    const t = useTime();
+    const op = interpolate(t, [1.5, 3], [0, 0.62], Easing.expoOut);
+    const y = interpolate(t, [1.5, 3], [30, 0], Easing.expoOut);
+    const dimOnHero = interpolate(t, [3.5, 4.5], [1, 0.65], Easing.easeOut);
+    return /* @__PURE__ */ React.createElement("div", { style: {
+      position: "absolute",
+      top: 540,
+      left: 0,
+      right: 0,
+      textAlign: "center",
+      fontSize: 22,
+      letterSpacing: "0.55em",
+      color: "#fff",
+      textTransform: "uppercase",
+      textIndent: "0.55em",
+      opacity: op * dimOnHero,
+      fontWeight: 300,
+      transform: `translateY(${y}px)`
+    } }, "14 \u5929 \xB7 \u4E09\u5BB6 \xB7 \u4E09\u4E2A\u65D7\u8230");
+  }
+  function HeroTitle() {
+    const t = useTime();
+    const op = interpolate(t, [3, 4], [0, 1], Easing.easeOut);
+    const scale = interpolate(t, [3, 4.5], [0.84, 1], Easing.expoOut);
+    const fadeEnd = interpolate(t, [9, 10], [1, 0.85], Easing.easeOut);
+    return /* @__PURE__ */ React.createElement("div", { className: "serif-cn", style: {
+      position: "absolute",
+      top: 720,
+      left: 0,
+      right: 0,
+      textAlign: "center",
+      transform: `scale(${scale})`,
+      transformOrigin: "center center",
+      opacity: op * fadeEnd
+    } }, /* @__PURE__ */ React.createElement("h1", { style: {
+      fontSize: 280,
+      fontWeight: 200,
+      lineHeight: 0.88,
+      letterSpacing: "0.12em",
+      textIndent: "0.12em",
+      color: "transparent",
+      backgroundImage: "linear-gradient(180deg, #ffffff 0%, #ffffff 55%, rgba(255,255,255,0.55) 100%)",
+      WebkitBackgroundClip: "text",
+      backgroundClip: "text",
+      margin: 0
+    } }, "\u5BF9", /* @__PURE__ */ React.createElement("span", { style: {
+      display: "inline-block",
+      width: 18,
+      height: 18,
+      background: "rgba(255,255,255,0.55)",
+      borderRadius: "50%",
+      margin: "0 0.18em",
+      transform: "translateY(-90px)",
+      verticalAlign: "middle"
+    } }), /* @__PURE__ */ React.createElement("span", { style: { fontWeight: 900 } }, "\u51B3")));
+  }
+  function Subtitle() {
+    const t = useTime();
+    const op = interpolate(t, [4.5, 5.8], [0, 0.92], Easing.easeOut);
+    return /* @__PURE__ */ React.createElement("div", { style: {
+      position: "absolute",
+      top: 1130,
+      left: 0,
+      right: 0,
+      textAlign: "center",
+      opacity: op
+    } }, /* @__PURE__ */ React.createElement("div", { style: {
+      fontSize: 32,
+      fontWeight: 300,
+      color: "#fff",
+      letterSpacing: "0.05em",
+      lineHeight: 1.4
+    } }, "OpenAI \xB7 Anthropic \xB7 Google"), /* @__PURE__ */ React.createElement("div", { style: {
+      fontSize: 18,
+      color: "rgba(255,255,255,0.55)",
+      letterSpacing: "0.32em",
+      textIndent: "0.32em",
+      marginTop: 14,
+      textTransform: "uppercase"
+    } }, "\u8C01\u624D\u662F\u771F\u6B63\u7684 SOTA"));
+  }
+  function Logo({ t, start, src, size, invert, glowColor }) {
+    const op = interpolate(t, [start, start + 0.7], [0, 1], Easing.expoOut);
+    const y = interpolate(t, [start, start + 0.7], [50, 0], Easing.expoOut);
+    const elapsed = Math.max(0, t - start);
+    const pulse = 0.65 + 0.35 * (Math.sin(elapsed / 2 * Math.PI * 2) * 0.5 + 0.5);
+    return /* @__PURE__ */ React.createElement("div", { style: {
+      position: "relative",
+      width: 180,
+      height: 110,
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      opacity: op,
+      transform: `translateY(${y}px)`
+    } }, /* @__PURE__ */ React.createElement("div", { style: {
+      position: "absolute",
+      inset: -50,
+      background: glowColor,
+      borderRadius: "50%",
+      filter: "blur(40px)",
+      opacity: pulse * op,
+      zIndex: 0,
+      pointerEvents: "none"
+    } }), /* @__PURE__ */ React.createElement("img", { src, style: {
+      height: size,
+      filter: invert ? "brightness(0) invert(1)" : "none",
+      position: "relative",
+      zIndex: 1,
+      userSelect: "none",
+      pointerEvents: "none"
+    } }));
+  }
+  function LogoRow() {
+    const t = useTime();
+    return /* @__PURE__ */ React.createElement("div", { style: {
+      position: "absolute",
+      top: 1340,
+      left: 0,
+      right: 0,
+      display: "flex",
+      justifyContent: "center",
+      alignItems: "center",
+      gap: 90
+    } }, /* @__PURE__ */ React.createElement(
+      Logo,
+      {
+        t,
+        start: 6,
+        src: "../assets/openai-brand/logo-symbol.svg",
+        size: 68,
+        invert: true,
+        glowColor: "rgba(16, 163, 127, 0.85)"
+      }
+    ), /* @__PURE__ */ React.createElement(
+      Logo,
+      {
+        t,
+        start: 6.4,
+        src: "../assets/anthropic-brand/logo-symbol.svg",
+        size: 68,
+        invert: false,
+        glowColor: "rgba(204, 120, 92, 0.95)"
+      }
+    ), /* @__PURE__ */ React.createElement(
+      Logo,
+      {
+        t,
+        start: 6.8,
+        src: "../assets/google-brand/logo-symbol.svg",
+        size: 56,
+        invert: false,
+        glowColor: "rgba(155, 114, 203, 0.85)"
+      }
+    ));
+  }
+  function BottomCTA() {
+    const t = useTime();
+    const op = interpolate(t, [8, 9], [0, 1], Easing.expoOut);
+    const y = interpolate(t, [8, 9], [20, 0], Easing.expoOut);
+    return /* @__PURE__ */ React.createElement("div", { style: {
+      position: "absolute",
+      bottom: 110,
+      left: 0,
+      right: 0,
+      textAlign: "center",
+      opacity: op,
+      transform: `translateY(${y}px)`
+    } }, /* @__PURE__ */ React.createElement("div", { style: {
+      fontSize: 36,
+      fontWeight: 300,
+      color: "rgba(255,255,255,0.92)",
+      letterSpacing: "0.06em",
+      marginBottom: 12
+    } }, "\u672C\u671F\u89C6\u9891 \xB7 \u6A2A\u8BC4\u5168\u96C6"), /* @__PURE__ */ React.createElement("div", { style: {
+      fontSize: 16,
+      color: "rgba(255,255,255,0.45)",
+      letterSpacing: "0.32em",
+      textIndent: "0.32em",
+      textTransform: "uppercase"
+    } }, "04.30 \xB7 Coming Up Next"));
+  }
+  function Watermark() {
+    return /* @__PURE__ */ React.createElement("div", { style: {
+      position: "absolute",
+      bottom: 28,
+      right: 36,
+      fontSize: 10,
+      letterSpacing: "0.18em",
+      color: "rgba(255,255,255,0.4)",
+      fontFamily: "ui-monospace, monospace",
+      zIndex: 100,
+      pointerEvents: "none"
+    } }, "Created by Huashu-Design");
+  }
+  function Scene() {
+    return /* @__PURE__ */ React.createElement(Stage, { duration: 10, width: 1080, height: 1920, bgColor: "#000" }, /* @__PURE__ */ React.createElement(GlowBackground, null), /* @__PURE__ */ React.createElement(Stars, null), /* @__PURE__ */ React.createElement(TopMeta, null), /* @__PURE__ */ React.createElement(PreTitle, null), /* @__PURE__ */ React.createElement(HeroTitle, null), /* @__PURE__ */ React.createElement(Subtitle, null), /* @__PURE__ */ React.createElement(LogoRow, null), /* @__PURE__ */ React.createElement(BottomCTA, null), /* @__PURE__ */ React.createElement(Watermark, null));
+  }
+  ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(Scene, null));
+})();
+
+</script>
+
+</body>
+</html>

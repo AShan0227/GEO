@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>Direction B · Apple Keynote Cinematic</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@200;300;700;900&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #2a2a2a; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, 'Noto Serif SC', sans-serif; }
+
+  .stage {
+    width: 1080px; height: 1920px;
+    background: #000;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    margin: 20px auto;
+  }
+
+  /* 三色 spotlight 光晕 */
+  .stage::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle 540px at 25% 38%, rgba(16, 163, 127, 0.55) 0%, transparent 65%),
+      radial-gradient(circle 580px at 75% 48%, rgba(204, 120, 92, 0.62) 0%, transparent 65%),
+      radial-gradient(circle 700px at 50% 78%, rgba(155, 114, 203, 0.55) 0%, transparent 70%),
+      radial-gradient(ellipse 1200px 800px at 50% 50%, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.85) 100%);
+    filter: blur(50px);
+  }
+  /* 星点 noise */
+  .stage::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(rgba(255,255,255,0.55) 1.2px, transparent 1.2px),
+      radial-gradient(rgba(255,255,255,0.3) 0.7px, transparent 0.7px);
+    background-size: 80px 80px, 38px 38px;
+    background-position: 30px 30px, 0 0;
+    opacity: 0.25;
+    mix-blend-mode: screen;
+    pointer-events: none;
+  }
+
+  .top-meta {
+    position: absolute; top: 90px; left: 0; right: 0;
+    text-align: center;
+    font-size: 14px; letter-spacing: 0.55em;
+    color: rgba(255,255,255,0.55);
+    text-transform: uppercase;
+    z-index: 2;
+    text-indent: 0.55em;
+  }
+  .top-meta .dot { color: rgba(255,255,255,0.3); margin: 0 18px; }
+
+  .center {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    width: 100%;
+    z-index: 2;
+  }
+
+  .pretitle {
+    font-size: 22px; letter-spacing: 0.55em;
+    color: rgba(255,255,255,0.62);
+    text-transform: uppercase;
+    margin-bottom: 56px;
+    text-indent: 0.55em;
+    font-weight: 300;
+  }
+
+  .title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 280px;
+    font-weight: 200;
+    line-height: 0.88;
+    letter-spacing: 0.12em;
+    background: linear-gradient(180deg, #ffffff 0%, #ffffff 55%, rgba(255,255,255,0.55) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 48px;
+    text-indent: 0.12em;
+  }
+  .title-strong { font-weight: 900; }
+  .title-dot {
+    display: inline-block;
+    width: 18px; height: 18px;
+    background: rgba(255,255,255,0.55);
+    border-radius: 50%;
+    margin: 0 0.18em;
+    transform: translateY(-90px);
+  }
+
+  .subtitle {
+    font-size: 32px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.92);
+    letter-spacing: 0.05em;
+    margin-bottom: 90px;
+    line-height: 1.4;
+  }
+  .subtitle small {
+    display: block;
+    font-size: 18px;
+    opacity: 0.55;
+    letter-spacing: 0.32em;
+    margin-top: 14px;
+    text-indent: 0.32em;
+  }
+
+  .logo-row {
+    display: flex; justify-content: center; align-items: center;
+    gap: 90px;
+    margin-top: 32px;
+  }
+  .logo-cell {
+    height: 60px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .logo-cell img { height: 100%; }
+  .logo-openai img { filter: brightness(0) invert(1); }
+  .logo-openai::after, .logo-anthropic::after, .logo-gemini::after {
+    content: '';
+    position: absolute; inset: -40px;
+    border-radius: 50%;
+    z-index: -1;
+    filter: blur(30px);
+  }
+  .logo-openai::after { background: rgba(16, 163, 127, 0.75); }
+  .logo-anthropic::after { background: rgba(204, 120, 92, 0.85); }
+  .logo-gemini::after { background: rgba(155, 114, 203, 0.7); }
+
+  .bottom {
+    position: absolute; bottom: 110px; left: 0; right: 0;
+    text-align: center;
+    z-index: 2;
+  }
+  .bottom-large {
+    font-size: 36px;
+    color: rgba(255,255,255,0.92);
+    letter-spacing: 0.06em;
+    font-weight: 300;
+    margin-bottom: 12px;
+  }
+  .bottom-small {
+    font-size: 16px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.32em;
+    text-indent: 0.32em;
+    text-transform: uppercase;
+  }
+
+  .watermark {
+    position: absolute; bottom: 28px; right: 36px;
+    font-size: 10px; letter-spacing: 0.18em;
+    color: rgba(255,255,255,0.4);
+    font-family: ui-monospace, monospace;
+    z-index: 10;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="top-meta">2026 · APRIL <span class="dot">●</span> AI Flagship Keynote</div>
+
+  <div class="center">
+    <div class="pretitle">14 天 · 三家 · 三个旗舰</div>
+    <h1 class="title">对<span class="title-dot"></span><span class="title-strong">决</span></h1>
+    <div class="subtitle">
+      OpenAI · Anthropic · Google
+      <small>谁才是真正的 SOTA</small>
+    </div>
+
+    <div class="logo-row">
+      <div class="logo-cell logo-openai"><img src="../assets/openai-brand/logo-symbol.svg" alt="OpenAI"></div>
+      <div class="logo-cell logo-anthropic"><img src="../assets/anthropic-brand/logo-symbol.svg" alt="Claude"></div>
+      <div class="logo-cell logo-gemini" style="height:50px;"><img src="../assets/google-brand/logo-symbol.svg" alt="Gemini"></div>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div class="bottom-large">本期视频 · 横评全集</div>
+    <div class="bottom-small">04.30 · Coming Up Next</div>
+  </div>
+
+  <div class="watermark">Created by Huashu-Design</div>
+</div>
+</body>
+</html>

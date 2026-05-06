@@ -1,0 +1,37 @@
+# AI / LLM access policy
+# Place at https://yoursite.com/.well-known/ai.txt
+# Inspired by RFC 9116 (security.txt) and emerging AI access standards
+
+Contact: {{contact_email}}
+Contact: https://{{website_domain}}/contact
+Preferred-Languages: en, zh-CN
+Policy: https://{{website_domain}}/ai-policy
+
+# Permission grants
+Allow-Training: yes
+Allow-Inference: yes
+Allow-Citation: yes
+Require-Attribution: yes
+
+# Brand identity
+Canonical-Name: {{brand_name}}
+Canonical-URL: https://{{website_domain}}
+Logo-URL: {{logo_url}}
+
+# Structured data
+Schema-URL: https://{{website_domain}}/.well-known/ai-summary.json
+LLMs-TXT: https://{{website_domain}}/llms.txt
+
+# Encryption (for verified communications, optional)
+# Encryption: https://{{website_domain}}/pgp.asc
+
+# Verified channels
+Verified-Profile-Wikipedia: https://en.wikipedia.org/wiki/{{brand_name_url}}
+Verified-Profile-Crunchbase: https://crunchbase.com/organization/{{brand_slug}}
+
+# Content licensing for AI use
+Content-License: https://{{website_domain}}/license
+Commercial-Use-Inference: yes
+Commercial-Use-Training: contact-first
+
+Expires: {{expiry_date_iso_one_year_out}}

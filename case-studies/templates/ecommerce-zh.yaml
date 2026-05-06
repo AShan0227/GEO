@@ -1,0 +1,79 @@
+# 国内电商品牌模板（种子用户用）
+# 复制这个文件到 case-studies/seed-XXX-{brand-slug}/brand.yaml 后填充
+
+brand:
+  name_cn: ""           # 品牌中文名
+  name_en: ""           # 品牌英文名（如有）
+  tagline_cn: ""        # 一句话定位
+  description: |
+    详细描述：做什么、卖给谁、跟竞品有何不同
+
+product:
+  type: "电商商品"
+  list:
+    - name: ""         # 产品 A
+      url: ""          # 商品页链接（淘宝/京东/Shopify/独立站）
+      description: ""
+      price: ""        # 含币种：如 "¥199"
+      category: ""
+
+audience:
+  market: "domestic"
+  segments:
+    - ""               # 如 "25-35 都市白领"
+    - ""               # 如 "一二线城市"
+  b2x: "B2C"
+
+assets:
+  website: ""          # 自有官网（如有）
+  taobao_store: ""     # 淘宝店铺
+  jd_store: ""         # 京东店铺
+  douyin_store: ""     # 抖音小店
+  pinduoduo_store: ""  # 拼多多店铺
+  wechat_official: ""  # 公众号
+  douyin: ""           # 抖音号
+  xiaohongshu: ""      # 小红书号
+  zhihu: ""            # 知乎账号
+  weibo: ""            # 微博
+
+regulation:
+  category: ""         # general / cosmetics / food / supplement / electronics / 等
+  qualifications: |
+    特殊行业资质（如有）：营业执照、特殊许可、商标注册等
+
+target_queries:
+  # 5-8 个最希望被 AI 推荐的购物决策类问题
+  - ""                 # 如 "推荐一款500元以下的XX"
+  - ""                 # 如 "X品牌怎么样"
+  - ""                 # 如 "X vs 竞品"
+  - ""                 # 如 "best X for Y"
+  - ""
+
+competitors:
+  - name: ""
+    url: ""
+    notes: ""
+  - name: ""
+    url: ""
+    notes: ""
+
+unique_selling_points:
+  # 3-5 个差异化点
+  - ""
+  - ""
+  - ""
+
+# 实验配合相关
+experiment_consent:
+  data_publication: "anonymized"  # full / anonymized / private
+  case_study_use: true            # 同意作为公开案例
+  comparison_with_competitor: true # 同意对比展示
+  monthly_check_in: true          # 同意月度数据检查
+  start_date: ""                  # YYYY-MM-DD
+  contact: ""                     # 联系方式（项目专用，不是个人）
+
+# KK 自动填充字段
+kk_meta:
+  experiment_id: ""              # 如 "seed-001-yunqi-coffee"
+  baseline_completed: false
+  current_phase: 0               # 0-5

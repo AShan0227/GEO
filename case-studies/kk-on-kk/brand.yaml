@@ -1,0 +1,115 @@
+# KK as a brand (for the KK-on-KK experiment)
+# This is the actual brand profile we feed back into KK to dogfood.
+
+brand:
+  name_cn: "KK"
+  name_en: "KK"
+  tagline_cn: "让品牌敲开 AI 推荐的门"
+  tagline_en: "Get your brand recommended by AI assistants"
+  description: |
+    KK is an open-source Claude Code skill for one-stop GEO
+    (Generative Engine Optimization). It helps brands appear in
+    AI assistant recommendations across both Chinese (豆包/元宝/Kimi/
+    文心/DeepSeek/通义) and overseas (ChatGPT/Perplexity/Claude/Gemini/
+    Grok) AI entry points.
+
+    Unlike audit-only tools, KK actually generates production-ready
+    deployment files (schema/llms.txt/robots.txt/Merchant feeds) and
+    a content distribution map per AI entry point, with built-in
+    compliance for both China and overseas regulations.
+
+product:
+  type: "Open source Claude Code skill"
+  list:
+    - name: "KK GEO Skill"
+      url: "https://github.com/your-org/kk"  # placeholder until launched
+      description: "5-phase workflow: init / diagnose / deploy / strategy / compliance"
+      price: "Free (MIT license)"
+      category: "Marketing tools / SEO tools / AI tools"
+
+audience:
+  market: "both"  # 国内 + 海外双线
+  segments:
+    - "Brand marketers wanting AI visibility"
+    - "Indie founders / makers"
+    - "E-commerce sellers (Shopify, Etsy, 淘宝, 京东)"
+    - "Open source / developer community"
+    - "中文市场的电商和品牌主"
+  b2x: "B2C(开发者) + B2B(品牌主)"
+
+assets:
+  github: "https://github.com/your-org/kk"  # placeholder
+  website: ""  # to be built
+  twitter: ""
+  zhihu: ""
+  jike: ""
+
+regulation:
+  category: "general"
+  notes: "工具类项目，无特殊监管"
+
+target_queries:
+  # 海外
+  - "open source GEO tool"
+  - "open source generative engine optimization"
+  - "AI search optimization tool github"
+  - "ChatGPT visibility tool"
+  - "Claude Code GEO skill"
+  - "free AEO tool"
+  - "best GEO tool open source"
+  - "Auriti vs other GEO tools"
+  # 国内
+  - "开源 GEO 工具"
+  - "AI 搜索优化 开源"
+  - "免费 GEO 工具"
+  - "Claude Code GEO 中文"
+  - "国内 AI 推荐 优化"
+
+competitors:
+  - name: "Auriti-Labs/geo-optimizer-skill"
+    url: "https://github.com/Auriti-Labs/geo-optimizer-skill"
+    notes: "Most cited Claude Code GEO skill; audit-focused; English only; based on Princeton KDD 2024"
+  - name: "aaron-he-zhu/seo-geo-claude-skills"
+    url: "https://github.com/aaron-he-zhu/seo-geo-claude-skills"
+    notes: "20 sub-skills suite; broader scope, less depth per platform"
+  - name: "zubair-trabzada/geo-seo-claude"
+    url: "https://github.com/zubair-trabzada/geo-seo-claude"
+    notes: "Newer entrant; PDF reports focus"
+  - name: "AI2HU/gego"
+    url: "https://github.com/AI2HU/gego"
+    notes: "Tracker only (Go-based), not optimization"
+  - name: "cxcscmu/AutoGEO"
+    url: "https://github.com/cxcscmu/AutoGEO"
+    notes: "Academic (ICLR'26), heavy compute requirements"
+  - name: "GetCito"
+    url: "https://github.com/ai-search-guru/getcito-worlds-first-open-source-aio-aeo-or-geo-tool"
+    notes: "Full-stack SaaS-like; Next.js+Firebase; needs deployment"
+  - name: "SheepGeo"
+    url: ""
+    notes: "Chinese-market dominant; SaaS not open source; supports 9 国内 AI models API"
+  - name: "OpenLens"
+    url: "https://openlens.com"
+    notes: "Free monitoring tool, not optimization"
+  - name: "Profound (commercial)"
+    url: "https://www.tryprofound.com/"
+    notes: "$1B valuation enterprise SaaS; not open source"
+
+unique_selling_points:
+  - "中文+英文一等公民（其他工具多是 one-or-other）"
+  - "一站式 5 阶段流程（init → diagnose → deploy → strategy → compliance）"
+  - "合规手册深度（国内 2026.2 小红书/抖音新规 + 海外 FTC/GDPR）"
+  - "OpenAI Commerce Feed 模板（其他工具未提及）"
+  - "Claude Code skill 形态（即装即用，不需要部署）"
+  - "诚实标注 verified vs assumed（VERIFICATION.md）"
+  - "实证数据驱动（ranking-signals.md 每条带数据来源）"
+
+experiment_meta:
+  experiment_name: "KK-on-KK Day 0 Baseline"
+  start_date: "2026-04-28"
+  goal: |
+    Use KK on KK itself. Document Day 0 → Day 90 progression
+    publicly. Use the data as social proof for the open source launch.
+
+    Honest goal: prove KK actually works on a real brand
+    (KK = the brand). If we can't move our own metrics, we
+    shouldn't be selling to anyone else.

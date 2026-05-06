@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>Direction C · Kurzgesagt Info-Illustration</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Noto+Sans+SC:wght@500;700;900&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #2a2a2a; font-family: 'Noto Sans SC', 'Nunito', sans-serif; }
+
+  .stage {
+    width: 1080px; height: 1920px;
+    background:
+      radial-gradient(ellipse 1400px 900px at 50% 30%, #2D4373 0%, #1B2A4E 60%, #0F1834 100%);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    margin: 20px auto;
+  }
+
+  /* === STAR FIELD === */
+  .stars, .stars2, .stars3 {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .stars {
+    background-image:
+      radial-gradient(rgba(255,255,255,0.9) 1.4px, transparent 1.4px),
+      radial-gradient(rgba(255,255,255,0.5) 1px, transparent 1px);
+    background-size: 110px 110px, 50px 50px;
+    background-position: 30px 50px, 0 0;
+    opacity: 0.55;
+  }
+  .stars2 {
+    background-image: radial-gradient(rgba(255,217,134,0.9) 1.5px, transparent 1.5px);
+    background-size: 220px 220px;
+    background-position: 80px 130px;
+    opacity: 0.7;
+  }
+  .stars3 {
+    background-image: radial-gradient(rgba(78,205,196,0.7) 2px, transparent 2px);
+    background-size: 280px 280px;
+    background-position: 150px 200px;
+    opacity: 0.6;
+  }
+
+  /* concentric orbit rings 装饰 */
+  .orbit {
+    position: absolute;
+    border: 1.5px dashed rgba(255,255,255,0.13);
+    border-radius: 50%;
+    left: 50%; top: 50%;
+    transform: translate(-50%,-50%);
+  }
+  .o1 { width: 1400px; height: 1400px; }
+  .o2 { width: 1700px; height: 1700px; opacity: 0.6; }
+  .o3 { width: 1100px; height: 1100px; }
+
+  /* === HEADER === */
+  .header {
+    position: absolute; top: 80px; left: 0; right: 0;
+    text-align: center;
+    z-index: 5;
+  }
+  .pretitle {
+    display: inline-block;
+    background: #FFD93D; color: #1B2A4E;
+    padding: 10px 26px;
+    border-radius: 28px;
+    font-weight: 900;
+    font-size: 18px;
+    letter-spacing: 0.18em;
+    box-shadow: 0 8px 0 rgba(0,0,0,0.18);
+    transform: rotate(-2deg);
+    margin-bottom: 28px;
+  }
+  .title {
+    font-size: 110px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-shadow: 0 8px 0 rgba(0,0,0,0.25);
+  }
+  .title em {
+    color: #FFD93D;
+    font-style: normal;
+  }
+  .subtitle {
+    font-size: 24px;
+    margin-top: 22px;
+    opacity: 0.85;
+    font-weight: 500;
+  }
+
+  /* === PLANETS === */
+  .planets {
+    position: absolute;
+    top: 540px;
+    left: 50%; transform: translateX(-50%);
+    display: flex; justify-content: center; align-items: center;
+    gap: 28px;
+    z-index: 4;
+  }
+  .planet {
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow:
+      inset 30px -40px 60px rgba(0,0,0,0.3),
+      inset -25px 25px 60px rgba(255,255,255,0.18),
+      0 0 80px rgba(255,255,255,0.15);
+  }
+  .p-openai {
+    background:
+      radial-gradient(circle at 35% 30%, #2DD4A0 0%, #10A37F 50%, #0A6E54 100%);
+  }
+  .p-claude {
+    background:
+      radial-gradient(circle at 35% 30%, #F4A98A 0%, #CC785C 55%, #8B4A38 100%);
+  }
+  .p-gemini {
+    background:
+      radial-gradient(circle at 35% 30%, #B89AE6 0%, #9B72CB 50%, #5E4480 100%);
+  }
+  .planet-logo {
+    width: 130px; height: 130px;
+    background: rgba(255,255,255,0.95);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+  }
+  .planet-logo img { width: 80px; height: 80px; object-fit: contain; }
+  /* 行星标签 */
+  .planet-tag {
+    position: absolute;
+    bottom: -56px;
+    left: 50%; transform: translateX(-50%);
+    background: #fff;
+    color: #1B2A4E;
+    padding: 8px 18px;
+    border-radius: 16px;
+    font-weight: 800;
+    font-size: 17px;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.25);
+    white-space: nowrap;
+  }
+  .planet-tag::before {
+    content: '';
+    position: absolute; top: -6px; left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+    width: 10px; height: 10px;
+    background: #fff;
+  }
+
+  /* === STATS BUBBLES === */
+  .stats {
+    position: absolute;
+    top: 940px;
+    left: 50%; transform: translateX(-50%);
+    display: flex; justify-content: center;
+    gap: 28px;
+    width: 100%;
+    padding: 0 60px;
+    z-index: 4;
+  }
+  .stat-bubble {
+    width: 280px;
+    background: rgba(255,255,255,0.08);
+    border: 2px solid rgba(255,255,255,0.18);
+    border-radius: 24px;
+    padding: 24px 20px;
+    text-align: center;
+    backdrop-filter: blur(8px);
+  }
+  .stat-num {
+    font-size: 64px;
+    font-weight: 900;
+    line-height: 1;
+    color: #FFD93D;
+  }
+  .stat-num span { font-size: 28px; opacity: 0.7; }
+  .stat-label {
+    font-size: 14px;
+    margin-top: 10px;
+    opacity: 0.85;
+    letter-spacing: 0.05em;
+    line-height: 1.4;
+  }
+  .stat-date {
+    font-size: 12px;
+    margin-top: 6px;
+    opacity: 0.55;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  /* === BIG QUESTION === */
+  .question {
+    position: absolute;
+    top: 1280px;
+    left: 50%; transform: translateX(-50%);
+    text-align: center;
+    z-index: 4;
+  }
+  .q-text {
+    font-size: 92px;
+    font-weight: 900;
+    line-height: 1;
+    color: #4ECDC4;
+    text-shadow: 0 8px 0 rgba(0,0,0,0.3);
+    letter-spacing: -0.02em;
+  }
+  .q-sub {
+    font-size: 22px;
+    margin-top: 18px;
+    opacity: 0.78;
+    font-weight: 500;
+  }
+
+  /* === BOTTOM CTA === */
+  .cta {
+    position: absolute;
+    bottom: 130px;
+    left: 50%; transform: translateX(-50%);
+    text-align: center;
+    z-index: 4;
+  }
+  .cta-pill {
+    display: inline-block;
+    background: #FF8A3D;
+    color: #1B2A4E;
+    padding: 22px 56px;
+    border-radius: 40px;
+    font-weight: 900;
+    font-size: 28px;
+    letter-spacing: 0.05em;
+    box-shadow: 0 10px 0 rgba(0,0,0,0.3), 0 16px 30px rgba(255, 138, 61, 0.4);
+    transform: rotate(-1deg);
+  }
+  .cta-pill::before { content: '👇 '; }
+
+  .deck-meta {
+    position: absolute; bottom: 60px; left: 0; right: 0;
+    text-align: center;
+    font-size: 14px;
+    opacity: 0.45;
+    letter-spacing: 0.2em;
+    font-weight: 600;
+    z-index: 4;
+  }
+
+  /* 装饰小元素 */
+  .deco {
+    position: absolute;
+    pointer-events: none;
+    z-index: 3;
+  }
+  .deco-tri {
+    width: 0; height: 0;
+    border-left: 14px solid transparent;
+    border-right: 14px solid transparent;
+    border-bottom: 22px solid #FF8A3D;
+    opacity: 0.7;
+  }
+  .deco-circle {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: #4ECDC4;
+    opacity: 0.7;
+  }
+
+  .watermark {
+    position: absolute; bottom: 24px; right: 32px;
+    font-size: 10px; letter-spacing: 0.18em;
+    color: rgba(255,255,255,0.45);
+    font-family: ui-monospace, monospace;
+    z-index: 10;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="stars"></div>
+  <div class="stars2"></div>
+  <div class="stars3"></div>
+
+  <div class="orbit o2"></div>
+  <div class="orbit o1"></div>
+  <div class="orbit o3"></div>
+
+  <!-- 装饰 -->
+  <div class="deco deco-tri" style="top:340px; left:80px; transform:rotate(20deg);"></div>
+  <div class="deco deco-circle" style="top:420px; right:120px;"></div>
+  <div class="deco deco-tri" style="top:1180px; right:90px; border-bottom-color:#FFD93D; transform:rotate(-15deg);"></div>
+  <div class="deco deco-circle" style="bottom:300px; left:90px; background:#FFD93D;"></div>
+  <div class="deco deco-tri" style="bottom:430px; left:140px; border-bottom-color:#4ECDC4; transform:rotate(45deg);"></div>
+
+  <header class="header">
+    <div class="pretitle">⚡ AI 大新闻 #18</div>
+    <h1 class="title">AI 三巨头<br>谁更<em>猛</em>?</h1>
+    <p class="subtitle">14 天内三家旗舰大更新 · 一图看完</p>
+  </header>
+
+  <div class="planets">
+    <div class="planet p-openai">
+      <div class="planet-logo"><img src="../assets/openai-brand/logo-symbol.svg" alt="OpenAI"></div>
+      <div class="planet-tag">GPT-5.5</div>
+    </div>
+    <div class="planet p-claude">
+      <div class="planet-logo"><img src="../assets/anthropic-brand/logo-symbol.svg" alt="Claude"></div>
+      <div class="planet-tag">Claude Opus 4.7</div>
+    </div>
+    <div class="planet p-gemini">
+      <div class="planet-logo"><img src="../assets/google-brand/logo-symbol.svg" alt="Gemini"></div>
+      <div class="planet-tag">Gemini 3.1 Pro</div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat-bubble">
+      <div class="stat-num">82.7<span>%</span></div>
+      <div class="stat-label">Terminal-Bench<br>智能体编码 SOTA</div>
+      <div class="stat-date">04.23 发布</div>
+    </div>
+    <div class="stat-bubble">
+      <div class="stat-num">98.5<span>%</span></div>
+      <div class="stat-label">视觉理解<br>代际跃升 ↑44pt</div>
+      <div class="stat-date">04.16 发布</div>
+    </div>
+    <div class="stat-bubble">
+      <div class="stat-num">77.1<span>%</span></div>
+      <div class="stat-label">ARC-AGI-2<br>新逻辑推理</div>
+      <div class="stat-date">月活 750M</div>
+    </div>
+  </div>
+
+  <div class="question">
+    <div class="q-text">你站谁?</div>
+    <div class="q-sub">三家各有杀手锏 · 看完再投票</div>
+  </div>
+
+  <div class="cta">
+    <div class="cta-pill">完整横评看这期</div>
+  </div>
+
+  <div class="deck-meta">2026.04.30 · AI 三国杀 EP18</div>
+
+  <div class="watermark">Created by Huashu-Design</div>
+</div>
+</body>
+</html>

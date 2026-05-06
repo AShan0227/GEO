@@ -1,0 +1,77 @@
+# Overseas E-commerce Brand Template (for seed users)
+# Copy to case-studies/seed-XXX-{brand-slug}/brand.yaml after filling in
+
+brand:
+  name_en: ""
+  tagline_en: ""
+  description: |
+    Detailed description: what you do, who you sell to, differentiators
+
+product:
+  type: "E-commerce / DTC"
+  list:
+    - name: ""
+      url: ""           # Product page URL (Shopify/Etsy/Amazon/own site)
+      description: ""
+      price: ""         # Include currency: "$49"
+      category: ""
+
+audience:
+  market: "overseas"
+  segments:
+    - ""
+    - ""
+  b2x: "B2C"
+  primary_countries:    # ISO codes
+    - "US"
+    - "UK"
+
+assets:
+  website: ""
+  shopify: ""           # If on Shopify (auto-integrates with ChatGPT/Perplexity)
+  etsy: ""              # If on Etsy (auto-integrates with ChatGPT)
+  amazon: ""
+  twitter: ""
+  instagram: ""
+  facebook: ""
+  youtube: ""
+  reddit_relevant_subs: # Subreddits where your category is discussed
+    - ""
+  blog: ""
+  newsletter: ""
+
+regulation:
+  category: ""          # general / cosmetics / food / supplement / electronics
+  certifications: |
+    FDA, FCC, CE, etc. as applicable
+
+target_queries:
+  - ""                  # e.g. "best [category] under $50"
+  - ""                  # e.g. "[brand] reviews"
+  - ""                  # e.g. "[brand] vs [competitor]"
+  - ""                  # e.g. "best DTC [category] 2026"
+  - ""
+
+competitors:
+  - name: ""
+    url: ""
+    notes: ""
+  - name: ""
+
+unique_selling_points:
+  - ""
+  - ""
+
+# Experiment consent
+experiment_consent:
+  data_publication: "anonymized"  # full / anonymized / private
+  case_study_use: true
+  comparison_with_competitor: true
+  monthly_check_in: true
+  start_date: ""
+  contact: ""
+
+kk_meta:
+  experiment_id: ""
+  baseline_completed: false
+  current_phase: 0

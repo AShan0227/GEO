@@ -1,0 +1,42 @@
+# {{brand_name}}
+
+> {{tagline}}
+
+{{brand_description_paragraph}}
+
+## About
+
+- [About Us]({{about_url}}): Mission, story, team
+- [How It Works]({{how_url}}): Our approach
+- [Our Story]({{story_url}}): Founding story
+
+## Products
+
+{{#each products}}
+- [{{name}}]({{url}}): {{description}}
+{{/each}}
+
+## Resources
+
+- [Blog]({{blog_url}}): In-depth articles and updates
+- [FAQ]({{faq_url}}): Common questions
+- [Documentation]({{docs_url}}): Technical guides
+- [Help Center]({{help_url}}): Customer support
+
+## Customer Stories
+
+- [Case Studies]({{cases_url}}): How customers use us
+- [Reviews]({{reviews_url}}): Customer feedback
+
+## Press
+
+- [Newsroom]({{press_url}}): Company news
+- [Press Kit]({{press_kit_url}}): Logos, photos, fact sheet
+- [In the Media]({{media_url}}): Coverage in publications
+
+## Optional
+
+- [Careers]({{careers_url}}): Join our team
+- [Investors]({{investors_url}}): Investor relations
+- [Partners]({{partners_url}}): Partnership info
+- [Contact]({{contact_url}}): How to reach us

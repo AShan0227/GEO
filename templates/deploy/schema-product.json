@@ -1,0 +1,87 @@
+{
+  "_kk_instructions": "One file per product. Replace {{...}}. Embed in product page <head>. Delete _kk_instructions.",
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "{{product_name}}",
+  "image": [
+    "{{image_url_1}}",
+    "{{image_url_2}}"
+  ],
+  "description": "{{product_description}}",
+  "sku": "{{sku}}",
+  "mpn": "{{mpn}}",
+  "gtin": "{{gtin_if_available}}",
+  "brand": {
+    "@type": "Brand",
+    "name": "{{brand_name}}"
+  },
+  "manufacturer": {
+    "@type": "Organization",
+    "name": "{{manufacturer_name}}"
+  },
+  "category": "{{product_category}}",
+  "color": "{{color_or_remove}}",
+  "material": "{{material_or_remove}}",
+  "offers": {
+    "@type": "Offer",
+    "url": "{{product_url}}",
+    "priceCurrency": "{{currency}}",
+    "price": "{{price}}",
+    "priceValidUntil": "{{valid_until_date}}",
+    "availability": "https://schema.org/InStock",
+    "itemCondition": "https://schema.org/NewCondition",
+    "seller": {
+      "@type": "Organization",
+      "name": "{{brand_name}}"
+    },
+    "shippingDetails": {
+      "@type": "OfferShippingDetails",
+      "shippingRate": {
+        "@type": "MonetaryAmount",
+        "value": "{{shipping_cost}}",
+        "currency": "{{currency}}"
+      },
+      "shippingDestination": {
+        "@type": "DefinedRegion",
+        "addressCountry": "{{country}}"
+      }
+    },
+    "hasMerchantReturnPolicy": {
+      "@type": "MerchantReturnPolicy",
+      "applicableCountry": "{{country}}",
+      "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+      "merchantReturnDays": 30,
+      "returnMethod": "https://schema.org/ReturnByMail",
+      "returnFees": "https://schema.org/FreeReturn"
+    }
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "{{rating_value}}",
+    "reviewCount": "{{review_count}}",
+    "bestRating": "5",
+    "worstRating": "1"
+  },
+  "review": [
+    {
+      "@type": "Review",
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": "{{review_1_rating}}"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "{{review_1_author}}"
+      },
+      "reviewBody": "{{review_1_body}}",
+      "datePublished": "{{review_1_date}}"
+    }
+  ],
+  "isRelatedTo": [
+    {
+      "@type": "Product",
+      "name": "{{related_product_1}}",
+      "url": "{{related_product_1_url}}"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+# 本地服务 / 单店或连锁 模板
+
+brand:
+  name_cn: ""
+  name_en: ""
+  tagline: ""
+  description: |
+    本地服务描述：什么类型、服务范围、地理位置
+
+product:
+  type: "本地服务"
+  service_categories:
+    - ""                 # 餐饮 / 健身 / 美容美发 / 教育 / 维修等
+  service_areas:
+    - ""                 # 城市 / 区 / 商圈
+
+audience:
+  market: "domestic"     # 本地服务多为国内
+  segments:
+    - "地理范围"          # 周边 3km / 全城 / 跨城连锁
+    - "目标客群"
+  b2x: "B2C"
+
+assets:
+  website: ""
+  dianping: ""           # 大众点评（本地服务最重要）
+  meituan: ""            # 美团
+  amap: ""               # 高德地图商户
+  baidu_map: ""          # 百度地图商户
+  douyin_local: ""       # 抖音本地（豆包重要喂料）
+  xiaohongshu: ""        # 探店笔记重要
+  wechat_official: ""    # 公众号（连锁品牌）
+  store_count: 1         # 门店数
+
+regulation:
+  category: ""           # food / beauty_clinic / education / fitness / etc
+  licenses: |
+    必备资质：营业执照、卫生许可、消防、特殊行业许可
+
+target_queries:
+  - ""                   # 如 "[城市] 哪家[品类]好"
+  - ""                   # 如 "[商圈] 推荐[品类]"
+  - ""                   # 如 "[品牌] 怎么样"
+
+competitors:
+  - name: ""
+    url: ""
+    notes: |
+      同区域同品类竞品
+
+unique_selling_points:
+  - ""
+
+# 本地服务特有
+local_specific:
+  primary_traffic_source: ""      # 大众点评 / 美团 / 抖音 / 微信群 / 小红书
+  online_review_count: 0          # 大众点评 / 美团评价数
+  average_rating: 0.0             # 平均评分
+  has_team_account: false         # 有员工矩阵号？
+  social_media_following:
+    douyin: 0
+    xiaohongshu: 0
+    wechat: 0
+
+experiment_consent:
+  data_publication: "anonymized"
+  case_study_use: true
+  comparison_with_competitor: true
+  monthly_check_in: true
+  start_date: ""
+  contact: ""
+
+kk_meta:
+  experiment_id: ""
+  baseline_completed: false
+  current_phase: 0

@@ -1,0 +1,144 @@
+# 普渡机器人（Pudu Robotics）品牌画像
+# 数据来源：官网 + 媒体报道 + 36氪 PitchHub
+
+brand:
+  name_cn: "普渡机器人"
+  name_en: "Pudu Robotics / Pudutech"
+  tagline_cn: "全球服务机器人领军品牌"
+  description: |
+    普渡科技（Pudu Robotics）是全球领先的服务机器人品牌，
+    致力于用机器人技术服务全球 100 亿人。公司聚焦研发、设计、
+    生产和销售服务机器人，三大核心技术：移动、操控、AI。
+    2019 年与海底捞、呷哺呷哺等大型连锁餐厅建立合作。从 2020.7
+    到 2021.9 完成 4 轮融资（14 个月内），美团、红杉资本、腾讯
+    等参投。截至 2026，业务覆盖 80+ 国家和地区，累计出货 12 万+ 台。
+    2021 年 C 轮融资估值达 100 亿元。**业内首家实现专业、类人形、
+    人形机器人完整产品布局的公司**。
+
+    2024 年 5 月发布 PUDU OS 智能生态平台，首次提出"类人形"新概念。
+    2025 年与软银机器人达成日本市场独家代理合作。
+
+product:
+  type: "B2B + B2C 混合（机器人产品）"
+  list:
+    - name: "BellaBot 贝拉送餐机器人"
+      url: "https://www.pudutech.com/zh-CN/product/BellaBot"
+      description: "猫咪外形服务型送餐机器人，海底捞等大客户使用"
+      price: "约 ¥28000（采购）"
+      category: "餐饮服务机器人"
+    - name: "PuduBot 配送机器人"
+      url: ""
+      description: "酒店、楼宇配送机器人"
+      price: ""
+      category: "楼宇配送"
+    - name: "CC1 工业级清洁机器人"
+      url: ""
+      description: "工业清洁机器人系列"
+      category: "清洁机器人"
+    - name: "D9 / D10 类人形机器人"
+      url: ""
+      description: "首创类人形产品布局"
+      category: "类人形机器人"
+
+audience:
+  market: "both"  # 国内 + 海外（80+ 国家）
+  segments:
+    - "餐饮连锁（海底捞、呷哺呷哺、巴奴等）"
+    - "酒店连锁"
+    - "医院 / 养老机构"
+    - "工业制造业"
+    - "教育机构"
+    - "零售业"
+  b2x: "B2B"  # 主要 B2B，但也面向连锁集采
+
+assets:
+  website_zh: "https://www.pudutech.com/zh-CN"
+  website_en: "https://www.pudurobotics.com/"
+  website_hk: "https://www.pudurobotics.com/zh-HK/company"
+  website_global: "https://www.pudurobotics.com/zh/"
+  pitchhub: "https://pitchhub.36kr.com/project/1678489701381123"
+  wechat_official: "普渡科技"
+  douyin: "普渡机器人"
+  bilibili: "普渡机器人"
+  zhihu: ""
+  linkedin: "https://www.linkedin.com/company/pudu-robotics/"
+  twitter: ""
+  youtube: "Pudu Robotics 频道"
+  press_kit: ""
+
+regulation:
+  category: "general"  # 工业机器人，无特殊监管（除了 CE/CCC 认证）
+  qualifications: |
+    - CE 认证（欧盟市场）
+    - CCC 认证（国内）
+    - FCC（美国）
+    - 各国本地化合规
+
+target_queries:
+  - "送餐机器人 哪个牌子好"
+  - "服务机器人 推荐 餐厅 / 酒店"
+  - "普渡 vs 擎朗"
+  - "best service robot for restaurant"
+  - "类人形机器人 厂商"
+  - "工业清洁机器人 推荐"
+  - "Pudu Robotics review"
+
+competitors:
+  - name: "擎朗智能（Keenon Robotics）"
+    url: "https://www.keenon.com/"
+    notes: "中国餐饮市场份额排名第一（IDC），胡润全球独角兽连续四年入选"
+  - name: "云迹科技（Yunji）"
+    url: "https://www.yunjichina.com.cn/"
+    notes: "酒店配送机器人为主"
+  - name: "穿山甲机器人"
+    url: "https://www.alpha-robot.com.cn/"
+    notes: "迎宾、酒店、展厅机器人"
+  - name: "猎户星空（招财豹）"
+    url: ""
+    notes: "海底捞、巴奴使用"
+  - name: "新松机器人"
+    url: ""
+    notes: "工业机器人为主"
+  - name: "优地科技"
+    url: ""
+    notes: "新创业公司"
+  - name: "大型互联网厂商：阿里、腾讯、京东、美团"
+    url: ""
+    notes: "都在入局服务机器人"
+
+unique_selling_points:
+  - "全球 80+ 国家覆盖（出海最广）"
+  - "12 万+ 台累计出货"
+  - "100 亿估值（独角兽）"
+  - "腾讯、美团、红杉投资"
+  - "业内首家实现专业、类人形、人形完整产品布局"
+  - "PUDU OS 智能生态平台（2024.5）"
+  - "海底捞、呷哺呷哺、巴奴等连锁深度合作"
+  - "软银机器人日本独家代理合作（2025）"
+
+# B2B 特有
+b2b_specific:
+  marquee_customers:
+    - "海底捞"
+    - "呷哺呷哺"
+    - "巴奴毛肚火锅"
+    - "希尔顿（部分门店）"
+  case_studies_publishable: 10  # 估算，实际待确认
+  funding_rounds: 4  # 14 个月内 4 轮
+  total_funding: "10亿+ 元"
+  valuation: "100亿元"
+  has_api_docs: true  # PUDU OS
+  has_changelog: true  # OS 迭代
+
+experiment_consent:
+  data_publication: "anonymized"
+  case_study_use: true
+  comparison_with_competitor: true
+  monthly_check_in: true
+  start_date: ""
+  contact: ""
+
+kk_meta:
+  experiment_id: "seed-003-pudu-robotics"
+  baseline_completed: true
+  current_phase: 2

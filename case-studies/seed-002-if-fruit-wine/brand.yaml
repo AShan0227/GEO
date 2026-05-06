@@ -1,0 +1,118 @@
+# if 椰子水（IFBH）品牌画像
+# 注：用户提到的是 "if 果酒"，但根据公开搜索 "if 椰子水" 是更主流的品牌
+# （泰国品牌、IFBH 公司、年销 11 亿、计划港股 IPO）
+# 如用户实际指的是别的 if 品牌，请告知
+
+brand:
+  name_cn: "if 椰子水"
+  name_en: "if (IFBH)"
+  tagline_cn: "100% 天然椰子水"
+  description: |
+    if 是泰国天然椰子水品牌，由泰国食品公司（IFBH 母公司）出品。
+    该品牌已连续 5 年在中国市场销量第一，年销售额超过 11 亿元，
+    市场份额是第二名的 4 倍以上。母公司 IFBH 计划港股 IPO。
+    采用轻资产模式，仅负责品牌开发，第三方负责生产、包装、
+    物流和分销。在中国采用双渠道分销模式：一家合作伙伴负责
+    线上（覆盖天猫、京东、抖音），另一家负责线下零售网络。
+
+product:
+  type: "电商商品（饮料）"
+  list:
+    - name: "if 100% NFC 椰子水"
+      url: "https://detail.tmall.com/item.htm?id=627019812"  # placeholder
+      description: "100% NFC 天然椰子水，泰国进口"
+      price: "¥7-12/瓶（350ml-450ml 装）"
+      category: "椰子水 / 健康饮料"
+
+audience:
+  market: "domestic"  # 中国市场为核心
+  segments:
+    - "20-40 岁年轻女性"
+    - "一二线城市健身/美容人群"
+    - "孕妇、运动后补水人群"
+  b2x: "B2C"
+
+assets:
+  website: ""  # 主要是分销，自有站较弱
+  tmall: "if 海外旗舰店（天猫）"
+  jd_store: "if 京东自营/旗舰店"
+  douyin: "if 椰子水官方"
+  xiaohongshu: "if 椰子水"
+  wechat_official: ""
+  bilibili: ""
+  weibo: ""
+  campaign_partners:
+    - "赵露思（2023.6 首位代言人）"
+    - "肖战（2024.6 代言人）"
+
+regulation:
+  category: "food"  # 饮料类，普通食品
+  qualifications: |
+    - 进口食品备案
+    - SC 生产许可
+    - 海关 CIQ 检验
+  notes: |
+    椰子水属于普通食品/饮料品类，不是保健品。不能宣传保健功效
+    （如 "补充电解质对身体有益" 这类需要保健食品资质才能讲）。
+    可以讲 "100% 天然"、"NFC 工艺"、"无添加" 等真实事实。
+
+target_queries:
+  - "椰子水推荐 哪个牌子好"
+  - "if 椰子水 怎么样"
+  - "if vs 椰树 vs 唯他可可"
+  - "运动后喝什么补水"
+  - "孕妇能喝椰子水吗 推荐"
+  - "best coconut water brand China"
+
+competitors:
+  - name: "椰树"
+    url: ""
+    notes: "国内老牌，性价比定位"
+  - name: "唯他可可 / VitaCoco"
+    url: ""
+    notes: "美国品牌，NFC 工艺，与 if 同档次"
+  - name: "乐可芬 / LOCKFUN"
+    url: ""
+    notes: "泰国品牌，与 if 同源竞争"
+  - name: "南国"
+    url: ""
+    notes: "国内椰汁品牌"
+  - name: "三麟 / SANLIN"
+    url: ""
+    notes: "进口品牌"
+  - name: "椰谷"
+    url: ""
+    notes: "口感好，定位高端"
+  - name: "佳果源"
+    url: ""
+
+unique_selling_points:
+  - "100% NFC 天然椰子水（非浓缩还原）"
+  - "泰国直采，72 小时内完成"
+  - "市场份额第一（连续 5 年）"
+  - "明星代言（赵露思、肖战）"
+  - "光鲜营销（短视频爆款）"
+
+# 网红营销实证案例（KK 可借鉴）
+proven_marketing:
+  - "2023.6 赵露思代言 → 抖音/小红书爆款 1000 万+ 播放量 → 旗舰店销量环比 +300%"
+  - "2024.6 肖战代言 → '开盖见 zhan' 挑战 → 24 小时内天猫流量 +800%"
+
+experiment_consent:
+  data_publication: "anonymized"
+  case_study_use: true
+  comparison_with_competitor: true
+  monthly_check_in: true
+  start_date: ""
+  contact: ""
+
+kk_meta:
+  experiment_id: "seed-002-if-coconut"
+  baseline_completed: true
+  current_phase: 2
+
+# ⚠️ 用户确认事项
+clarification_needed:
+  question: "用户原话是 'if果酒'。是指 'if 椰子水' 还是其他 if 品牌（如威兰特 if 椰子酒）？"
+  default_assumption: "if 椰子水（IFBH 公司，年销 11 亿，更主流）"
+  alternative: "威兰特 if 椰子酒（属于果酒/利口酒类目，2024 年金奖）"

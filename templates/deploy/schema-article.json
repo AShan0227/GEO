@@ -1,0 +1,30 @@
+{
+  "_kk_instructions": "Embed in each blog/article page. AI uses dateModified to gauge freshness.",
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "{{article_title}}",
+  "description": "{{article_summary}}",
+  "image": "{{featured_image_url}}",
+  "author": {
+    "@type": "Person",
+    "name": "{{author_name}}",
+    "url": "{{author_profile_url}}"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "{{brand_name}}",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "{{brand_logo_url}}"
+    }
+  },
+  "datePublished": "{{publish_date_iso}}",
+  "dateModified": "{{modified_date_iso}}",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "{{canonical_url}}"
+  },
+  "keywords": "{{keywords_comma_separated}}",
+  "articleSection": "{{category}}",
+  "wordCount": "{{word_count}}"
+}

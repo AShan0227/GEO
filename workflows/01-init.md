@@ -20,7 +20,7 @@
 | 4 | 主要客户是谁？（B2C/B2B、年龄段、人群标签）| 平台选择、内容风格 |
 | 5 | 目标市场？国内 / 海外 / 双线 | 切换中英文策略 |
 | 6 | 现有官网 / 自媒体账号都有什么？列一下 | 评估现有资产、避免重复建 |
-| 7 | 品类有没有特殊监管？（医疗/医美/金融/教育/食品保健/虚拟资源） | 合规预警 |
+| 7 | 品类有没有特殊监管？（医疗/医美/金融/教育/食品保健/酒类/虚拟资源） | 合规预警 |
 | 8 | 你最希望用户问 AI 什么问题时被推荐？举 3-5 个例子 | 关键 query 列表 |
 
 ### 3. 建议问题（如果用户愿意继续）
@@ -72,7 +72,7 @@ assets:
   x_twitter: "..."
 
 regulation:
-  category: "general"  # general / medical / beauty / finance / education / food_supplement / virtual
+  category: "general"  # general / medical / beauty / finance / education / food_supplement / alcohol / virtual
   notes: "如有特殊资质或限制，记录在这里"
 
 target_queries:
@@ -103,6 +103,7 @@ beauty_clinic / 医美
 otc_supplement / 保健食品
 finance / investment / 金融 / 投资 / crypto
 k12_education / 学科培训 / K12（双减红线）
+alcohol / liquor / wine / beer / 酒类 / 果酒 / 低度酒
 political / government / 政治 / 政府
 ```
 
@@ -121,6 +122,7 @@ political / government / 政治 / 政府
 >
 > KK 不会帮你做：
 > - 任何疗效/收益承诺类内容
+> - 任何诱导饮酒、面向未成年人或规避平台审核的内容
 > - 高风险平台（如医美/小红书 2026.2 后）的内容生产
 >
 > 是否继续？如果继续，我会在每个 Phase 反复提醒红线。

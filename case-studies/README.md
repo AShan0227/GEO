@@ -18,13 +18,31 @@
 
 → [完整记录](./kk-on-kk/)
 
+### 🐰 火火兔（早教硬件）
+
+**当前状态**：Day 0 Web 基线 + AI APP 核心三问文本基线已建立；截图待补档
+
+→ [查看](./seed-001-huohuotu/day-0/baseline-report.md)
+
+### 🍸 if 果酒（低度甜酒）
+
+**当前状态**：用户已确认真实商品为淘宝 `if酒类旗舰店` 的 if 果酒，原 if 椰子水假设作废；公开 Web 基线已建立，Phase 3-5 可执行文件已补齐，AI APP 主体纠偏文本已完成一轮，发布前内容草稿已生成。威兰特 / 丹棱 if 系列只作为错误主体风险记录，不计入正向曝光；截图和资质后续补档。
+
+→ [查看](./seed-002-if-fruit-wine/day-0/baseline-report.md)
+
+### 🤖 普渡机器人（服务机器人）
+
+**当前状态**：Day 0 Web 基线 + 中文 AI APP 核心三问文本基线已建立；英文入口需 Day 14 补跑，截图待补档
+
+→ [查看](./seed-003-pudu-robotics/day-0/baseline-report.md)
+
 ---
 
 ## 计划中的实验
 
-### 📦 KK on Real E-commerce Brand
+### 📦 第 5 个真实品牌
 
-招募 1-2 个真实电商品牌作为种子用户，签同意书后公开数据。
+继续招募 1 个真实品牌作为种子用户，签同意书后公开数据。
 
 如果你愿意当种子用户：[GitHub Issue 申请](https://github.com/your-org/kk/issues/new?template=seed-user.md)
 

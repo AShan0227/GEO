@@ -194,9 +194,9 @@ KK 做第 1 层 = "苹果给开发者免费的 Xcode"。
 
 **KK 已做 / 在做**：
 - `case-studies/kk-on-kk/` - 元叙事 dogfooding
-- `case-studies/seed-001-huohuotu/` 火火兔
-- `case-studies/seed-002-if-coconut/` if（待用户确认具体品牌）
-- `case-studies/seed-003-pudu-robotics/` 普渡
+- `case-studies/seed-001-huohuotu/` 火火兔（Web + AI APP 核心三问文本基线已建立，Kimi 核心三问已补齐）
+- `case-studies/seed-002-if-fruit-wine/` if 果酒（用户已确认淘宝 if酒类旗舰店商品，公开 Web 基线与 AI APP 主体纠偏文本已完成，需排除威兰特 / 丹棱误关联）
+- `case-studies/seed-003-pudu-robotics/` 普渡（Web + 中文 AI APP 核心三问文本基线已建立，Kimi 已补齐，英文入口待补跑）
 
 ### 🏅 第 4 优先：合规手册（独有）
 

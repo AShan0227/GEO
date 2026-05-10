@@ -92,7 +92,7 @@ KK 不限品类。任何想被 AI 推荐的品牌/内容创作者都能用：
   - 5 阶段流程：诊断 / 部署 / 投放 / 合规 / 自动化预览
   - OpenAI Commerce Feed (ChatGPT Shopping 直通)
   - 12 个 AI 平台采集机制详细汇总（含国内 7 个）
-  - 4 个真实品牌 Day 0 baseline（KK / 火火兔 / if 椰子水 / 普渡机器人）
+  - 4 个真实品牌 Day 0 baseline / 初测案例（KK / 火火兔 / if 果酒 / 普渡机器人）
   - 14 个 GEO 竞品深度情报（Profound / PallasAI / AthenaHQ / Bluefish 等）
 - 🚧 **V2.0（开发中）**：AI Agent 内容生成 + Shopify MCP 自动化
   - 对标 PallasAI 的 AI Agent 内容生成（开源版）
@@ -133,9 +133,9 @@ KK 的知识库基于**公开文档 + 第三方实证研究**。但有几点必�
 | 实验 | 类型 | 状态 | 链接 |
 |---|---|---|---|
 | 🐕 KK on KK（开源工具） | Tool | 🟢 Day 0 完成 | [查看](./case-studies/kk-on-kk/day-0/baseline-report.md) |
-| 🐰 火火兔（早教硬件） | C 端电商 | 🟢 Day 0 完成 | [查看](./case-studies/seed-001-huohuotu/day-0/baseline-report.md) |
-| 🥥 if 椰子水（健康饮料）| C 端电商 | 🟢 Day 0 完成 | [查看](./case-studies/seed-002-if-coconut/day-0/baseline-report.md) |
-| 🤖 普渡机器人（服务机器人）| B2B | 🟢 Day 0 完成 | [查看](./case-studies/seed-003-pudu-robotics/day-0/baseline-report.md) |
+| 🐰 火火兔（早教硬件） | C 端电商 | 🟢 Web + AI APP 文本基线完成 / 截图待补档 | [查看](./case-studies/seed-001-huohuotu/day-0/baseline-report.md) |
+| 🍸 if 果酒（淘宝 if酒类旗舰店）| C 端电商 | 🟢 Web + AI APP 主体纠偏文本完成 / 发布前内容草稿已生成 / 截图待补档 | [查看](./case-studies/seed-002-if-fruit-wine/day-0/baseline-report.md) |
+| 🤖 普渡机器人（服务机器人）| B2B | 🟢 Web + 中文 AI APP 文本基线完成 / 英文待补跑 | [查看](./case-studies/seed-003-pudu-robotics/day-0/baseline-report.md) |
 | ✍️ 第 5 个种子用户 | TBD | 🔜 招募中 | [申请](./case-studies/seed-users/recruitment-post.md) |
 
 每个品牌都有真实 Day 0 baseline 数据。30/60/90 天后追踪对比。

@@ -1,102 +1,139 @@
-# if 椰子水（IFBH）品牌画像
-# 注：用户提到的是 "if 果酒"，但根据公开搜索 "if 椰子水" 是更主流的品牌
-# （泰国品牌、IFBH 公司、年销 11 亿、计划港股 IPO）
-# 如用户实际指的是别的 if 品牌，请告知
+# if 果酒品牌画像
+# 用户已确认：不是 if 椰子水，也不按威兰特主体识别；本案例主体为淘宝 if酒类旗舰店商品
+# 「if果酒微醺椰子酒柠檬酒樱桃酒高颜值果酒女士低度甜酒微醺鸡尾酒」
 
 brand:
-  name_cn: "if 椰子水"
-  name_en: "if (IFBH)"
-  tagline_cn: "100% 天然椰子水"
+  name_cn: "if 果酒"
+  name_en: "if fruit wine"
+  tagline_cn: "高颜值低度微醺果酒"
   description: |
-    if 是泰国天然椰子水品牌，由泰国食品公司（IFBH 母公司）出品。
-    该品牌已连续 5 年在中国市场销量第一，年销售额超过 11 亿元，
-    市场份额是第二名的 4 倍以上。母公司 IFBH 计划港股 IPO。
-    采用轻资产模式，仅负责品牌开发，第三方负责生产、包装、
-    物流和分销。在中国采用双渠道分销模式：一家合作伙伴负责
-    线上（覆盖天猫、京东、抖音），另一家负责线下零售网络。
+    if 果酒是淘宝 if酒类旗舰店销售的低度甜酒 / 微醺鸡尾酒类商品，
+    主打高颜值包装、果味口感和多口味组合。当前已知、可用于本案例的
+    销售阵地是淘宝 / 天猫 if酒类旗舰店，商品覆盖椰子酒、柠檬酒、樱桃酒等风味。
+    用户已明确要求：不得把四川威兰特食品、丹棱 if 系列等外部线索识别为本商铺主体。
 
 product:
-  type: "电商商品（饮料）"
+  type: "电商商品（酒类 / 低度果酒 / 微醺甜酒）"
   list:
-    - name: "if 100% NFC 椰子水"
-      url: "https://detail.tmall.com/item.htm?id=627019812"  # placeholder
-      description: "100% NFC 天然椰子水，泰国进口"
-      price: "¥7-12/瓶（350ml-450ml 装）"
-      category: "椰子水 / 健康饮料"
+    - name: "if 果酒微醺组合"
+      url: "https://e.tb.cn/h.iFnUtHaf1XGmHil?tk=fBNf5Pvundy"
+      description: "if果酒微醺椰子酒柠檬酒樱桃酒高颜值果酒女士低度甜酒微醺鸡尾酒"
+      price: "淘宝大促价保，具体价格以商品页为准"
+      category: "低度果酒 / 甜酒 / 微醺鸡尾酒"
 
 audience:
-  market: "domestic"  # 中国市场为核心
+  market: "domestic"
   segments:
-    - "20-40 岁年轻女性"
-    - "一二线城市健身/美容人群"
-    - "孕妇、运动后补水人群"
+    - "20-35 岁年轻女性"
+    - "低度酒 / 微醺场景消费者"
+    - "聚会、露营、礼物、宅家小酌人群"
   b2x: "B2C"
 
 assets:
-  website: ""  # 主要是分销，自有站较弱
-  tmall: "if 海外旗舰店（天猫）"
-  jd_store: "if 京东自营/旗舰店"
-  douyin: "if 椰子水官方"
-  xiaohongshu: "if 椰子水"
+  website: ""
+  taobao: "https://e.tb.cn/h.iFnUtHaf1XGmHil?tk=fBNf5Pvundy"
+  tmall: "https://ifjiulei.tmall.com/shop/view_shop.htm"
+  jd_store: ""
+  douyin: ""
+  xiaohongshu: ""
   wechat_official: ""
   bilibili: ""
   weibo: ""
-  campaign_partners:
-    - "赵露思（2023.6 首位代言人）"
-    - "肖战（2024.6 代言人）"
+  public_sources:
+    - title: "WePost 商品聚合页：if果酒系列混合口味微醺低度数女士聚会果酒"
+      url: "https://www.wepost.cc/recommends/items/taobao-oAxJbkgIrtKPpZnOpMF9zGF0iN-QqpwZqub2RXQx83hb4.html"
+      note: "显示店铺为天猫 if酒类旗舰店，价格约 69 元。"
+    - title: "虎窝淘商品页：1瓶试喝if椰子酒果酒微醺女士酒"
+      url: "https://tao.hooos.com/goods_MVzrReJSKtX5J9zJ9XUVVPiQtA-DokRR8IP2ww8qV7h5.html"
+      note: "显示店铺 if酒类旗舰店、品牌 if（食品类）、地址四川成都、月销量 1万+。"
+    - title: "买购网 if溢福网店页"
+      url: "https://www.maigoo.com/brand/webshop_4107618.html"
+      note: "列出 if酒类旗舰店、if果酒旗舰店等网店入口。"
+    - title: "吴忠市市场监督管理局抽检公示"
+      url: "https://www.wuzhong.gov.cn/xxgk/zfxxgkml/ssjygk/202509/t20250904_5010774.html"
+      note: "出现 if椰子酒（配制酒），规格 275ml/瓶、3.2%vol，检测结果合格。"
+    - title: "辽阳市市场监督管理局抽检公告转载"
+      url: "https://finance.sina.cn/2024-12-12/detail-inczezhm2914428.d.html?cid=76675&node_id=76675&vt=4"
+      note: "出现 if樱桃酒、if柠檬酒、if椰子酒，规格 275ML/瓶、3.2%vol；标称生产企业为四川威兰特食品科技有限公司。"
+    - title: "京东椰子甜酒类目页"
+      url: "https://www.jd.com/xinkuan/12259df2dfc5846351fc7.html"
+      note: "列出 IF果酒微醺椰子酒樱桃酒柠檬酒 275ml 等商品条目。"
+  excluded_or_noise_sources:
+    - title: "四川在线：if丹棱3.2度系列果酒获银奖"
+      url: "https://meishan.scol.com.cn/sjschd/202510/83147918.html"
+      note: "用户已说明本案例主体是淘宝 if酒类旗舰店商品；该报道不得作为本商铺主体背书，仅用于记录 AI 可能误关联的噪声。"
+    - title: "四川在线：威兰特 if 系列果酒生产与销售报道"
+      url: "https://sichuan.scol.com.cn/tfrm/202409/82612198.html"
+      note: "不得把四川威兰特食品识别成本案例商铺主体；如 AI 回答引用该主体，记为错误主体风险。"
+    - title: "川观新闻：威兰特公司 38 个果酒品种与 if 商标"
+      url: "https://cbgc.scol.com.cn/news/6845716"
+      note: "外部同名 / 近名实体噪声，不纳入正向品牌事实。"
 
 regulation:
-  category: "food"  # 饮料类，普通食品
+  category: "alcohol"
   qualifications: |
-    - 进口食品备案
-    - SC 生产许可
-    - 海关 CIQ 检验
+    - 酒类经营相关资质
+    - 食品经营 / 预包装食品销售相关资质
+    - 商品标签、酒精度、配料、产地、生产商信息需完整
   notes: |
-    椰子水属于普通食品/饮料品类，不是保健品。不能宣传保健功效
-    （如 "补充电解质对身体有益" 这类需要保健食品资质才能讲）。
-    可以讲 "100% 天然"、"NFC 工艺"、"无添加" 等真实事实。
+    酒类营销属于中高风险品类。不能面向未成年人营销，不能暗示饮酒能提升
+    社交、情绪、健康或性吸引力，不能鼓励过量饮酒。内容投放必须明确成年
+    人饮用场景，并避免在青少年聚集平台或内容语境中推广。
 
 target_queries:
-  - "椰子水推荐 哪个牌子好"
-  - "if 椰子水 怎么样"
-  - "if vs 椰树 vs 唯他可可"
-  - "运动后喝什么补水"
-  - "孕妇能喝椰子水吗 推荐"
-  - "best coconut water brand China"
+  - "女士低度果酒推荐"
+  - "微醺甜酒推荐 哪个好喝"
+  - "高颜值果酒推荐"
+  - "适合女生喝的低度酒"
+  - "if 果酒 怎么样"
+  - "if果酒 椰子酒 柠檬酒 樱桃酒"
+  - "淘宝 微醺果酒 推荐"
+  - "if酒类旗舰店"
+  - "if 果酒 淘宝"
+  - "if果酒 淘宝 椰子酒"
 
 competitors:
-  - name: "椰树"
+  - name: "RIO 锐澳"
     url: ""
-    notes: "国内老牌，性价比定位"
-  - name: "唯他可可 / VitaCoco"
+    notes: "预调鸡尾酒头部品牌，渠道和品牌认知强"
+  - name: "MissBerry 贝瑞甜心"
     url: ""
-    notes: "美国品牌，NFC 工艺，与 if 同档次"
-  - name: "乐可芬 / LOCKFUN"
+    notes: "女性低度酒代表品牌，果酒和微醺场景强"
+  - name: "WAT"
     url: ""
-    notes: "泰国品牌，与 if 同源竞争"
-  - name: "南国"
+    notes: "年轻化预调酒品牌，包装和社交场景强"
+  - name: "梅见"
     url: ""
-    notes: "国内椰汁品牌"
-  - name: "三麟 / SANLIN"
+    notes: "梅酒心智强，国风低度酒代表"
+  - name: "十七光年"
     url: ""
-    notes: "进口品牌"
-  - name: "椰谷"
-    url: ""
-    notes: "口感好，定位高端"
-  - name: "佳果源"
-    url: ""
+    notes: "低度酒 / 果酒品类常见竞品"
 
 unique_selling_points:
-  - "100% NFC 天然椰子水（非浓缩还原）"
-  - "泰国直采，72 小时内完成"
-  - "市场份额第一（连续 5 年）"
-  - "明星代言（赵露思、肖战）"
-  - "光鲜营销（短视频爆款）"
+  - "多口味组合：椰子酒、柠檬酒、樱桃酒"
+  - "低度微醺，适合轻饮酒场景"
+  - "高颜值包装，适合拍照、送礼、聚会"
+  - "淘宝可购买，适合电商转化闭环测试"
+  - "以淘宝 if酒类旗舰店和商品标题作为当前唯一可确认主体线索"
+  - "需要排除威兰特 / 丹棱等同名或近名实体对 AI 回答的误关联"
 
-# 网红营销实证案例（KK 可借鉴）
-proven_marketing:
-  - "2023.6 赵露思代言 → 抖音/小红书爆款 1000 万+ 播放量 → 旗舰店销量环比 +300%"
-  - "2024.6 肖战代言 → '开盖见 zhan' 挑战 → 24 小时内天猫流量 +800%"
+public_product_facts:
+  confidence: "medium-high"
+  source_file: "case-studies/seed-002-if-fruit-wine/public-fact-sheet.md"
+  facts:
+    - "公开电商聚合页显示淘宝 / 天猫存在 if酒类旗舰店销售线索。"
+    - "2026-05-07 Safari 已登录天猫店铺页显示店铺名为 if酒类旗舰店，店铺类目包含果酒、葡萄酒、鸡尾酒。"
+    - "2026-05-07 Safari 已登录天猫商品详情页显示品牌为 if（食品类），酒精度 3.2 度，单件净含量 275ml。"
+    - "2026-05-07 天猫商品详情页显示生产许可证编号 SC11551018400892，产品标准号 Q/AXS0007S，厂名 艾小喜(四川省)食品有限公司，厂址 四川崇州市隆兴镇通安北路29号。"
+    - "2026-05-07 天猫商品详情页读取到配料表：水、米酒、樱桃汁(≥10%)、果糖、苹果汁；该配料可能对应当前 SKU，不泛化到所有口味。"
+    - "公开商品标题与电商类目页显示相关口味包含椰子酒、柠檬酒、樱桃酒。"
+    - "公开抽检信息显示部分 if椰子酒 / if柠檬酒 / if樱桃酒 SKU 为 275ml/瓶、3.2%vol。"
+    - "公开抽检信息出现四川威兰特食品科技有限公司作为部分 SKU 的标称生产企业线索。"
+  usage_limits:
+    - "不得把标称生产企业直接写成淘宝 if酒类旗舰店经营主体。"
+    - "不得把 艾小喜(四川省)食品有限公司 直接写成店铺营业执照主体，除非店铺资质页确认。"
+    - "不得使用威兰特 / 丹棱媒体报道中的销量、奖项、产区故事作为本商铺背书。"
+    - "不同口味配料表、委托方、经销商、未成年人提示仍需实物标签、详情图或后台确认。"
 
 experiment_consent:
   data_publication: "anonymized"
@@ -107,12 +144,12 @@ experiment_consent:
   contact: ""
 
 kk_meta:
-  experiment_id: "seed-002-if-coconut"
+  experiment_id: "seed-002-if-fruit-wine"
   baseline_completed: true
-  current_phase: 2
-
-# ⚠️ 用户确认事项
-clarification_needed:
-  question: "用户原话是 'if果酒'。是指 'if 椰子水' 还是其他 if 品牌（如威兰特 if 椰子酒）？"
-  default_assumption: "if 椰子水（IFBH 公司，年销 11 亿，更主流）"
-  alternative: "威兰特 if 椰子酒（属于果酒/利口酒类目，2024 年金奖）"
+  current_phase: 4
+  correction_note: "2026-05-06 用户确认 seed-002 为 if 果酒淘宝商品，原 if 椰子水假设作废；2026-05-06 用户进一步确认不得把威兰特 / 丹棱 if 系列识别为本商铺主体。AI APP 实测需把威兰特相关回答记为错误主体风险。2026-05-07 天猫店铺 / 商品页事实已读取，资质页后续再补，发布前内容草稿已生成到 content-drafts/。"
+  open_questions:
+    - "淘宝 if酒类旗舰店后台主体、营业执照、食品 / 酒类经营资质后续是否需要公开标注？"
+    - "商户是否有抖音、小红书、公众号、知乎官方账号？"
+    - "各口味 SKU 的配料、生产商、委托方 / 经销商是否一致？"
+    - "商品详情页是否能配合补充未成年人禁止饮酒、理性饮酒、FAQ 等信息？"

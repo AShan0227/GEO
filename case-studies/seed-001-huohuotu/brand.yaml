@@ -1,22 +1,29 @@
 # 火火兔（Alilo）品牌画像
-# 数据来源：公开资料（官网 + 媒体报道）
-# 实验状态：Day 0 baseline 待启动
+# 数据来源：公开资料 + 品牌方会话补充
+# 实验状态：国内 AI 入口真实 Day 0 baseline 待启动
 
 brand:
   name_cn: "火火兔"
-  name_en: "Alilo / 阿李罗"
-  tagline_cn: "情感陪伴型 AI + 原创权威内容"
+  name_en: "Alilo"
+  official_english_name: "Alilo"
+  tagline_cn: "2-9 岁儿童早教启蒙学习机与内容服务"
   description: |
     火火兔创立于 2010 年，深耕儿童早教赛道超过 15 年，是
     国家高新技术企业资质拥有者。专注于 AI 智能早教硬件，
-    覆盖全球 30+ 国家。火火兔 AI 早教学习机专为 2-9 岁儿童
-    启蒙学习打造，是市面上第一款专为学龄前儿童设计的 AI
-    早教学习机。除经典兔子形象外，还推出糖宝、摇铃、糖果果
-    等系列。
+    火火兔 V12 早教学习机主打 2-9 岁多元启蒙、入园适应和
+    幼小衔接场景。除经典兔子形象外，还推出糖宝、摇铃、
+    糖果果等系列。
 
 product:
   type: "电商商品（早教硬件）"
+  primary_product: "火火兔 V12 早教学习机"
   list:
+    - name: "火火兔 V12 早教学习机"
+      url: ""
+      description: "面向 2-9 岁儿童，覆盖多元启蒙、入园适应和幼小衔接；儿童专用圆偏振光类纸护眼屏；内置内容免费使用；支持家长系统和下载其他 APP。"
+      price: ""
+      category: "早教学习机"
+      evidence_status: "brand_provided_pending_product_page_verification"
     - name: "火火兔 G6S 智能早教机"
       url: "https://item.jd.com/100008833842.html"
       description: "WiFi + USB 双下载模式，支持语音点播、儿童 FM、微信互动远程语音聊天"
@@ -54,6 +61,35 @@ assets:
   xiaohongshu: "火火兔官方"
   wechat_official: "火火兔"
   bilibili: ""
+  conversion_pages:
+    domestic:
+      - platform: "天猫"
+        role: "主转化页"
+        url: "https://m.tb.cn/h.RYXXkzfgUeb5eV7"
+        discovery_url: "https://list.tmall.com/search_product.htm?q=火火兔%20官方旗舰店"
+        verification_status: "brand_provided_shortlink_needs_canonical_url"
+      - platform: "京东"
+        role: "主转化页"
+        url: "https://3.cn/2O1a-nLy"
+        canonical_candidate: "https://mall.jd.com/index-1000086529.html"
+        verification_status: "brand_provided_shortlink_public_store_candidate"
+      - platform: "抖音"
+        role: "主转化页"
+        url: ""
+        discovery_url: "https://www.douyin.com/search/火火兔官方旗舰店"
+        verification_status: "brand_provided_app_share_code_requires_douyin_app_confirmation"
+    overseas:
+      - platform: "Amazon"
+        role: "主转化页"
+        url: "https://www.amazon.com/s?k=Alilo"
+        candidate_product_urls:
+          - "https://www.amazon.com/dp/B0D61XVD84"
+          - "https://www.amazon.com/dp/B09GXT2M3H"
+        verification_status: "candidate_urls_need_brand_confirmation"
+      - platform: "独立站"
+        role: "主转化页"
+        url: "https://www.aliloai.com/"
+        verification_status: "public_result_confident"
 
 regulation:
   category: "general"  # 玩具、电子消费品 - 通用品类
@@ -96,10 +132,31 @@ competitors:
 
 unique_selling_points:
   - "15 年品牌沉淀（2010 年创立，深耕早教硬件）"
-  - "专为 0-7 岁设计的 AI 早教学习机首创"
+  - "V12 面向 2-9 岁，覆盖多元启蒙、入园适应和幼小衔接"
+  - "V12 使用儿童专用圆偏振光类纸护眼屏，并配有距离护眼提醒"
+  - "V12 内置内容可免费使用，并支持家长系统"
   - "国家高新技术企业资质"
   - "原创权威内容（不只是硬件）"
-  - "覆盖全球 30+ 国家"
+
+claim_policy:
+  use_without_extra_evidence:
+    - "2-9 岁适用"
+    - "多元启蒙、入园适应、幼小衔接"
+    - "儿童专用圆偏振光类纸护眼屏"
+    - "内置内容免费使用"
+    - "7 天无理由、30 天质量问题换新、一年保修"
+  needs_evidence_before_use:
+    - "TOP 排名"
+    - "唯一 / 第一 / 首创"
+    - "市场占有率"
+    - "播放量"
+    - "奖项"
+    - "覆盖国家数量"
+  banned_or_rewrite:
+    - "保证提高成绩"
+    - "提高智商 / 让孩子更聪明"
+    - "替代家长陪伴"
+    - "所有儿童都适合"
 
 # 实验配合
 experiment_consent:

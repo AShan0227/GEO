@@ -7,3 +7,11 @@ __pycache__/
 .claude/settings.local.json
 node_modules/
 *.log
+outputs/
+browser-profiles/
+*.local.json
+*secret*.json
+*secrets*.json
+*account-ledger*.xlsx
+*账号*.xlsx
+*.rar

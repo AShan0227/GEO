@@ -99,21 +99,21 @@ AI 入口会以不同方式暴露信息来源：DeepSeek 常见“已阅读 N �
 
 引用链路统计必须区分弱线索和强证据：`source_cue_without_urls` 只能说明页面出现“来源/网页/参考”等字样，不能直接更新平台权重；只有可抽取 URL、参考资料数量、搜索结果数量或可核验 citation 才进入 `actionable_disclosure_rate`。国内入口的页面快照会混入头像、统计脚本、平台静态资源和埋点 URL，Citation Trace Lab 必须先过滤这些噪声，再把来源 URL 写入平台采纳函数。
 
-截至 2026-05-25 11:17 CST 的执行状态：
+截至 2026-05-25 14:21 CST 的执行状态：
 
 | item | current_status | next_gate |
 |---|---|---|
 | Kimi 第一阶段 | 已达到 Phase 1 样本要求；plus180 平台函数主样本 `9143`，本轮避开 `kimi_a01` 后跑 `18` 会话，`54/54` turn 有效，100 样本 cell 维持 `23` | `kimi_a01` 进入 needs_verification，`kimi_a04/kimi_a06` 继续 watch；后续 Kimi 默认先生成 available-only 池再采样，人工验证后先跑 1-3 条 canary |
 | DeepSeek 第一阶段 | 已达到 Phase 1 样本要求；已修复采样器尾部挂起问题，plus180 小批量 ramp 跑 `8` 会话、`24/24` turn 有效，平台函数主样本升至 `6999`，100 样本 cell 维持 `8` | `deepseek_a02/deepseek_a09` 因账号受限进入 frozen，`deepseek_a06` 继续隔离；下一轮可以继续小批量扩到 `8-16` 会话，不直接大批量冲 |
-| 豆包第一阶段 | plus209 平台函数主样本 `3881`；本轮避开 `doubao_a02`，只用 `doubao_a01/a03/a04` 跑 `3` 会话，`9/9` turn 有效，100 样本 cell 维持 `13` | 后续豆包继续只用 `doubao_a01/a03/a04` 低频补样；`doubao_a02` 保持 `needs_verification`，人工验证后必须先跑 1-3 条 canary 再恢复 |
-| 元宝第一阶段 | plus209 平台函数主样本维持 `2838`；本轮 to100 任务池 selected=`0`，未消耗 `yuanbao_a10/a11`，100 样本 cell 维持 `11` | 元宝继续保留 `a10/a11` 小批量补样能力；当高价值 cell 重新生成可执行任务时再跑，`a06-a09` 仍不进当前采样池 |
+| 豆包第一阶段 | plus215 平台函数主样本 `3899`；本轮避开 `doubao_a02`，只用 `doubao_a01/a03/a04` 跑 `3` 会话，`9/9` turn 有效，100 样本 cell 维持 `13` | 后续豆包继续只用 `doubao_a01/a03/a04` 低频补样；`doubao_a02` 保持 `needs_verification`，人工验证后必须先跑 1-3 条 canary 再恢复 |
+| 元宝第一阶段 | plus215 平台函数主样本维持 `2838`；本轮 to100 任务池 selected=`0`，未消耗 `yuanbao_a10/a11`，100 样本 cell 维持 `11` | 元宝继续保留 `a10/a11` 小批量补样能力；当高价值 cell 重新生成可执行任务时再跑，`a06-a09` 仍不进当前采样池 |
 | 账号健康表 | 已实现并可生成 CSV/Markdown/JSON；已修正 `browser_timeout` 误判 available 的问题，timeout 进入 cooldown | 每批采样后刷新一次 |
-| 当前账号健康 | plus209 已刷新豆包/元宝健康表；豆包 `available=3、needs_verification=1`，元宝 `available=2`；Kimi/DeepSeek 仍沿用上轮健康池，冻结/冷却/需验证账号不进池 | 每轮先生成 available-only 采样池；watch、cooldown、frozen、needs_verification 不进入真实采样 |
-| 频控模型 | 已实现；plus209 豆包安全批次新增 `9` 个有效 turn，无新增异常；元宝本轮未生成新任务；累计频控模型记录历史风险事件 `5` 个 | 按平台、账号、问题类型、批量大小继续更新安全批量和冷却时间；豆包临时降到 `3` 会话/批并避开 `doubao_a02`，元宝保持 `2` 会话/批 |
+| 当前账号健康 | plus215 已刷新豆包/元宝健康表；豆包 `available=3、needs_verification=1`，元宝 `available=2`；Kimi/DeepSeek 仍沿用上轮健康池，冻结/冷却/需验证账号不进池 | 每轮先生成 available-only 采样池；watch、cooldown、frozen、needs_verification 不进入真实采样 |
+| 频控模型 | 已实现；plus215 豆包安全批次新增 `9` 个有效 turn，无新增异常；元宝本轮未生成新任务；累计频控模型记录历史风险事件 `5` 个 | 按平台、账号、问题类型、批量大小继续更新安全批量和冷却时间；豆包临时降到 `3` 会话/批并避开 `doubao_a02`，元宝保持 `2` 会话/批 |
 | 有效样本闸门 | 已补齐；每批先用 `platform-function-valid-captures` 按 run status 生成 completed-only 样本索引，再进入批后合并 | `submitted_no_answer_detected`、验证码、登录失效、跳过追问和无答案样本不能进入平台函数 |
 | 自动 retry | 已实现并修正范围：只补本次 run 已分配/已尝试但失败或不完整的 session，不把大任务池未执行部分算成失败 | plus043 生成豆包 `18` 个 retry conversation；plus071 生成 DeepSeek `1` 个 login retry conversation，等待人工验证后补跑 |
-| Phase 2 同题任务池 | 已实现并修复去重逻辑；after-plus209 本轮生成豆包 `3` 个 to100 session、元宝 `0` 个 session，豆包 `9/9` turn 已入账 | 只用于同题分布和平台函数深挖；不能替代 treatment/holdout 动作实验；新补账号必须先过 canary |
-| 批后自动报告 | 已实现；plus209 已合并 `36415` 个来源披露样本、`58467` 条 citation trace、`22861` 个平台函数主样本；相对 plus208 分别增加 `9`、`0`、`3`，100 样本 cell 维持 `55` | 每批完成后继续自动生成 same-query、Source Disclosure、Citation Trace 和平台函数报告；manual_intervention turn 不进入有效样本 |
+| Phase 2 同题任务池 | 已实现并修复去重逻辑；after-plus215 本轮生成豆包 `3` 个 to100 session、元宝 `0` 个 session，豆包 `9/9` turn 已入账 | 只用于同题分布和平台函数深挖；不能替代 treatment/holdout 动作实验；新补账号必须先过 canary |
+| 批后自动报告 | 已实现；plus215 已合并 `36469` 个来源披露样本、`58467` 条 citation trace、`22879` 个平台函数主样本；相对 plus214 分别增加 `9`、`0`、`3`，100 样本 cell 维持 `55` | 每批完成后继续自动生成 same-query、Source Disclosure、Citation Trace 和平台函数报告；manual_intervention turn 不进入有效样本 |
 
 当前待办清单：
 
@@ -121,11 +121,11 @@ AI 入口会以不同方式暴露信息来源：DeepSeek 常见“已阅读 N �
 |---|---|---|---|
 | P0 | 豆包 `doubao_a02` 安全验证恢复 | 待人工处理 | 已生成 human verification worklist；完成页面验证后跑 1-3 条 canary，恢复前不进入真实采样 |
 | P0 | 豆包缺口补样 | 进行中 | 按 `3` 会话/批继续拉高高价值 cell；新增账号必须先过登录态 canary，失败样本不进入平台函数 |
-| P0 | 元宝账号补齐和 canary | 小批量恢复 | 当前 plus209 只保留 `yuanbao_a10/a11` 进入 available-only 池；`a06-a09` 后续按低频 canary 恢复 |
+| P0 | 元宝账号补齐和 canary | 小批量恢复 | 当前 plus215 只保留 `yuanbao_a10/a11` 进入 available-only 池；`a06-a09` 后续按低频 canary 恢复 |
 | P0 | DeepSeek no-answer / 账号受限 cooldown 后 retry | 小批量 ramp 已通过 | plus180 已验证执行器退出和 run report 正常；下一轮继续小批量恢复，cooldown/watch/frozen 账号不参与 |
 | P0 | DeepSeek 登录态和账号限制验证 | 观察中 | `deepseek_a02/a09` 不参与采样，`deepseek_a06` 继续不进池；重新验证或更换账号后先跑 1-3 条 canary |
-| P0 | Phase 1 豆包缺口补样 | 进行中 | `completed_by_platform.doubao` 达到 6000；plus209 后仍缺 `2850` |
-| P0 | Phase 1 元宝缺口补样 | 进行中 | `completed_by_platform.yuanbao` 达到 6000；plus209 后仍缺 `4794` |
+| P0 | Phase 1 豆包缺口补样 | 进行中 | `completed_by_platform.doubao` 达到 6000；plus215 后仍缺 `2850` |
+| P0 | Phase 1 元宝缺口补样 | 进行中 | `completed_by_platform.yuanbao` 达到 6000；plus215 后仍缺 `4794` |
 | P1 | 高价值同题 cell 拉到 100 | 进行中 | 每个平台/品牌/问题/variant 的核心 cell 达到 100 个主样本，Wilson 区间显著收敛 |
 | P1 | 来源追问有效率继续优化 | 进行中 | source_interrogation 中 `unknown` 和无效复述比例下降，URL/来源类型结构化率上升 |
 | P1 | 账号频控函数 | 进行中 | 每个平台输出建议并发、单号单批上限、冷却时长、触发问题类型 |

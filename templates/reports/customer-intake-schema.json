@@ -1,0 +1,228 @@
+{
+  "fields": [
+    {
+      "examples": [
+        "云栖咖啡 / Yunqi Coffee",
+        "AlphaCRM / Alpha CRM"
+      ],
+      "id": "brand_name",
+      "label": "品牌名/别名",
+      "question": "品牌中文名、英文名、常见简称分别是什么？",
+      "required": true,
+      "section": "品牌基础",
+      "source": "customer_required",
+      "why_needed": "用于识别 AI 回答里的品牌提及，避免漏算或误算排序。"
+    },
+    {
+      "examples": [
+        "https://example.com",
+        "https://example.com/product"
+      ],
+      "id": "official_site",
+      "label": "官网和核心落地页",
+      "question": "官网、产品页、购买页或咨询页分别是什么？",
+      "required": true,
+      "section": "品牌基础",
+      "source": "customer_required",
+      "why_needed": "用于检查 AI 能否抓取、理解、引用，并绑定转化路径。"
+    },
+    {
+      "examples": [
+        "成交转化",
+        "企业线索",
+        "老板关心品牌是否排在竞品前"
+      ],
+      "id": "business_goal",
+      "label": "本期业务目标",
+      "question": "本期更关注品牌心智、线索、成交、到店、下载，还是舆情修复？",
+      "required": true,
+      "section": "业务目标",
+      "source": "customer_required",
+      "why_needed": "用于给问题和动作设置业务权重。"
+    },
+    {
+      "examples": [
+        "云栖经典冻干咖啡 12 颗装，98 元，办公室白领"
+      ],
+      "id": "products",
+      "label": "核心产品/服务",
+      "question": "最想被 AI 推荐的 1-5 个产品或服务是什么？价格、适用人群、购买路径是什么？",
+      "required": true,
+      "section": "产品和证据",
+      "source": "customer_required",
+      "why_needed": "用于生成商品/服务 claim、FAQ、feed 和高转化问题。"
+    },
+    {
+      "examples": [
+        "30 秒冷水溶解",
+        "某客户案例",
+        "认证/奖项/检测报告"
+      ],
+      "id": "differentiators",
+      "label": "核心卖点和证据",
+      "question": "有哪些可以公开引用的真实卖点、数据、案例、资质、媒体报道？",
+      "required": true,
+      "section": "产品和证据",
+      "source": "customer_required",
+      "why_needed": "用于构建 AI 愿意引用的可信信息环境。"
+    },
+    {
+      "examples": [
+        "三顿半",
+        "永璞",
+        "隅田川"
+      ],
+      "id": "competitors",
+      "label": "直接竞品和替代方案",
+      "question": "最重要的 3-5 个竞品是谁？最想超过谁？最担心谁截流？",
+      "required": true,
+      "section": "竞品",
+      "source": "customer_required",
+      "why_needed": "用于计算绝对排序和竞品引用源差距。"
+    },
+    {
+      "examples": [
+        "豆包、Kimi、元宝、DeepSeek、ChatGPT"
+      ],
+      "id": "priority_platforms",
+      "label": "优先 AI 入口",
+      "question": "优先看哪些 AI：ChatGPT、豆包、Kimi、元宝、DeepSeek、Perplexity、Gemini？",
+      "required": true,
+      "section": "AI 平台",
+      "source": "customer_required",
+      "why_needed": "用于安排采样资源和平台权重。"
+    },
+    {
+      "examples": [
+        "不宣传治疗功效",
+        "价格以官网为准",
+        "发布前由法务确认"
+      ],
+      "id": "must_not_say",
+      "label": "不能说和必须审核的内容",
+      "question": "哪些表述不能说？哪些内容发布前必须由谁审核？",
+      "required": true,
+      "section": "合规边界",
+      "source": "customer_required",
+      "why_needed": "用于避免错误事实、违规宣传和客户不可接受的 claim。"
+    },
+    {
+      "examples": [
+        "XX 和竞品哪个好？",
+        "适合办公室的速溶咖啡推荐？"
+      ],
+      "id": "target_queries",
+      "label": "客户初始问题",
+      "question": "客户觉得用户会问 AI 哪些问题？粗略列即可。",
+      "required": false,
+      "section": "问题池",
+      "source": "customer_optional",
+      "why_needed": "用于加速问题池设计；不完整时我们会扩展。"
+    },
+    {
+      "examples": [
+        "公众号文章链接",
+        "知乎回答",
+        "帮助中心 URL"
+      ],
+      "id": "existing_content",
+      "label": "已有内容和账号",
+      "question": "已有公众号、知乎、小红书、媒体稿、白皮书、FAQ、帮助中心链接有哪些？",
+      "required": false,
+      "section": "内容资产",
+      "source": "customer_optional",
+      "why_needed": "用于判断哪些内容可复用，哪些信源缺口需要补。"
+    },
+    {
+      "examples": [
+        "Shopify collaborator",
+        "WordPress 编辑权限",
+        "技术对接人微信"
+      ],
+      "id": "access",
+      "label": "后台和发布权限",
+      "question": "是否能提供官网/CMS/Search Console/Bing Webmaster/公众号/知乎/小红书等权限或对接人？",
+      "required": false,
+      "section": "权限",
+      "source": "customer_optional",
+      "why_needed": "用于决定我们能否直接执行，而不只停留在方案。"
+    },
+    {
+      "examples": [
+        "市场负责人",
+        "产品负责人",
+        "法务审核人"
+      ],
+      "id": "publishing_team",
+      "label": "内容和审核协作人",
+      "question": "谁提供真实素材？谁审核事实？谁确认发布？",
+      "required": false,
+      "section": "协作",
+      "source": "customer_optional",
+      "why_needed": "用于建立人机协作发布流水线。"
+    },
+    {
+      "examples": [
+        "官网标题和描述",
+        "媒体报道",
+        "公开价格和产品信息"
+      ],
+      "id": "public_facts",
+      "label": "公开品牌事实",
+      "question": "我们会从官网、搜索结果、媒体报道、百科/目录页补齐公开事实。",
+      "required": false,
+      "section": "我们可补齐",
+      "source": "auto_discoverable",
+      "why_needed": "用于在客户资料不完整时先建立可验证初稿。"
+    },
+    {
+      "examples": [
+        "竞品官网",
+        "行业榜单",
+        "第三方测评"
+      ],
+      "id": "competitor_sources",
+      "label": "竞品引用源",
+      "question": "我们会检索竞品官网、第三方评测、社区和媒体来源。",
+      "required": false,
+      "section": "我们可补齐",
+      "source": "auto_discoverable",
+      "why_needed": "用于反推 AI 为什么更愿意引用竞品。"
+    },
+    {
+      "examples": [
+        "品牌心智问题",
+        "高转化问题",
+        "风险防御问题"
+      ],
+      "id": "expanded_queries",
+      "label": "扩展问题池",
+      "question": "我们会把客户粗略问题扩展为品牌型、品类型、转化型、对比型、风险型问题。",
+      "required": false,
+      "section": "我们可补齐",
+      "source": "auto_discoverable",
+      "why_needed": "用于覆盖品效合一场景。"
+    },
+    {
+      "examples": [],
+      "id": "baseline_metrics",
+      "label": "Day 0 baseline",
+      "question": "系统采样后生成，不要求客户填写。",
+      "required": false,
+      "section": "内部生成",
+      "source": "internal_generated",
+      "why_needed": "用于记录推荐占有率、绝对排序、引用源、描述质量。"
+    },
+    {
+      "examples": [],
+      "id": "action_plan",
+      "label": "动作权重和执行清单",
+      "question": "系统诊断后生成，不要求客户填写。",
+      "required": false,
+      "section": "内部生成",
+      "source": "internal_generated",
+      "why_needed": "用于决定官网、schema、feed、内容、第三方信源的执行顺序。"
+    }
+  ],
+  "schema_version": "geo.customer_intake.v1"
+}

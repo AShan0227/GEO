@@ -1,0 +1,5160 @@
+{
+  "drift_rules": [
+    {
+      "failure_message": "Content volume is not a north-star metric. Features must optimize recommendation, rank, narrative, citation, or evidence quality.",
+      "rule_id": "no_content_volume_metric"
+    },
+    {
+      "failure_message": "A diagnosis without EvidenceBundle must be downgraded to uncertain.",
+      "rule_id": "no_unbacked_diagnosis"
+    },
+    {
+      "failure_message": "Metrics without formula, version, and data lineage cannot be displayed.",
+      "rule_id": "no_unversioned_metric"
+    },
+    {
+      "failure_message": "Observed changes cannot be described as causal without mechanism or holdout support.",
+      "rule_id": "no_causal_language_without_attribution"
+    },
+    {
+      "failure_message": "A core feature must map to recommendation share, absolute rank, or narrative quality.",
+      "rule_id": "no_feature_without_north_star"
+    },
+    {
+      "failure_message": "上线验收不能只跑本地单元测试；必须包含 benchmark 映射、开源源码对比、压力测试和产品方案漂移检查。",
+      "rule_id": "no_validation_without_benchmark_source_comparison"
+    },
+    {
+      "failure_message": "1000 轮压力测试不能是十次孤立运行；必须携带上一批 optimizer state 并记录每批优化动作。",
+      "rule_id": "no_stress_campaign_without_iteration_state"
+    }
+  ],
+  "evidence_contract": {
+    "allowed_evidence_types": [
+      "raw_answer",
+      "citation",
+      "crawl_result",
+      "schema_check",
+      "bot_log",
+      "claim_match",
+      "competitor_comparison",
+      "sampling_run",
+      "surface_asset",
+      "content_artifact",
+      "retest_result",
+      "intake_response",
+      "autofill_evidence",
+      "action_queue",
+      "approval_record",
+      "audit_log",
+      "query_plan",
+      "sampling_protocol",
+      "brand_score_breakdown",
+      "platform_preference_observation",
+      "execution_plan",
+      "drift_report",
+      "sop_step",
+      "source_observation",
+      "collection_artifact",
+      "self_reported_source_lead",
+      "collector_requirement",
+      "readiness_report",
+      "public_data_source",
+      "customer_connector",
+      "ai_entry_account",
+      "manual_capture_sop",
+      "auth_session",
+      "secret_record",
+      "scheduled_job",
+      "capture_artifact",
+      "billing_account",
+      "simulation_round",
+      "simulation_group_review",
+      "simulation_retrospective",
+      "simulated_customer_profile",
+      "validation_task",
+      "benchmark_reference",
+      "open_source_comparison",
+      "stress_result",
+      "navigation_check",
+      "stress_campaign_report",
+      "iteration_batch_review",
+      "iteration_optimization",
+      "research_artifact",
+      "web_app_capture",
+      "page_snapshot",
+      "human_intervention_request",
+      "auto_execution_artifact",
+      "repair_execution_run",
+      "pre_real_stress_report",
+      "real_validation_payload",
+      "real_validation_readiness_report",
+      "product_identity_config",
+      "sensitive_data_report",
+      "secret_manifest_record",
+      "ranking_item",
+      "source_snapshot",
+      "action_history",
+      "content_experiment_record",
+      "publication_action_experiment",
+      "content_visibility_result",
+      "publication_feedback"
+    ],
+    "attribution_levels": [
+      "observed",
+      "mechanism_supported",
+      "causal_likely"
+    ],
+    "must_have_for_deterministic_output": [
+      "diagnosis requires EvidenceBundle",
+      "metric requires formula and version",
+      "action recommendation requires diagnosis, target metric, expected mechanism, evidence, and retest plan",
+      "customer-facing effectiveness claim requires RetestResult and AttributionLevel",
+      "intake-derived project configuration requires IntakeResponse",
+      "autofill suggestion requires AutofillEvidence and approval boundary",
+      "queued SaaS action requires ActionQueue, ApprovalRecord when customer-visible, and AuditLog",
+      "AI self-reported source requires explicit citation, source snapshot, customer-controlled artifact, or claim-source match before deterministic output.",
+      "sampling intelligence recommendation requires CollectionArtifact/SourceObservation and readiness status for the collection channel.",
+      "free/public search source can discover candidates but must be corroborated before customer-facing rank claims",
+      "customer connector data must be scoped to workspace/project and permissioned by the customer",
+      "AI entry sampling requires account, region, model, capture mode, raw answer, and screenshot/citation metadata",
+      "production secret management stores references/fingerprints/redactions, not plaintext API keys",
+      "100-round simulation requires grouped retrospectives, issue counts, plan comparison, and persisted JSON/Markdown artifacts",
+      "300-task validation requires task-level evidence, group retrospectives, benchmark mapping, open-source comparison, stress results, and persisted JSON/Markdown artifacts",
+      "1000-round stress validation requires ten batch reviews, optimizer state carry-forward, engineering-vs-operational issue split, and persisted JSON/Markdown artifacts",
+      "free-first research collection requires ResearchArtifact/WebAppCapture with channel, timestamp, hash, and fallback issue state",
+      "web/app AI entry sampling requires raw answer plus screenshot path, page snapshot path, or explicit capture metadata",
+      "auto repair effectiveness requires AutoExecutionRun, concrete artifacts, human intervention state when needed, and later retest evidence",
+      "500-round pre-real validation requires PreRealStressReport with batch reviews, optimizer state carry-forward, and simulation-vs-real boundary text",
+      "real validation cannot start until RealValidationReadinessReport confirms minimum brand fields and at least one sampling route",
+      "customer-visible reports must pass sensitive data hygiene before export",
+      "secret manifests may contain fingerprints and redacted values but never raw phones, emails, API secrets, 2FA codes, or password locations",
+      "product-facing surfaces must use 刺猬 / Hedgehog as product identity while keeping GEO as category",
+      "content publication experiments require hypothesis, controlled variable, channel, baseline metrics, visibility evidence, retest result, and attribution level before becoming strategy memory."
+    ]
+  },
+  "feature_contracts": [
+    {
+      "acceptance_criteria": [
+        "保存 raw answer 和采样元数据。",
+        "支持多轮采样。",
+        "API、UI、search 模式分开标记。"
+      ],
+      "evidence_required": [
+        "raw_answer",
+        "sampling_run"
+      ],
+      "feature_id": "ai_ranking_lab",
+      "feature_name": "AI Ranking Lab",
+      "inputs": [
+        "Brand",
+        "Competitor",
+        "Query",
+        "Provider"
+      ],
+      "metrics": [
+        "recommendation_share",
+        "absolute_rank"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift"
+      ],
+      "outputs": [
+        "SamplingRun",
+        "RawAnswer",
+        "RankingItem"
+      ],
+      "problem": "当前无法稳定、可复测地知道品牌在各 AI 入口的推荐和排序表现。",
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "抽取显性 URL。",
+        "抽取 answer claim。",
+        "隐性引用标注为推断。"
+      ],
+      "evidence_required": [
+        "raw_answer",
+        "citation",
+        "claim_match"
+      ],
+      "feature_id": "citation_lab",
+      "feature_name": "Citation Lab",
+      "inputs": [
+        "RawAnswer",
+        "CandidateSource",
+        "SourceSnapshot"
+      ],
+      "metrics": [
+        "citation_score"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift"
+      ],
+      "outputs": [
+        "Citation",
+        "Claim",
+        "ClaimSourceMatch"
+      ],
+      "problem": "当前无法判断 AI 引用了哪些来源，以及来源是否支撑推荐理由。",
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "区分正向推荐和负面提及。",
+        "错误事实绑定 evidence span。",
+        "负面提及不计入推荐。"
+      ],
+      "evidence_required": [
+        "raw_answer",
+        "claim_match"
+      ],
+      "feature_id": "narrative_quality_scorer",
+      "feature_name": "Narrative Quality Scorer",
+      "inputs": [
+        "RawAnswer",
+        "BrandFact",
+        "EvidenceSpan"
+      ],
+      "metrics": [
+        "narrative_quality"
+      ],
+      "north_star_link": [
+        "ai_narrative_quality_guardrail"
+      ],
+      "outputs": [
+        "NarrativeScore",
+        "FactError",
+        "RiskTerm"
+      ],
+      "problem": "排名提升不能以负面、错误或过时描述为代价。",
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "区分官网和第三方来源。",
+        "标注竞品来源差距。",
+        "不把相关性写成因果。"
+      ],
+      "evidence_required": [
+        "citation",
+        "competitor_comparison",
+        "claim_match"
+      ],
+      "feature_id": "source_evidence_map",
+      "feature_name": "Source Evidence Map",
+      "inputs": [
+        "Citation",
+        "SourcePage",
+        "Competitor"
+      ],
+      "metrics": [
+        "citation_score"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift"
+      ],
+      "outputs": [
+        "SourceCluster",
+        "SourceGap",
+        "CompetitorSourceDelta"
+      ],
+      "problem": "当前无法看清官网、第三方、媒体、社区、百科和竞品信源之间的关系。",
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "检查 robots、sitemap、schema 和 HTML 可读性。",
+        "输出每个问题的证据。",
+        "不凭空判断 AI 不信任。"
+      ],
+      "evidence_required": [
+        "crawl_result",
+        "schema_check",
+        "bot_log"
+      ],
+      "feature_id": "site_adoption_audit",
+      "feature_name": "Site Adoption Audit",
+      "inputs": [
+        "WebsiteURL",
+        "RobotsTxt",
+        "Sitemap",
+        "Schema"
+      ],
+      "metrics": [
+        "extractability_score",
+        "diagnosis_confidence"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift"
+      ],
+      "outputs": [
+        "CrawlResult",
+        "SchemaCheck",
+        "ExtractabilityIssue"
+      ],
+      "problem": "品牌官网可能存在 AI 抓不到、看不懂、抽不出的问题。",
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "无证据输出不确定。",
+        "诊断绑定 EvidenceBundle。",
+        "诊断能映射动作。"
+      ],
+      "evidence_required": [
+        "raw_answer",
+        "crawl_result",
+        "schema_check",
+        "bot_log",
+        "competitor_comparison"
+      ],
+      "feature_id": "failure_diagnosis_engine",
+      "feature_name": "Failure Diagnosis Engine",
+      "inputs": [
+        "RawAnswer",
+        "CrawlResult",
+        "SchemaCheck",
+        "Citation",
+        "CompetitorComparison"
+      ],
+      "metrics": [
+        "diagnosis_confidence"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "outputs": [
+        "Diagnosis",
+        "EvidenceBundle",
+        "DiagnosisConfidence"
+      ],
+      "problem": "失败原因必须细颗粒度且有证据，不能输出幻觉诊断。",
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "动作绑定失败原因。",
+        "动作绑定目标指标。",
+        "动作绑定复测日期。",
+        "动作优先级公式显式包含品牌价值、业务价值、证据置信度、成本和合规风险。"
+      ],
+      "evidence_required": [
+        "raw_answer",
+        "crawl_result",
+        "schema_check",
+        "claim_match",
+        "retest_result"
+      ],
+      "feature_id": "action_weight_engine",
+      "feature_name": "Action Weight Engine",
+      "inputs": [
+        "Diagnosis",
+        "MetricDelta",
+        "QueryWeight",
+        "BrandValue",
+        "BusinessValue",
+        "ComplianceRisk",
+        "EvidenceBundle"
+      ],
+      "metrics": [
+        "action_priority"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "outputs": [
+        "Action",
+        "ActionPriority",
+        "RetestPlan"
+      ],
+      "problem": "优化动作必须按期望收益排序，不能平均执行或凭感觉执行。",
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "生成 AI 可读资产。",
+        "事实与人类页面一致。",
+        "asset 可被 crawler 抓取。"
+      ],
+      "evidence_required": [
+        "surface_asset",
+        "crawl_result",
+        "schema_check"
+      ],
+      "feature_id": "ai_native_surface_builder",
+      "feature_name": "AI Native Surface Builder",
+      "inputs": [
+        "BrandFact",
+        "ProductFact",
+        "FAQ",
+        "Evidence"
+      ],
+      "metrics": [
+        "extractability_score",
+        "citation_score"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "outputs": [
+        "SurfaceAsset",
+        "SchemaJsonLd",
+        "CleanMarkdown",
+        "Feed"
+      ],
+      "problem": "给人看的网页不一定适合 AI 抓取、理解和引用。",
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "内容任务来自缺口。",
+        "机器派单人类审核。",
+        "内容评分包含审核风险。"
+      ],
+      "evidence_required": [
+        "content_artifact",
+        "claim_match",
+        "competitor_comparison"
+      ],
+      "feature_id": "content_task_system",
+      "feature_name": "Content Task System",
+      "inputs": [
+        "SourceGap",
+        "Query",
+        "BrandFact",
+        "ComplianceRule"
+      ],
+      "metrics": [
+        "citation_readiness"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "outputs": [
+        "ContentTask",
+        "ContentArtifact",
+        "CitationReadinessScore"
+      ],
+      "problem": "内容不能靠铺量，必须围绕引用缺口、审核风险和真实素材组织。",
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "每个规模化发布动作必须记录假设、变量、渠道、问题族、目标平台、baseline 和复测计划。",
+        "内容数量不能作为北极星；规模化发布实验只能作为反推 AI 采纳函数和发布优先级函数的数据来源。",
+        "只有具备可见性证据、Day 7/14/30 复测和归因等级的动作，才能沉淀为方法论或策略记忆。"
+      ],
+      "evidence_required": [
+        "content_experiment_record",
+        "content_artifact",
+        "action_history",
+        "content_visibility_result",
+        "retest_result"
+      ],
+      "feature_id": "content_experiment_library",
+      "feature_name": "Content Publication Experiment Library",
+      "inputs": [
+        "ExperimentHypothesis",
+        "ContentArtifact",
+        "PublicationChannel",
+        "BaselineMetrics",
+        "RetestResult"
+      ],
+      "metrics": [
+        "action_priority",
+        "citation_readiness",
+        "lift",
+        "attribution_level"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "outputs": [
+        "ContentExperimentRecord",
+        "PublishPriority",
+        "ExperimentLearning",
+        "MethodologyUpdate"
+      ],
+      "problem": "规模化发布如果只看内容数量，会退化为撞概率；必须把每次发布变成可复测、可归因、可学习的动作实验。",
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "记录 baseline 和 retest。",
+        "记录归因等级。",
+        "只从有证据实验学习。"
+      ],
+      "evidence_required": [
+        "sampling_run",
+        "retest_result"
+      ],
+      "feature_id": "experiment_memory",
+      "feature_name": "Experiment Memory",
+      "inputs": [
+        "Experiment",
+        "Action",
+        "RetestResult",
+        "AttributionLevel"
+      ],
+      "metrics": [
+        "lift",
+        "attribution_level"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "outputs": [
+        "StrategyMemoryEntry",
+        "ActionEffectiveness"
+      ],
+      "problem": "每轮实验必须沉淀经验，否则每个客户都从零开始。",
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "统一 adapter 接口。",
+        "离线、人工录入和 API 模式明确分开。",
+        "没有凭证不能伪造 live 结果。"
+      ],
+      "evidence_required": [
+        "raw_answer",
+        "sampling_run"
+      ],
+      "feature_id": "provider_adapter_layer",
+      "feature_name": "Provider Adapter Layer",
+      "inputs": [
+        "ProviderRequest",
+        "Credential",
+        "InjectedClient",
+        "OfflineFixture"
+      ],
+      "metrics": [
+        "recommendation_share",
+        "absolute_rank"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift"
+      ],
+      "outputs": [
+        "ProviderResponse",
+        "RawAnswer",
+        "ProviderAvailability"
+      ],
+      "problem": "ChatGPT、豆包、Kimi、元宝、DeepSeek、Perplexity、Gemini 等入口必须被统一采样，不能每个平台一套散乱脚本。",
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "每轮采样保存完整元数据。",
+        "失败重试和失败原因可审计。",
+        "API、UI、search、manual 模式不能混算。"
+      ],
+      "evidence_required": [
+        "raw_answer",
+        "sampling_run"
+      ],
+      "feature_id": "sampling_orchestrator",
+      "feature_name": "Sampling Orchestrator",
+      "inputs": [
+        "SamplingJob",
+        "ProviderAdapter",
+        "RetryPolicy",
+        "PromptSet"
+      ],
+      "metrics": [
+        "recommendation_share",
+        "absolute_rank"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift"
+      ],
+      "outputs": [
+        "SamplingRun",
+        "RawAnswer",
+        "SamplingError"
+      ],
+      "problem": "多平台、多问题、多轮采样必须可重试、可审计、可复测。",
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "核心对象能 round-trip。",
+        "证据和指标保留 source ids。",
+        "schema 初始化可重复执行。"
+      ],
+      "evidence_required": [
+        "raw_answer",
+        "citation",
+        "sampling_run",
+        "retest_result"
+      ],
+      "feature_id": "sqlite_storage",
+      "feature_name": "SQLite Evidence Storage",
+      "inputs": [
+        "Project",
+        "SamplingRun",
+        "RawAnswer",
+        "RankingItem",
+        "Citation",
+        "Diagnosis",
+        "Action",
+        "Experiment"
+      ],
+      "metrics": [
+        "recommendation_share",
+        "absolute_rank",
+        "diagnosis_confidence",
+        "action_priority",
+        "lift"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "outputs": [
+        "PersistedRecord",
+        "ProjectSnapshot",
+        "EvidenceBundle"
+      ],
+      "problem": "没有结构化存储就无法沉淀实验记忆，也无法让客户审计结果来源。",
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "离线答案可端到端入库。",
+        "按 sampling_mode 分开计算指标。",
+        "快照能复现报告所需数据。"
+      ],
+      "evidence_required": [
+        "raw_answer",
+        "citation",
+        "sampling_run",
+        "retest_result"
+      ],
+      "feature_id": "project_workflow",
+      "feature_name": "Project Workflow",
+      "inputs": [
+        "Project",
+        "OfflineAnswerInput",
+        "Competitor",
+        "SourceDomain"
+      ],
+      "metrics": [
+        "recommendation_share",
+        "absolute_rank",
+        "diagnosis_confidence",
+        "action_priority"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "outputs": [
+        "IngestResult",
+        "ComputedMetric",
+        "ProjectSnapshot"
+      ],
+      "problem": "客户项目需要从样本录入到指标、证据、诊断、动作形成闭环。",
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "报告输出稳定。",
+        "不把相关性写成确定因果。",
+        "每个结论能回到原始证据或指标来源。"
+      ],
+      "evidence_required": [
+        "raw_answer",
+        "citation",
+        "sampling_run",
+        "retest_result"
+      ],
+      "feature_id": "reporting",
+      "feature_name": "Customer Reporting",
+      "inputs": [
+        "ProjectSnapshot",
+        "ReportDataset",
+        "EvidenceBundle"
+      ],
+      "metrics": [
+        "recommendation_share",
+        "absolute_rank",
+        "narrative_quality",
+        "citation_score",
+        "action_priority",
+        "lift",
+        "attribution_level"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "outputs": [
+        "MarkdownReport",
+        "JsonExport"
+      ],
+      "problem": "客户需要看懂北极星变化、失败原因、下一步动作和证据边界。",
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "HTML 可本地打开。",
+        "关键指标和证据摘要可见。",
+        "所有数据内嵌且可追溯。"
+      ],
+      "evidence_required": [
+        "raw_answer",
+        "citation",
+        "sampling_run",
+        "retest_result"
+      ],
+      "feature_id": "dashboard",
+      "feature_name": "Local HTML Dashboard",
+      "inputs": [
+        "ReportDataset",
+        "JsonExport"
+      ],
+      "metrics": [
+        "recommendation_share",
+        "absolute_rank",
+        "narrative_quality",
+        "citation_score",
+        "action_priority",
+        "lift"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "outputs": [
+        "SingleFileHtmlDashboard"
+      ],
+      "problem": "上线早期需要无需部署前端服务也能给客户展示可审计结果。",
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "init-db、ingest-sample、run-demo、report、dashboard、governance-check 可执行。",
+        "命令失败时有非零退出码。",
+        "输出路径可配置。"
+      ],
+      "evidence_required": [
+        "raw_answer",
+        "sampling_run"
+      ],
+      "feature_id": "cli",
+      "feature_name": "GEO CLI",
+      "inputs": [
+        "Command",
+        "BrandFile",
+        "DatabasePath",
+        "OutputPath"
+      ],
+      "metrics": [
+        "recommendation_share",
+        "absolute_rank",
+        "action_priority"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "outputs": [
+        "Database",
+        "ReportArtifact",
+        "DashboardArtifact",
+        "GovernanceResult"
+      ],
+      "problem": "开发、运营和交付团队需要一个稳定入口跑完整产品链路。",
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "Intake 字段必须映射到采样、诊断、动作或复测需要。",
+        "缺失材料必须转成可执行补齐项。",
+        "不采集泛 CRM 联系人或销售机会字段。"
+      ],
+      "evidence_required": [
+        "intake_response"
+      ],
+      "feature_id": "customer_intake",
+      "feature_name": "Customer Intake",
+      "inputs": [
+        "BrandMaterial",
+        "CompetitorMaterial",
+        "BusinessGoal",
+        "ComplianceBoundary",
+        "AccessChecklist"
+      ],
+      "metrics": [
+        "recommendation_share",
+        "absolute_rank",
+        "narrative_quality"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "outputs": [
+        "IntakeResponse",
+        "BrandProfile",
+        "QueryUniverse",
+        "PlatformPriority",
+        "AccessChecklist"
+      ],
+      "problem": "客户材料如果没有结构化进入项目，就无法设计可复测问题池、平台优先级和合规边界。",
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "每个补全建议必须保存来源和置信边界。",
+        "影响公开 claim 或执行动作的补全必须进入审批。",
+        "补全目标只能是北极星采样、证据、诊断或执行闭环所需字段。"
+      ],
+      "evidence_required": [
+        "intake_response",
+        "autofill_evidence",
+        "approval_record",
+        "claim_match"
+      ],
+      "feature_id": "intake_autofill",
+      "feature_name": "Intake Autofill",
+      "inputs": [
+        "IntakeResponse",
+        "WebsiteURL",
+        "ExistingAsset",
+        "EvidenceBundle"
+      ],
+      "metrics": [
+        "diagnosis_confidence",
+        "action_priority"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "outputs": [
+        "AutofillSuggestion",
+        "MissingField",
+        "ApprovalRequest"
+      ],
+      "problem": "自动补全客户材料如果没有证据和人工确认，会把猜测带入采样、诊断和执行。",
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "所有记录必须有 workspace/project scope。",
+        "动作队列必须能追溯目标指标、证据和审批状态。",
+        "不得引入联系人 pipeline、销售机会或泛 CRM 活动表。"
+      ],
+      "evidence_required": [
+        "intake_response",
+        "action_queue",
+        "approval_record",
+        "audit_log"
+      ],
+      "feature_id": "saas_repository",
+      "feature_name": "SaaS Repository",
+      "inputs": [
+        "Workspace",
+        "BrandProject",
+        "IntakeResponse",
+        "ActionQueueItem",
+        "ApprovalRequest",
+        "AuditLogEntry"
+      ],
+      "metrics": [
+        "action_priority",
+        "lift",
+        "attribution_level"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "outputs": [
+        "ScopedRecord",
+        "ActionQueue",
+        "ApprovalRecord",
+        "AuditLog"
+      ],
+      "problem": "多租户骨架需要在 workspace 内保存项目、intake、动作、审批和审计，而不能污染核心证据模型或变成泛 CRM。",
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "Web console 必须展示北极星指标、证据摘要和下一步动作。",
+        "客户可见状态必须来自 repository 和 report dataset，不能临场编造。",
+        "界面只服务 onboarding 和执行闭环，不能扩展成泛 CRM 工作台。"
+      ],
+      "evidence_required": [
+        "raw_answer",
+        "sampling_run",
+        "intake_response",
+        "action_queue",
+        "approval_record",
+        "audit_log"
+      ],
+      "feature_id": "saas_web_console",
+      "feature_name": "SaaS Web Console",
+      "inputs": [
+        "Workspace",
+        "ProjectSnapshot",
+        "ReportDataset",
+        "ActionQueue",
+        "ApprovalRecord",
+        "AuditLog"
+      ],
+      "metrics": [
+        "recommendation_share",
+        "absolute_rank",
+        "narrative_quality",
+        "action_priority"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "outputs": [
+        "WebConsole",
+        "ReportView",
+        "ActionQueueView",
+        "ApprovalView",
+        "AuditView"
+      ],
+      "problem": "客户和交付团队需要一个本地可运行的 SaaS 骨架查看 intake、项目指标、动作队列、审批和审计状态。",
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "生成四类问题。",
+        "每个问题有权重解释。",
+        "采样协议固定 Day 0/7/14/30 且 mode 分离。"
+      ],
+      "evidence_required": [
+        "query_plan",
+        "sampling_protocol"
+      ],
+      "feature_id": "query_strategy",
+      "feature_name": "Query Strategy Planner",
+      "inputs": [
+        "Brand",
+        "Product",
+        "CompetitorSet",
+        "BusinessGoal",
+        "PlatformPriority"
+      ],
+      "metrics": [
+        "query_priority"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "outputs": [
+        "QueryPlan",
+        "QueryVariant",
+        "QueryWeight",
+        "SamplingProtocol"
+      ],
+      "problem": "问题池不能平均优化，必须按品牌心智、高转化和风险防御做品效合一排序。",
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "实现 Σ(QueryWeight × PlatformWeight × OutcomeScore × Confidence)。",
+        "OutcomeScore 包含 recommendation/rank/narrative/citation/competitor_delta。",
+        "缺失 confidence 必须降权。"
+      ],
+      "evidence_required": [
+        "brand_score_breakdown",
+        "sampling_run",
+        "raw_answer"
+      ],
+      "feature_id": "brand_score_engine",
+      "feature_name": "AI Brand Score Engine",
+      "inputs": [
+        "QueryWeight",
+        "PlatformWeight",
+        "OutcomeScore",
+        "Confidence"
+      ],
+      "metrics": [
+        "ai_brand_score"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "outputs": [
+        "AIBrandScoreResult",
+        "ScoreBreakdown"
+      ],
+      "problem": "方案中的 AI Brand Score 必须是可执行数学公式，不能只停留在文档。",
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "区分 citation selection、claim support、answer absorption。",
+        "输出 certainty。",
+        "不把观察偏好写成确定平台算法。"
+      ],
+      "evidence_required": [
+        "platform_preference_observation",
+        "citation",
+        "claim_match"
+      ],
+      "feature_id": "platform_preference_learning",
+      "feature_name": "Platform Preference Learning",
+      "inputs": [
+        "CitationPreferenceObservation",
+        "Citation",
+        "ClaimSourceMatch"
+      ],
+      "metrics": [
+        "platform_preference_score"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift"
+      ],
+      "outputs": [
+        "PlatformCitationProfile",
+        "PlatformSourceGap"
+      ],
+      "problem": "Citation Lab 必须沉淀平台偏好画像，而不是只抽 URL。",
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "覆盖方案 7.1 的细颗粒动作。",
+        "每个动作绑定 failure_type、target_metric、expected_mechanism 和 evidence_required。"
+      ],
+      "evidence_required": [
+        "claim_match",
+        "crawl_result",
+        "schema_check",
+        "content_artifact"
+      ],
+      "feature_id": "action_catalog",
+      "feature_name": "Granular Action Catalog",
+      "inputs": [
+        "FailureType",
+        "EvidenceBundle",
+        "MetricContract"
+      ],
+      "metrics": [
+        "action_priority"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "outputs": [
+        "ActionCatalogEntry"
+      ],
+      "problem": "动作不能停留在写文章/修 schema，要拆到可执行颗粒度。",
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "评分覆盖真实经验、数据、案例、FAQ、价格、对比表、证据、更新时间和审核风险。",
+        "明确机器任务和人工必填素材。"
+      ],
+      "evidence_required": [
+        "content_artifact",
+        "claim_match"
+      ],
+      "feature_id": "content_methodology",
+      "feature_name": "AI Citation Content Methodology",
+      "inputs": [
+        "ContentDraft",
+        "EvidencePoint",
+        "ComplianceRule"
+      ],
+      "metrics": [
+        "citation_readiness"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "outputs": [
+        "ContentMethodologyScore",
+        "HumanMachineWorkflow"
+      ],
+      "problem": "内容系统必须判断什么内容值得发，而不是铺量。",
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "动作分流到 technical/content/source/reputation/retest 包。",
+        "无证据动作必须 blocked。",
+        "每包有 owner、approval、before/after evidence 和 retest day。"
+      ],
+      "evidence_required": [
+        "execution_plan",
+        "action_queue",
+        "approval_record",
+        "audit_log"
+      ],
+      "feature_id": "execution_planner",
+      "feature_name": "Managed Execution Planner",
+      "inputs": [
+        "ActionCatalogEntry",
+        "ContentMethodologyScore",
+        "EvidenceBundle"
+      ],
+      "metrics": [
+        "action_priority"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "outputs": [
+        "ExecutionPlan",
+        "ExecutionPackage"
+      ],
+      "problem": "我们是托管服务，必须把诊断和动作转成可执行包，而不是只给建议。",
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "能标记 implemented/partial/missing/blocked_external。",
+        "能列出缺失 feature/file/test。",
+        "真实外部依赖不能误报成本地完成。"
+      ],
+      "evidence_required": [
+        "drift_report"
+      ],
+      "feature_id": "drift_monitor",
+      "feature_name": "Product Drift Monitor",
+      "inputs": [
+        "FinalPlanCapability",
+        "FeatureContract",
+        "ImplementationContract",
+        "RepositoryFiles"
+      ],
+      "metrics": [
+        "plan_coverage"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "outputs": [
+        "ProductDriftReport",
+        "CapabilityCoverage"
+      ],
+      "problem": "governance 不能只检查文件存在，必须对照最终方案输出缺口报告。",
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "检查 top-level registry 完整性。",
+        "检查 feature/metric/evidence/review gate/implementation traceability。",
+        "release 模式必须拦截未实现必需模块。"
+      ],
+      "evidence_required": [
+        "drift_report"
+      ],
+      "feature_id": "governance_harness",
+      "feature_name": "GEO Product Governance Harness",
+      "inputs": [
+        "RequirementRegistry",
+        "FeatureContract",
+        "ImplementationContract",
+        "MetricContract",
+        "EvidenceContract"
+      ],
+      "metrics": [
+        "plan_coverage"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "outputs": [
+        "GovernanceCheckSummary",
+        "ReviewGateResult"
+      ],
+      "problem": "所有方案能力、指标、证据和实现状态必须被统一门禁检查，避免遗漏、跑偏和幻觉。",
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "SOP 必须区分客户输入和内部动作。",
+        "SOP 必须覆盖 Day 0 baseline、诊断、动作执行、Day 7/14/30 复测和策略学习。",
+        "每个步骤必须有证据要求和退出门槛。"
+      ],
+      "evidence_required": [
+        "sop_step",
+        "intake_response",
+        "execution_plan"
+      ],
+      "feature_id": "customer_project_sop",
+      "feature_name": "Customer Project SOP",
+      "inputs": [
+        "IntakeResponse",
+        "QueryPlan",
+        "ExecutionPlan",
+        "RetestResult"
+      ],
+      "metrics": [
+        "plan_coverage"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "outputs": [
+        "SopStep",
+        "CustomerProjectSop",
+        "ExitGate"
+      ],
+      "problem": "客户项目如果没有标准流程，采样、诊断、执行、复测和学习会在交付中断裂。",
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "采样计划必须覆盖 AI 入口、SERP、公开网页、客户一方数据和人工采样。",
+        "必须区分自动采样、API 采样、人工采样和客户连接器。",
+        "必须给员工输出可执行准备清单，并标注保密项和责任人。"
+      ],
+      "evidence_required": [
+        "collector_requirement",
+        "sampling_protocol",
+        "readiness_report"
+      ],
+      "feature_id": "sampling_intelligence",
+      "feature_name": "Sampling Intelligence System",
+      "inputs": [
+        "BrandProfile",
+        "PlatformPriority",
+        "QueryPlan",
+        "OperatorRequirement",
+        "CustomerAccess"
+      ],
+      "metrics": [
+        "plan_coverage",
+        "source_reliability"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "outputs": [
+        "SamplingIntelligencePlan",
+        "CollectionChannel",
+        "OperatorRequirementChecklist",
+        "IntelligenceReadinessReport"
+      ],
+      "problem": "没有稳定采样情报系统时，GEO 排序诊断会依赖一次性回答、猜测来源或不可复测的运营经验。",
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "S/A/B/C/D 来源等级必须有明确评分规则。",
+        "AI 自报来源没有验证时必须被封顶，不能支持确定性输出。",
+        "客户一方日志、Search Console、CMS/feed 等必须是一等来源。"
+      ],
+      "evidence_required": [
+        "source_observation",
+        "collection_artifact",
+        "claim_match"
+      ],
+      "feature_id": "source_reliability",
+      "feature_name": "Source Reliability Gate",
+      "inputs": [
+        "CollectionArtifact",
+        "SourceObservation",
+        "ClaimSourceMatch"
+      ],
+      "metrics": [
+        "source_reliability"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "outputs": [
+        "SourceReliabilityScore",
+        "ReliabilityGateResult",
+        "DeterministicAllowedFlag"
+      ],
+      "problem": "来源如果不分层，系统会把 AI 编出来的来源、真实引用、客户一方日志混在一起，导致诊断幻觉。",
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "必须能生成要求 AI 诚实披露来源的追问 prompt。",
+        "必须把 AI 自报来源标记为 lead_only、corroborated、explicitly_cited 或 contradicted。",
+        "没有独立验证的自报来源不能进入确定性诊断。"
+      ],
+      "evidence_required": [
+        "raw_answer",
+        "citation",
+        "self_reported_source_lead",
+        "source_observation",
+        "claim_match"
+      ],
+      "feature_id": "ai_source_interrogation",
+      "feature_name": "AI Source Interrogation",
+      "inputs": [
+        "RawAnswer",
+        "PreviousQuery",
+        "SelfReportedSourceLead",
+        "ExplicitCitation"
+      ],
+      "metrics": [
+        "source_reliability",
+        "citation_score"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "outputs": [
+        "SourceLeadAssessment",
+        "CorroborationStatus",
+        "ReliabilityObservation"
+      ],
+      "problem": "反复追问 AI 信息来源可能得到有用线索，但平台未必诚实或准确，必须黑盒化验证。",
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "必须覆盖 Common Crawl、自建 metasearch、官网抓取和客户免费一方数据。",
+        "必须明确免费源的局限和付费 API 升级条件。"
+      ],
+      "evidence_required": [
+        "public_data_source",
+        "collection_artifact",
+        "source_observation"
+      ],
+      "feature_id": "free_public_data_sources",
+      "feature_name": "Free Public Data Sources",
+      "inputs": [
+        "BrandDomain",
+        "QueryPlan",
+        "PublicDataSourceConfig"
+      ],
+      "metrics": [
+        "source_reliability",
+        "plan_coverage"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "outputs": [
+        "PublicDataSourcePlan",
+        "PublicDataSourceReadiness",
+        "EscalationRule"
+      ],
+      "problem": "如果没有免费/公开数据源策略，早期采样成本高且容易把不稳定搜索结果误当证据。",
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "必须覆盖官网/CMS、Search Console、Bing Webmaster、GA4、日志和 feed。",
+        "每个连接器必须有权限、采集数据、验证点和无权限 fallback。"
+      ],
+      "evidence_required": [
+        "customer_connector",
+        "collector_requirement",
+        "source_observation",
+        "bot_log",
+        "crawl_result",
+        "schema_check"
+      ],
+      "feature_id": "customer_connectors",
+      "feature_name": "Customer Connectors",
+      "inputs": [
+        "CustomerAccess",
+        "ConnectorRequirement",
+        "BrandProject"
+      ],
+      "metrics": [
+        "connector_readiness",
+        "source_reliability"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "outputs": [
+        "CustomerConnectorPlan",
+        "ConnectorReadinessReport",
+        "FallbackPlan"
+      ],
+      "problem": "没有客户一方权限时只能公开诊断，无法证明 bot 可见性、索引、转化和 feed 质量。",
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "必须覆盖 ChatGPT、豆包、Kimi、元宝、DeepSeek、Perplexity、Gemini。",
+        "必须说明 API/UI/search/manual 采样分离。"
+      ],
+      "evidence_required": [
+        "ai_entry_account",
+        "manual_capture_sop",
+        "sampling_run",
+        "raw_answer",
+        "capture_artifact"
+      ],
+      "feature_id": "ai_entry_access",
+      "feature_name": "AI Entry Access",
+      "inputs": [
+        "AIPlatformAccount",
+        "APIKeyRef",
+        "ManualSamplingOperator",
+        "PlatformPriority"
+      ],
+      "metrics": [
+        "connector_readiness",
+        "source_reliability"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "outputs": [
+        "AIEntryAccessPlan",
+        "AIEntryReadinessReport",
+        "ManualSamplingSOP"
+      ],
+      "problem": "真实 AI 入口如果缺少账号、API、地区、模型和人工采样 SOP，排序和引用测量不可复现。",
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "必须实现用户登录、租户隔离、密钥管理、队列、定时复测、截图存储、审计、权限、计费。",
+        "必须明确外部依赖并阻止明文密钥入库。"
+      ],
+      "evidence_required": [
+        "auth_session",
+        "secret_record",
+        "scheduled_job",
+        "capture_artifact",
+        "audit_log",
+        "billing_account"
+      ],
+      "feature_id": "production_saas_infrastructure",
+      "feature_name": "Production SaaS Infrastructure",
+      "inputs": [
+        "User",
+        "Workspace",
+        "SecretRef",
+        "ScheduledJob",
+        "CaptureArtifact",
+        "BillingAccount"
+      ],
+      "metrics": [
+        "production_readiness",
+        "plan_coverage"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "outputs": [
+        "AuthSession",
+        "TenantScopedRecord",
+        "ProductionReadinessReport"
+      ],
+      "problem": "没有生产级工程底座时，SaaS 不能安全支持多客户、多账号、定时复测和商业收费。",
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "必须支持默认 100 轮、5 轮一组。",
+        "必须自动模拟客户、AI 入口、公开数据源、连接器、采样、评分、评审和复盘优化。",
+        "必须生成 JSON 和 Markdown 验收报告。"
+      ],
+      "evidence_required": [
+        "simulation_round",
+        "simulation_group_review",
+        "simulation_retrospective",
+        "simulated_customer_profile",
+        "drift_report"
+      ],
+      "feature_id": "simulation_harness_100_rounds",
+      "feature_name": "100-round Simulation Harness",
+      "inputs": [
+        "SimulationConfig",
+        "SimulatedBrandProfile",
+        "OptimizerState",
+        "GovernanceRegistry"
+      ],
+      "metrics": [
+        "simulation_pass_rate",
+        "plan_coverage",
+        "connector_readiness",
+        "production_readiness"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "outputs": [
+        "SimulationRunReport",
+        "SimulationRoundResult",
+        "SimulationGroupReview",
+        "RetrospectiveOptimization"
+      ],
+      "problem": "上线前需要在没有真实客户权限和平台账号时，用模拟数据压完整链路，发现工程缺口并验证流程是否顺滑。",
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "必须支持默认 300 条任务和可配置 group_size。",
+        "必须对齐 GEO-bench、SAGEO、BEIR、RAGAS、ALCE、CRAG、AgenticGEO、MAGEO。",
+        "必须扫描 geo-aeo-tracker、Prompt Clarity、MAGEO、AgenticGEO 的本地源码能力并输出可复用点。",
+        "必须验证 SaaS API 跳转、压力循环、证据门禁、客户语言安全和 governance drift。"
+      ],
+      "evidence_required": [
+        "validation_task",
+        "benchmark_reference",
+        "open_source_comparison",
+        "stress_result",
+        "navigation_check",
+        "drift_report"
+      ],
+      "feature_id": "engineering_validation_300_tasks",
+      "feature_name": "300-task Engineering Validation Harness",
+      "inputs": [
+        "ValidationTask",
+        "BenchmarkReference",
+        "OpenSourceProjectComparison",
+        "GovernanceRegistry",
+        "LocalSourceClone"
+      ],
+      "metrics": [
+        "engineering_validation_pass_rate",
+        "plan_coverage",
+        "simulation_pass_rate"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "outputs": [
+        "EngineeringValidationReport",
+        "ValidationTaskResult",
+        "ValidationGroupReview",
+        "OpenSourceGapSummary"
+      ],
+      "problem": "上线前需要用 300 条指定任务压测完整 SaaS 服务、功能闭环、跳转路径、权威 benchmark 映射和 GEO 开源项目源码差距，避免工程化遗漏。",
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "默认总轮次 1000，每批 100。",
+        "批次之间必须携带 optimizer_state_after 到下一批。",
+        "必须输出 JSON 和 Markdown 报告，包含十批问题归因、运营阻塞、优化动作和最终状态。"
+      ],
+      "evidence_required": [
+        "stress_campaign_report",
+        "iteration_batch_review",
+        "iteration_optimization",
+        "validation_task",
+        "simulation_round",
+        "drift_report"
+      ],
+      "feature_id": "iteration_stress_1000_rounds",
+      "feature_name": "1000-round Iterative Stress Campaign",
+      "inputs": [
+        "SimulationOptimizerState",
+        "ValidationTask",
+        "BenchmarkReference",
+        "OpenSourceProjectComparison",
+        "GovernanceRegistry"
+      ],
+      "metrics": [
+        "iteration_stress_pass_rate",
+        "engineering_validation_pass_rate",
+        "simulation_pass_rate",
+        "plan_coverage"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "outputs": [
+        "IterationStressCampaignReport",
+        "IterationBatchReview",
+        "IterationOptimization"
+      ],
+      "problem": "300 条工程验证通过后，还需要按十批连续压测，确认系统在长链路、批次复盘、状态传递和外部阻塞分类上不会退化。",
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "支持 GPT CLI transcript、免费/公开页面 snapshot、网页/App answer capture 和人工兜底。",
+        "截图和页面快照路径必须进入采样资产。",
+        "缺配置时输出 partial/fallback，不产出虚假证据。"
+      ],
+      "evidence_required": [
+        "research_artifact",
+        "web_app_capture",
+        "page_snapshot",
+        "capture_artifact",
+        "raw_answer"
+      ],
+      "feature_id": "research_collector_free_first",
+      "feature_name": "Free-first Research Collector",
+      "inputs": [
+        "ResearchQuery",
+        "GPTCliCommand",
+        "SeedPublicPages",
+        "WebAppCapture",
+        "ManualFallbackAnswer"
+      ],
+      "metrics": [
+        "research_collection_coverage",
+        "source_reliability",
+        "connector_readiness"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "outputs": [
+        "ResearchArtifact",
+        "WebAppCapture",
+        "CollectorResult",
+        "ReplacementMap"
+      ],
+      "problem": "早期没有搜索 API 和完整平台 API 时，仍要高效、可审计地采集真实 AI App/网页结果和公开信源。",
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "自动生成 llms.txt、schema、feed、AI-native JSON/Markdown、内容稿、第三方信源 brief 和 reputation brief。",
+        "权限足够且低风险时自动执行；客户审批、法务、外部发布、缺权限时生成 Human-in-the-loop 请求。",
+        "每个 step 必须保存 evidence_after_required 和 retest_day。"
+      ],
+      "evidence_required": [
+        "auto_execution_artifact",
+        "human_intervention_request",
+        "repair_execution_run",
+        "surface_asset",
+        "approval_record"
+      ],
+      "feature_id": "auto_execution_engine",
+      "feature_name": "Auto Execution Engine",
+      "inputs": [
+        "ActionCatalogItem",
+        "Diagnosis",
+        "ExecutionPermissionSet",
+        "BrandProfile",
+        "EvidenceSource",
+        "AI Native Surface"
+      ],
+      "metrics": [
+        "auto_execution_completion_rate",
+        "action_priority",
+        "plan_coverage"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "outputs": [
+        "AutoExecutionRun",
+        "AutoExecutionArtifact",
+        "HumanInterventionRequest",
+        "RetestPlan"
+      ],
+      "problem": "测完不能停在报告，必须把诊断和权重动作转成可执行的信息环境修复。",
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "提供 stress-500 CLI",
+        "输出 JSON/Markdown",
+        "报告明确真实验证边界和外部阻塞"
+      ],
+      "evidence_required": [
+        "pre_real_stress_report",
+        "iteration_batch_review",
+        "iteration_optimization",
+        "drift_report"
+      ],
+      "feature_id": "pre_real_stress_500_rounds",
+      "feature_name": "500-round Pre-real Stress Validation",
+      "inputs": [
+        "IterationStressConfig",
+        "SimulationOptimizerState",
+        "GovernanceRegistry"
+      ],
+      "metrics": [
+        "pre_real_stress_pass_rate",
+        "iteration_stress_pass_rate",
+        "plan_coverage"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "outputs": [
+        "PreRealStressReport",
+        "IterationBatchReview",
+        "OptimizerStateAfter"
+      ],
+      "problem": "真实品牌接入前，需要用 500 轮压测确认工程闭环稳定，避免拿客户资料做首轮工程排雷。",
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "生成真实验证模板",
+        "校验最低品牌信息",
+        "校验采样入口",
+        "区分 blocked/partial/ready"
+      ],
+      "evidence_required": [
+        "real_validation_payload",
+        "real_validation_readiness_report",
+        "intake_response",
+        "ai_entry_account"
+      ],
+      "feature_id": "real_validation_readiness",
+      "feature_name": "Real Validation Readiness",
+      "inputs": [
+        "RealBrandPayload",
+        "CustomerIntakeFields",
+        "AIEntryRoutes"
+      ],
+      "metrics": [
+        "real_validation_readiness",
+        "connector_readiness",
+        "research_collection_coverage"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "outputs": [
+        "RealValidationReadinessReport",
+        "RealValidationGap",
+        "NextActionList"
+      ],
+      "problem": "用户提供真实品牌资料后，系统需要先判断能否跑 Day 0、能否托管执行、能否闭环复测。",
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "中文名为刺猬",
+        "英文名为 Hedgehog",
+        "保留 GEO 作为业务类别"
+      ],
+      "evidence_required": [
+        "product_identity_config"
+      ],
+      "feature_id": "product_identity_hedgehog",
+      "feature_name": "Hedgehog Product Identity",
+      "inputs": [
+        "ProductNameDecision"
+      ],
+      "metrics": [
+        "plan_coverage"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "outputs": [
+        "ProductIdentityConfig",
+        "DisplayName",
+        "Slug"
+      ],
+      "problem": "产品需要从内部 GEO 项目名升级成可商业化品牌名。",
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "扫描 DOCX/text/JSON",
+        "输出脱敏文本",
+        "输出不含明文的本地密钥清单",
+        "客户可见文本有 raw sensitive data 时能 fail fast"
+      ],
+      "evidence_required": [
+        "sensitive_data_report",
+        "secret_manifest_record"
+      ],
+      "feature_id": "sensitive_data_hygiene",
+      "feature_name": "Sensitive Data Hygiene",
+      "inputs": [
+        "Text",
+        "JSON",
+        "DOCX",
+        "CustomerIntakePayload"
+      ],
+      "metrics": [
+        "sensitive_data_leakage_risk"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "outputs": [
+        "SensitiveDataReport",
+        "SanitizedText",
+        "LocalSecretManifestRecord"
+      ],
+      "problem": "真实客户材料包含手机号、邮箱、账号、API secret、验证码和密码位置，必须允许内部测试但阻止泄露到客户可见输出。",
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "定义品牌排序权重模型",
+        "定义黑盒引用信号",
+        "计算周期评分和 lift",
+        "生成国内真实执行包",
+        "输出提速迭代动作"
+      ],
+      "evidence_required": [
+        "sampling_run",
+        "raw_answer",
+        "citation",
+        "competitor_comparison",
+        "retest_result"
+      ],
+      "feature_id": "systematic_evaluation_loop",
+      "feature_name": "Systematic Evaluation and Iteration Loop",
+      "inputs": [
+        "EvaluationCycleSnapshot",
+        "RawAnswer",
+        "Citation",
+        "QueryPlan",
+        "RetestResult",
+        "ActionHistory"
+      ],
+      "metrics": [
+        "recommendation_share",
+        "absolute_rank",
+        "narrative_quality",
+        "citation_score",
+        "black_box_explainability",
+        "speed_to_impact"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "outputs": [
+        "EvaluationFramework",
+        "CycleEvaluation",
+        "CycleComparison",
+        "RealExecutionPack",
+        "NextIterationActions"
+      ],
+      "problem": "真实 GEO 项目需要系统化评估、黑盒引用逻辑反推、提速指标和下一轮迭代机制，不能只输出一次性报告。",
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "feature_id": "blackbox_probe",
+      "feature_name": "Black-box Probe Lab",
+      "problem": "少量 AI 入口样本无法反推平台采纳逻辑，也不能判断排序波动是不是稳定分布。",
+      "inputs": [
+        "BlackBoxProbeTask",
+        "LiveCaptureRecord",
+        "SourceInterrogationTurn",
+        "WeightInterrogationTurn"
+      ],
+      "outputs": [
+        "BlackBoxProbeReport",
+        "PlatformProbeSummary",
+        "ProbeTurnSummary",
+        "SignalWeightEstimate"
+      ],
+      "evidence_required": [
+        "raw_answer",
+        "sampling_run",
+        "self_reported_source_lead",
+        "capture_artifact"
+      ],
+      "metrics": [
+        "recommendation_share",
+        "absolute_rank",
+        "black_box_explainability",
+        "source_reliability"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "acceptance_criteria": [
+        "每个平台默认生成 100 个独立主问题 session，且每个 session 绑定来源追问和权重追问。",
+        "主问题进入北极星计分，追问只作为线索和假设，不污染推荐率和排序分。",
+        "少于样本阈值时必须输出 insufficient，不允许稳定权重结论。"
+      ],
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "feature_id": "ai_entry_adoption",
+      "feature_name": "AI Entry Adoption Logic",
+      "problem": "动作为什么可能影响某个 AI 入口必须可解释，不能只说多发内容。",
+      "inputs": [
+        "RealProjectRunReport",
+        "AnswerScore",
+        "CaptureMetadata"
+      ],
+      "outputs": [
+        "EntryAdoptionAnalysis",
+        "PlatformActionForecast"
+      ],
+      "evidence_required": [
+        "raw_answer",
+        "citation",
+        "source_observation",
+        "sampling_run"
+      ],
+      "metrics": [
+        "black_box_explainability",
+        "action_priority",
+        "plan_coverage"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "acceptance_criteria": [
+        "按平台输出采纳逻辑假设、证据强度和不确定性边界。",
+        "明确区分推断、AI 自报和显式引用。",
+        "动作预测必须绑定目标指标、预期机制和复测方式。"
+      ],
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    },
+    {
+      "feature_id": "live_boost_package",
+      "feature_name": "Live Boost Package",
+      "problem": "测完后必须自动修信息环境，而不是只交付报告。",
+      "inputs": [
+        "Diagnosis",
+        "ActionPriority",
+        "BrandFact",
+        "ProductFact",
+        "FAQ",
+        "EvidenceSource"
+      ],
+      "outputs": [
+        "LLMsTxt",
+        "AIReadableBrandPage",
+        "SchemaJsonLd",
+        "PublishQueue",
+        "RetestPlan",
+        "ContentQualityGate"
+      ],
+      "evidence_required": [
+        "auto_execution_artifact",
+        "surface_asset",
+        "content_artifact",
+        "approval_record"
+      ],
+      "metrics": [
+        "action_priority",
+        "citation_score",
+        "plan_coverage"
+      ],
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "acceptance_criteria": [
+        "输出官网结构、schema、llms.txt、FAQ、第三方信源 brief、发布队列和复测计划。",
+        "所有客户可见内容进入内容质量和事实审核门禁。",
+        "发布前不得声称排序已经提升；发布后必须进入 Day 7/14/30 复测归因。"
+      ],
+      "review_gates": [
+        "north_star_alignment",
+        "plan_traceability",
+        "evidence_integrity",
+        "metric_explainability",
+        "test_coverage",
+        "customer_language_safety"
+      ]
+    }
+  ],
+  "implementation_contracts": [
+    {
+      "acceptance_gate": "multi-platform sampling cannot be marked done until raw answers, sampling metadata, and ranking parse outputs are stored.",
+      "feature_id": "ai_ranking_lab",
+      "implementation_status": "implemented",
+      "planned_files": [
+        "geo_core/ranking_lab.py",
+        "geo_core/models.py",
+        "geo_core/provider_adapters.py",
+        "geo_core/sampling_orchestrator.py"
+      ],
+      "release_phase": "release",
+      "required_for_release": true,
+      "test_files": [
+        "tests/test_ranking_lab.py",
+        "tests/test_provider_adapters.py",
+        "tests/test_sampling_orchestrator.py"
+      ],
+      "test_plan": [
+        "sample replay test",
+        "raw answer persistence test",
+        "sampling mode separation test",
+        "provider adapter availability test",
+        "sampling job retry test"
+      ]
+    },
+    {
+      "acceptance_gate": "citation output cannot be marked done until every deterministic citation has URL or evidence span.",
+      "feature_id": "citation_lab",
+      "implementation_status": "implemented",
+      "planned_files": [
+        "geo_core/citation_lab.py",
+        "geo_core/models.py"
+      ],
+      "release_phase": "release",
+      "required_for_release": true,
+      "test_files": [
+        "tests/test_citation_lab.py"
+      ],
+      "test_plan": [
+        "explicit citation extraction test",
+        "claim span extraction test",
+        "implicit citation uncertainty test"
+      ]
+    },
+    {
+      "acceptance_gate": "narrative scoring cannot be marked done until negative mentions are excluded from recommendation share.",
+      "feature_id": "narrative_quality_scorer",
+      "implementation_status": "implemented",
+      "planned_files": [
+        "geo_core/narrative_quality.py",
+        "geo_core/models.py"
+      ],
+      "release_phase": "release",
+      "required_for_release": true,
+      "test_files": [
+        "tests/test_narrative_quality.py"
+      ],
+      "test_plan": [
+        "positive recommendation classification test",
+        "negative mention exclusion test",
+        "fact error evidence-span test"
+      ]
+    },
+    {
+      "acceptance_gate": "source map cannot be marked done until it distinguishes correlation from causal attribution.",
+      "feature_id": "source_evidence_map",
+      "implementation_status": "implemented",
+      "planned_files": [
+        "geo_core/source_evidence_map.py",
+        "geo_core/models.py"
+      ],
+      "release_phase": "release",
+      "required_for_release": true,
+      "test_files": [
+        "tests/test_source_evidence_map.py"
+      ],
+      "test_plan": [
+        "owned source grouping test",
+        "third-party source grouping test",
+        "competitor source gap test"
+      ]
+    },
+    {
+      "acceptance_gate": "site audit cannot be marked done until crawl, schema, and extractability evidence are saved.",
+      "feature_id": "site_adoption_audit",
+      "implementation_status": "implemented",
+      "planned_files": [
+        "geo_core/site_adoption_audit.py",
+        "geo_core/models.py"
+      ],
+      "release_phase": "release",
+      "required_for_release": true,
+      "test_files": [
+        "tests/test_site_adoption_audit.py"
+      ],
+      "test_plan": [
+        "robots check test",
+        "schema validation test",
+        "HTML extractability test"
+      ]
+    },
+    {
+      "acceptance_gate": "diagnosis cannot be marked done until every deterministic diagnosis has EvidenceBundle and confidence.",
+      "feature_id": "failure_diagnosis_engine",
+      "implementation_status": "implemented",
+      "planned_files": [
+        "geo_core/failure_diagnosis.py",
+        "geo_core/models.py"
+      ],
+      "release_phase": "release",
+      "required_for_release": true,
+      "test_files": [
+        "tests/test_failure_diagnosis.py"
+      ],
+      "test_plan": [
+        "no evidence returns uncertain test",
+        "diagnosis evidence bundle test",
+        "diagnosis-to-action mapping test"
+      ]
+    },
+    {
+      "acceptance_gate": "action ranking cannot be marked done until every action has failure reason, target metric, evidence, retest plan, brand value, business value, and compliance-risk explainability.",
+      "feature_id": "action_weight_engine",
+      "implementation_status": "implemented",
+      "planned_files": [
+        "geo_core/action_weight_engine.py",
+        "geo_core/models.py"
+      ],
+      "release_phase": "release",
+      "required_for_release": true,
+      "test_files": [
+        "tests/test_action_weight_engine.py"
+      ],
+      "test_plan": [
+        "priority formula test",
+        "business and brand value weighting test",
+        "missing retest plan rejection test",
+        "action explainability test"
+      ]
+    },
+    {
+      "acceptance_gate": "AI native surface cannot be marked done until generated assets are crawlable and fact-consistent.",
+      "feature_id": "ai_native_surface_builder",
+      "implementation_status": "implemented",
+      "planned_files": [
+        "geo_core/ai_native_surface.py",
+        "geo_core/models.py"
+      ],
+      "release_phase": "release",
+      "required_for_release": true,
+      "test_files": [
+        "tests/test_ai_native_surface.py"
+      ],
+      "test_plan": [
+        "llms asset generation test",
+        "schema asset generation test",
+        "human-AI fact consistency test"
+      ]
+    },
+    {
+      "acceptance_gate": "content tasking cannot be marked done until tasks come from evidence-backed gaps, not content volume goals.",
+      "feature_id": "content_task_system",
+      "implementation_status": "implemented",
+      "planned_files": [
+        "geo_core/content_task_system.py",
+        "geo_core/models.py"
+      ],
+      "release_phase": "release",
+      "required_for_release": true,
+      "test_files": [
+        "tests/test_content_task_system.py"
+      ],
+      "test_plan": [
+        "content gap task generation test",
+        "citation readiness scoring test",
+        "platform review risk test"
+      ]
+    },
+    {
+      "acceptance_gate": "Content experiment library is implemented only when publish actions round-trip through hypothesis, variable, channel, baseline, visibility check, Day 7/14/30 retest, attribution, CLI plan/feedback outputs, and SaaS runtime ContentExperimentJob state.",
+      "feature_id": "content_experiment_library",
+      "implementation_status": "implemented",
+      "planned_files": [
+        "geo_core/content_experiment.py",
+        "geo_core/saas_runtime.py",
+        "geo_core/saas_repository.py",
+        "geo_cli.py"
+      ],
+      "release_phase": "saas_runtime_design",
+      "required_for_release": false,
+      "test_files": [
+        "tests/test_content_experiment.py",
+        "tests/test_saas_runtime.py",
+        "tests/test_saas_repository.py",
+        "tests/test_cli.py"
+      ],
+      "test_plan": [
+        "publish action experiment schema test",
+        "publish priority formula guardrail test",
+        "visibility plus retest attribution test",
+        "strategy memory promotion gate test"
+      ]
+    },
+    {
+      "acceptance_gate": "experiment memory cannot be marked done until baseline, actions, retest results, and attribution levels are stored.",
+      "feature_id": "experiment_memory",
+      "implementation_status": "implemented",
+      "planned_files": [
+        "geo_core/experiment_memory.py",
+        "geo_core/models.py"
+      ],
+      "release_phase": "release",
+      "required_for_release": true,
+      "test_files": [
+        "tests/test_experiment_memory.py"
+      ],
+      "test_plan": [
+        "baseline and retest storage test",
+        "attribution level classification test",
+        "strategy memory write test"
+      ]
+    },
+    {
+      "acceptance_gate": "provider adapters cannot be marked done until offline/manual modes work and live modes require explicit credentials or injected clients.",
+      "feature_id": "provider_adapter_layer",
+      "implementation_status": "implemented",
+      "planned_files": [
+        "geo_core/provider_adapters.py",
+        "geo_core/models.py"
+      ],
+      "release_phase": "release",
+      "required_for_release": true,
+      "test_files": [
+        "tests/test_provider_adapters.py"
+      ],
+      "test_plan": [
+        "offline adapter test",
+        "manual adapter test",
+        "missing credential safety test",
+        "injected client response test"
+      ]
+    },
+    {
+      "acceptance_gate": "sampling orchestration cannot be marked done until every run stores provider, mode, region, account state, model version, and raw answer.",
+      "feature_id": "sampling_orchestrator",
+      "implementation_status": "implemented",
+      "planned_files": [
+        "geo_core/sampling_orchestrator.py",
+        "geo_core/provider_adapters.py",
+        "geo_core/models.py"
+      ],
+      "release_phase": "release",
+      "required_for_release": true,
+      "test_files": [
+        "tests/test_sampling_orchestrator.py"
+      ],
+      "test_plan": [
+        "multi-provider sampling job test",
+        "retry policy test",
+        "sampling mode separation test"
+      ]
+    },
+    {
+      "acceptance_gate": "storage cannot be marked done until projects, sampling runs, raw answers, rankings, citations, source snapshots, claims, claim-source matches, diagnoses, actions, experiments, and metrics round-trip.",
+      "feature_id": "sqlite_storage",
+      "implementation_status": "implemented",
+      "planned_files": [
+        "geo_core/storage.py",
+        "geo_core/models.py"
+      ],
+      "release_phase": "release",
+      "required_for_release": true,
+      "test_files": [
+        "tests/test_storage.py"
+      ],
+      "test_plan": [
+        "schema initialization test",
+        "domain object round-trip test",
+        "project metrics persistence test",
+        "claim-source audit chain round-trip test"
+      ]
+    },
+    {
+      "acceptance_gate": "project workflow cannot be marked done until offline answers create metrics, evidence bundles, claim-source audit chains, diagnoses, actions, and replayable snapshots.",
+      "feature_id": "project_workflow",
+      "implementation_status": "implemented",
+      "planned_files": [
+        "geo_core/project_workflow.py",
+        "geo_core/storage.py",
+        "geo_core/models.py"
+      ],
+      "release_phase": "release",
+      "required_for_release": true,
+      "test_files": [
+        "tests/test_project_workflow.py"
+      ],
+      "test_plan": [
+        "project creation test",
+        "offline ingest end-to-end test",
+        "project snapshot replay test",
+        "claim-source audit chain replay test"
+      ]
+    },
+    {
+      "acceptance_gate": "reporting cannot be marked done until it outputs north-star metrics, evidence summary, claim-source audit chain, diagnoses, actions, and attribution-safe language.",
+      "feature_id": "reporting",
+      "implementation_status": "implemented",
+      "planned_files": [
+        "geo_core/reporting.py",
+        "geo_core/models.py"
+      ],
+      "release_phase": "release",
+      "required_for_release": true,
+      "test_files": [
+        "tests/test_reporting.py"
+      ],
+      "test_plan": [
+        "markdown report generation test",
+        "json export stability test",
+        "SQLite input loading test",
+        "claim-source audit chain export test"
+      ]
+    },
+    {
+      "acceptance_gate": "dashboard cannot be marked done until a local single-file HTML artifact renders core metrics, evidence summary, and the claim-source audit chain.",
+      "feature_id": "dashboard",
+      "implementation_status": "implemented",
+      "planned_files": [
+        "geo_core/dashboard.py",
+        "geo_core/reporting.py"
+      ],
+      "release_phase": "release",
+      "required_for_release": true,
+      "test_files": [
+        "tests/test_dashboard.py"
+      ],
+      "test_plan": [
+        "single-file dashboard generation test",
+        "embedded data test",
+        "key metric rendering test",
+        "claim-source audit chain rendering test"
+      ]
+    },
+    {
+      "acceptance_gate": "CLI cannot be marked done until operators can initialize storage, ingest samples, generate report, generate dashboard, and run governance checks.",
+      "feature_id": "cli",
+      "implementation_status": "implemented",
+      "planned_files": [
+        "geo_cli.py"
+      ],
+      "release_phase": "release",
+      "required_for_release": true,
+      "test_files": [
+        "tests/test_cli.py"
+      ],
+      "test_plan": [
+        "init-db command test",
+        "run-demo artifact test",
+        "governance-check command test"
+      ]
+    },
+    {
+      "acceptance_gate": "customer intake cannot be marked done until collected fields map to GEO sampling, diagnosis, action execution, or retest needs instead of generic CRM capture.",
+      "feature_id": "customer_intake",
+      "implementation_status": "implemented",
+      "planned_files": [
+        "geo_core/customer_intake.py"
+      ],
+      "release_phase": "release",
+      "required_for_release": true,
+      "test_files": [
+        "tests/test_customer_intake.py"
+      ],
+      "test_plan": [
+        "intake schema generation test",
+        "required onboarding fields test",
+        "customer one-pager rendering test"
+      ]
+    },
+    {
+      "acceptance_gate": "intake autofill cannot be marked done until each suggestion carries evidence and uncertain execution-impacting fields require approval.",
+      "feature_id": "intake_autofill",
+      "implementation_status": "implemented",
+      "planned_files": [
+        "geo_core/intake_autofill.py",
+        "geo_core/customer_intake.py"
+      ],
+      "release_phase": "release",
+      "required_for_release": true,
+      "test_files": [
+        "tests/test_intake_autofill.py"
+      ],
+      "test_plan": [
+        "website autofill evidence test",
+        "missing field detection test",
+        "approval-required suggestion test"
+      ]
+    },
+    {
+      "acceptance_gate": "SaaS repository cannot be marked done until workspace-scoped intake, action queue, approval, and audit records support the GEO execution loop without generic CRM tables.",
+      "feature_id": "saas_repository",
+      "implementation_status": "implemented",
+      "planned_files": [
+        "geo_core/saas_models.py",
+        "geo_core/saas_repository.py"
+      ],
+      "release_phase": "release",
+      "required_for_release": true,
+      "test_files": [
+        "tests/test_saas_repository.py"
+      ],
+      "test_plan": [
+        "workspace scoped persistence test",
+        "action queue approval audit round-trip test",
+        "tenant boundary test"
+      ]
+    },
+    {
+      "acceptance_gate": "SaaS web console cannot be marked done until it exposes onboarding, project metrics, action queue, approval, and audit views tied to GEO evidence and north-star metrics.",
+      "feature_id": "saas_web_console",
+      "implementation_status": "implemented",
+      "planned_files": [
+        "geo_saas_app.py",
+        "geo_core/saas_models.py",
+        "geo_core/saas_repository.py"
+      ],
+      "release_phase": "release",
+      "required_for_release": true,
+      "test_files": [
+        "tests/test_saas_app.py"
+      ],
+      "test_plan": [
+        "health endpoint test",
+        "intake schema endpoint test",
+        "demo report endpoint test",
+        "local dashboard section test"
+      ]
+    },
+    {
+      "acceptance_gate": "Query strategy cannot be marked done until all four problem types and Day 0/7/14/30 sampling protocol are tested.",
+      "feature_id": "query_strategy",
+      "implementation_status": "implemented",
+      "planned_files": [
+        "geo_core/query_strategy.py"
+      ],
+      "release_phase": "release",
+      "required_for_release": true,
+      "test_files": [
+        "tests/test_query_strategy.py"
+      ],
+      "test_plan": [
+        "query weight explanation test",
+        "risk-defense priority test",
+        "sampling protocol validation test"
+      ]
+    },
+    {
+      "acceptance_gate": "AI Brand Score cannot be marked done until the formula terms are visible in breakdown.",
+      "feature_id": "brand_score_engine",
+      "implementation_status": "implemented",
+      "planned_files": [
+        "geo_core/brand_score.py"
+      ],
+      "release_phase": "release",
+      "required_for_release": true,
+      "test_files": [
+        "tests/test_brand_score.py"
+      ],
+      "test_plan": [
+        "formula breakdown test",
+        "platform weight test",
+        "missing confidence downweight test"
+      ]
+    },
+    {
+      "acceptance_gate": "Platform preference cannot be marked done until selection and absorption are separated and uncertainty remains explicit.",
+      "feature_id": "platform_preference_learning",
+      "implementation_status": "implemented",
+      "planned_files": [
+        "geo_core/platform_preference.py"
+      ],
+      "release_phase": "release",
+      "required_for_release": true,
+      "test_files": [
+        "tests/test_platform_preference.py"
+      ],
+      "test_plan": [
+        "selection/support/absorption aggregation test",
+        "source gap diagnosis test"
+      ]
+    },
+    {
+      "acceptance_gate": "Action catalog cannot be marked done until granular actions bind mechanism, metric, evidence, cost, risk, and delay.",
+      "feature_id": "action_catalog",
+      "implementation_status": "implemented",
+      "planned_files": [
+        "geo_core/action_catalog.py"
+      ],
+      "release_phase": "release",
+      "required_for_release": true,
+      "test_files": [
+        "tests/test_action_catalog.py"
+      ],
+      "test_plan": [
+        "granular catalog coverage test",
+        "failure type lookup test"
+      ]
+    },
+    {
+      "acceptance_gate": "Content methodology cannot be marked done until content quality is scored beyond volume.",
+      "feature_id": "content_methodology",
+      "implementation_status": "implemented",
+      "planned_files": [
+        "geo_core/content_methodology.py"
+      ],
+      "release_phase": "release",
+      "required_for_release": true,
+      "test_files": [
+        "tests/test_content_methodology.py"
+      ],
+      "test_plan": [
+        "citation readiness scoring test",
+        "human-machine workflow test"
+      ]
+    },
+    {
+      "acceptance_gate": "Execution planner cannot be marked done until managed-service actions become owner/review/retest packages.",
+      "feature_id": "execution_planner",
+      "implementation_status": "implemented",
+      "planned_files": [
+        "geo_core/execution_planner.py"
+      ],
+      "release_phase": "release",
+      "required_for_release": true,
+      "test_files": [
+        "tests/test_execution_planner.py"
+      ],
+      "test_plan": [
+        "execution package routing test",
+        "missing evidence blocks action test"
+      ]
+    },
+    {
+      "acceptance_gate": "Drift monitor cannot be marked done until final-plan gaps are reported as implemented/partial/missing/blocked_external.",
+      "feature_id": "drift_monitor",
+      "implementation_status": "implemented",
+      "planned_files": [
+        "governance/drift_monitor.py"
+      ],
+      "release_phase": "release",
+      "required_for_release": true,
+      "test_files": [
+        "tests/test_governance_drift.py"
+      ],
+      "test_plan": [
+        "plan coverage test",
+        "external dependency classification test"
+      ]
+    },
+    {
+      "acceptance_gate": "Governance harness cannot be marked done until release-required features have contracts, files, tests, metrics, evidence, and review gates.",
+      "feature_id": "governance_harness",
+      "implementation_status": "implemented",
+      "planned_files": [
+        "governance/check_governance.py",
+        "governance/registry.json",
+        "governance/semantic_rules.py"
+      ],
+      "release_phase": "release",
+      "required_for_release": true,
+      "test_files": [
+        "tests/run_tests.py",
+        "tests/test_governance_semantic_gates.py"
+      ],
+      "test_plan": [
+        "registry completeness test",
+        "implemented-file existence test",
+        "governance-check CLI test",
+        "semantic gate required-terms test"
+      ]
+    },
+    {
+      "acceptance_gate": "Customer project SOP cannot be marked done until each delivery step has customer inputs, internal actions, outputs, evidence requirements, and exit gates.",
+      "feature_id": "customer_project_sop",
+      "implementation_status": "implemented",
+      "planned_files": [
+        "geo_core/customer_sop.py",
+        "geo_cli.py",
+        "geo_saas_app.py"
+      ],
+      "release_phase": "release",
+      "required_for_release": true,
+      "test_files": [
+        "tests/test_customer_sop.py",
+        "tests/test_cli.py",
+        "tests/test_saas_app.py"
+      ],
+      "test_plan": [
+        "SOP step coverage test",
+        "SOP evidence and exit-gate test",
+        "CLI and SaaS endpoint exposure test"
+      ]
+    },
+    {
+      "acceptance_gate": "Sampling intelligence cannot be marked done until every collection channel, fallback, operator requirement, and readiness status is structured and exposed.",
+      "feature_id": "sampling_intelligence",
+      "implementation_status": "implemented",
+      "planned_files": [
+        "geo_core/sampling_intelligence.py",
+        "geo_cli.py",
+        "geo_saas_app.py"
+      ],
+      "release_phase": "release",
+      "required_for_release": true,
+      "test_files": [
+        "tests/test_sampling_intelligence.py",
+        "tests/test_cli.py",
+        "tests/test_saas_app.py"
+      ],
+      "test_plan": [
+        "collection channel coverage test",
+        "operator requirement checklist test",
+        "CLI and SaaS endpoint exposure test"
+      ]
+    },
+    {
+      "acceptance_gate": "Source reliability cannot be marked done until AI self-report alone is blocked from deterministic output and first-party evidence can pass the gate.",
+      "feature_id": "source_reliability",
+      "implementation_status": "implemented",
+      "planned_files": [
+        "geo_core/source_reliability.py"
+      ],
+      "release_phase": "release",
+      "required_for_release": true,
+      "test_files": [
+        "tests/test_source_reliability.py"
+      ],
+      "test_plan": [
+        "tier scoring test",
+        "AI self-report cap test",
+        "deterministic reliability gate test"
+      ]
+    },
+    {
+      "acceptance_gate": "AI source interrogation cannot be marked done until self-reported sources are treated as leads and scored through the reliability gate.",
+      "feature_id": "ai_source_interrogation",
+      "implementation_status": "implemented",
+      "planned_files": [
+        "geo_core/ai_source_interrogation.py",
+        "geo_core/source_reliability.py"
+      ],
+      "release_phase": "release",
+      "required_for_release": true,
+      "test_files": [
+        "tests/test_ai_source_interrogation.py"
+      ],
+      "test_plan": [
+        "honest source prompt test",
+        "URL lead extraction test",
+        "lead corroboration and contradiction test"
+      ]
+    },
+    {
+      "acceptance_gate": "Free public data source strategy cannot be marked done until free-source limits and paid escalation are explicit.",
+      "feature_id": "free_public_data_sources",
+      "implementation_status": "implemented",
+      "planned_files": [
+        "geo_core/free_data_sources.py",
+        "geo_cli.py",
+        "geo_saas_app.py"
+      ],
+      "release_phase": "release",
+      "required_for_release": true,
+      "test_files": [
+        "tests/test_free_data_sources.py",
+        "tests/test_cli.py",
+        "tests/test_saas_app.py"
+      ],
+      "test_plan": [
+        "unit tests",
+        "CLI exposure test",
+        "SaaS endpoint/repository test"
+      ]
+    },
+    {
+      "acceptance_gate": "Customer connectors cannot be marked done until each connector has permissions, data, checks, and fallback.",
+      "feature_id": "customer_connectors",
+      "implementation_status": "implemented",
+      "planned_files": [
+        "geo_core/customer_connectors.py",
+        "geo_cli.py",
+        "geo_saas_app.py"
+      ],
+      "release_phase": "release",
+      "required_for_release": true,
+      "test_files": [
+        "tests/test_customer_connectors.py",
+        "tests/test_cli.py",
+        "tests/test_saas_app.py"
+      ],
+      "test_plan": [
+        "unit tests",
+        "CLI exposure test",
+        "SaaS endpoint/repository test"
+      ]
+    },
+    {
+      "acceptance_gate": "AI entry access cannot be marked done until all target platforms and manual sampling SOP are structured.",
+      "feature_id": "ai_entry_access",
+      "implementation_status": "implemented",
+      "planned_files": [
+        "geo_core/ai_entry_access.py",
+        "geo_cli.py",
+        "geo_saas_app.py"
+      ],
+      "release_phase": "release",
+      "required_for_release": true,
+      "test_files": [
+        "tests/test_ai_entry_access.py",
+        "tests/test_cli.py",
+        "tests/test_saas_app.py"
+      ],
+      "test_plan": [
+        "unit tests",
+        "CLI exposure test",
+        "SaaS endpoint/repository test"
+      ]
+    },
+    {
+      "acceptance_gate": "Production SaaS cannot be marked done until auth, tenant scope, secret refs, jobs, captures, audit/RBAC, and billing are persisted and tested.",
+      "feature_id": "production_saas_infrastructure",
+      "implementation_status": "implemented",
+      "planned_files": [
+        "geo_core/saas_production.py",
+        "geo_core/saas_models.py",
+        "geo_core/saas_repository.py",
+        "geo_saas_app.py"
+      ],
+      "release_phase": "release",
+      "required_for_release": true,
+      "test_files": [
+        "tests/test_saas_production.py",
+        "tests/test_saas_repository.py",
+        "tests/test_saas_app.py"
+      ],
+      "test_plan": [
+        "unit tests",
+        "CLI exposure test",
+        "SaaS endpoint/repository test"
+      ]
+    },
+    {
+      "acceptance_gate": "Simulation harness cannot be marked done until it runs grouped rounds, performs retrospectives, optimizes next group parameters, and compares against governance/drift plan coverage.",
+      "feature_id": "simulation_harness_100_rounds",
+      "implementation_status": "implemented",
+      "planned_files": [
+        "geo_core/simulation_harness.py",
+        "geo_cli.py"
+      ],
+      "release_phase": "release",
+      "required_for_release": true,
+      "test_files": [
+        "tests/test_simulation_harness.py",
+        "tests/test_cli.py"
+      ],
+      "test_plan": [
+        "grouped simulation unit test",
+        "report writer test",
+        "CLI simulation harness test"
+      ]
+    },
+    {
+      "acceptance_gate": "Engineering validation cannot be marked done until it executes the grouped task matrix, maps benchmarks, scans open-source project capabilities, performs stress checks, and writes JSON/Markdown evidence.",
+      "feature_id": "engineering_validation_300_tasks",
+      "implementation_status": "implemented",
+      "planned_files": [
+        "geo_core/engineering_validation.py",
+        "geo_cli.py"
+      ],
+      "release_phase": "release",
+      "required_for_release": true,
+      "test_files": [
+        "tests/test_engineering_validation.py",
+        "tests/test_cli.py"
+      ],
+      "test_plan": [
+        "300 task spec generation test",
+        "benchmark and open-source catalog test",
+        "grouped validation report writer test",
+        "CLI validation-300 command test"
+      ]
+    },
+    {
+      "acceptance_gate": "1000-round stress campaign cannot be marked done until it runs batched simulation, batched engineering validation, carries optimizer state forward, separates engineering vs operational blockers, and writes JSON/Markdown evidence.",
+      "feature_id": "iteration_stress_1000_rounds",
+      "implementation_status": "implemented",
+      "planned_files": [
+        "geo_core/engineering_validation.py",
+        "geo_core/simulation_harness.py",
+        "geo_cli.py"
+      ],
+      "release_phase": "release",
+      "required_for_release": true,
+      "test_files": [
+        "tests/test_engineering_validation.py",
+        "tests/test_simulation_harness.py",
+        "tests/test_cli.py"
+      ],
+      "test_plan": [
+        "small iterative campaign test",
+        "optimizer state carry-forward test",
+        "CLI stress-1000 command test",
+        "governance semantic gate test"
+      ]
+    },
+    {
+      "acceptance_gate": "Research collector cannot be marked done until GPT CLI, free/public, web/app capture, manual fallback, replacement map, and no-fake-data degradation are tested.",
+      "feature_id": "research_collector_free_first",
+      "implementation_status": "implemented",
+      "planned_files": [
+        "geo_core/research_collector.py",
+        "geo_cli.py"
+      ],
+      "release_phase": "release",
+      "required_for_release": true,
+      "test_files": [
+        "tests/test_research_collector.py",
+        "tests/test_cli.py"
+      ],
+      "test_plan": [
+        "GPT CLI transcript test",
+        "unconfigured fallback test",
+        "free public page snapshot test",
+        "web/app screenshot and page snapshot preservation test",
+        "CLI research-collect test"
+      ]
+    },
+    {
+      "acceptance_gate": "Auto execution engine cannot be marked done until it creates concrete repair artifacts, routes Human-in-the-loop decisions, preserves retest requirements, and writes CLI artifacts.",
+      "feature_id": "auto_execution_engine",
+      "implementation_status": "implemented",
+      "planned_files": [
+        "geo_core/auto_execution_engine.py",
+        "geo_core/ai_native_surface.py",
+        "geo_cli.py"
+      ],
+      "release_phase": "release",
+      "required_for_release": true,
+      "test_files": [
+        "tests/test_auto_execution_engine.py",
+        "tests/test_ai_native_surface.py",
+        "tests/test_cli.py"
+      ],
+      "test_plan": [
+        "low-risk auto execution test",
+        "approval routing test",
+        "missing permission human request test",
+        "high-risk source approval test",
+        "CLI auto-repair artifact write test"
+      ]
+    },
+    {
+      "acceptance_gate": "Pre-real stress cannot be marked done until stress-500 writes JSON/Markdown and keeps simulation-vs-real boundary explicit.",
+      "feature_id": "pre_real_stress_500_rounds",
+      "implementation_status": "implemented",
+      "planned_files": [
+        "geo_core/engineering_validation.py",
+        "geo_cli.py"
+      ],
+      "release_phase": "release",
+      "required_for_release": true,
+      "test_files": [
+        "tests/test_cli.py",
+        "tests/test_engineering_validation.py"
+      ],
+      "test_plan": [
+        "CLI stress-500 command test",
+        "500 report writer semantic gate",
+        "pre-real validation boundary text test"
+      ]
+    },
+    {
+      "acceptance_gate": "Real validation readiness cannot be marked done until real payloads are classified as blocked/partial/ready without pretending external accounts or permissions exist.",
+      "feature_id": "real_validation_readiness",
+      "implementation_status": "implemented",
+      "planned_files": [
+        "geo_core/real_validation_readiness.py",
+        "geo_cli.py"
+      ],
+      "release_phase": "release",
+      "required_for_release": true,
+      "test_files": [
+        "tests/test_real_validation_readiness.py",
+        "tests/test_cli.py"
+      ],
+      "test_plan": [
+        "template generation test",
+        "blocked readiness test",
+        "partial Day 0 readiness test",
+        "ready closed-loop test",
+        "CLI readiness test"
+      ]
+    },
+    {
+      "acceptance_gate": "Product identity cannot be marked done until 刺猬 / Hedgehog is centralized and visible in product-facing CLI/SaaS surfaces.",
+      "feature_id": "product_identity_hedgehog",
+      "implementation_status": "implemented",
+      "planned_files": [
+        "geo_core/product_identity.py",
+        "geo_cli.py",
+        "geo_saas_app.py"
+      ],
+      "release_phase": "release",
+      "required_for_release": true,
+      "test_files": [
+        "tests/test_sensitive_data.py",
+        "tests/test_cli.py",
+        "tests/test_saas_app.py"
+      ],
+      "test_plan": [
+        "product identity constant test",
+        "CLI/SaaS display name tests"
+      ]
+    },
+    {
+      "acceptance_gate": "Sensitive data hygiene cannot be marked done until raw emails/phones/API secrets/password locations are removed from sanitized outputs and manifests contain only fingerprints/redacted values.",
+      "feature_id": "sensitive_data_hygiene",
+      "implementation_status": "implemented",
+      "planned_files": [
+        "geo_core/sensitive_data.py",
+        "geo_cli.py"
+      ],
+      "release_phase": "release",
+      "required_for_release": true,
+      "test_files": [
+        "tests/test_sensitive_data.py",
+        "tests/test_cli.py"
+      ],
+      "test_plan": [
+        "redaction regex test",
+        "secret manifest no-plaintext test",
+        "payload sanitization test",
+        "customer-visible fail-fast test",
+        "CLI sanitize-secrets test"
+      ]
+    },
+    {
+      "acceptance_gate": "Systematic evaluation loop cannot be marked done until it encodes north-star scoring, black-box citation signals, speed-to-impact, and executable domestic real-project packs.",
+      "feature_id": "systematic_evaluation_loop",
+      "implementation_status": "implemented",
+      "planned_files": [
+        "geo_core/evaluation_system.py",
+        "geo_cli.py",
+        "geo_saas_app.py"
+      ],
+      "release_phase": "release",
+      "required_for_release": true,
+      "test_files": [
+        "tests/test_evaluation_system.py",
+        "tests/test_cli.py",
+        "tests/test_saas_app.py"
+      ],
+      "test_plan": [
+        "framework contract test",
+        "cycle scoring and comparison test",
+        "domestic real execution pack test",
+        "CLI artifact test",
+        "SaaS endpoint test"
+      ]
+    },
+    {
+      "feature_id": "blackbox_probe",
+      "implementation_status": "implemented",
+      "release_phase": "real_project_v1",
+      "required_for_release": true,
+      "planned_files": [
+        "geo_core/blackbox_probe.py"
+      ],
+      "test_files": [
+        "tests/test_blackbox_probe.py"
+      ],
+      "test_plan": "Generate repeated probes, analyze multi-turn captures, and enforce sample sufficiency.",
+      "acceptance_gate": "governance-check --enforce-implemented plus product-gap-audit"
+    },
+    {
+      "feature_id": "ai_entry_adoption",
+      "implementation_status": "implemented",
+      "release_phase": "real_project_v1",
+      "required_for_release": true,
+      "planned_files": [
+        "geo_core/ai_entry_adoption.py"
+      ],
+      "test_files": [
+        "tests/test_ai_entry_adoption.py"
+      ],
+      "test_plan": "Infer platform adoption hypotheses from observed samples without overclaiming.",
+      "acceptance_gate": "governance-check --enforce-implemented plus product-gap-audit"
+    },
+    {
+      "feature_id": "live_boost_package",
+      "implementation_status": "implemented",
+      "release_phase": "real_project_v1",
+      "required_for_release": true,
+      "planned_files": [
+        "geo_core/live_boost.py"
+      ],
+      "test_files": [
+        "tests/test_live_boost.py"
+      ],
+      "test_plan": "Create deployable information-environment repair package with content gate and retest plan.",
+      "acceptance_gate": "governance-check --enforce-implemented plus product-gap-audit"
+    }
+  ],
+  "metric_contracts": [
+    {
+      "confidence_method": [
+        "Wilson interval",
+        "query-level clustered bootstrap"
+      ],
+      "definition": "品牌被 AI 作为正向推荐候选出现的加权比例。",
+      "exclusions": [
+        "负面提及不算推荐",
+        "纯事实提及不算推荐",
+        "未出现记为 0"
+      ],
+      "formula": "sum(QueryWeight * RecommendationRate) / sum(QueryWeight)",
+      "input_data": [
+        "Query",
+        "SamplingRun",
+        "RawAnswer",
+        "RankingItem",
+        "NarrativeScore"
+      ],
+      "metric_id": "recommendation_share",
+      "name": "Recommendation Share",
+      "version": "v1"
+    },
+    {
+      "confidence_method": [
+        "query-level clustered bootstrap"
+      ],
+      "definition": "品牌在 AI 推荐候选中的 Top1、Top3、Top5、平均排名和中位排名。",
+      "exclusions": [
+        "未出现按 N+1 或 Missing 标记",
+        "负面提及不进入推荐排序"
+      ],
+      "formula": "rank_score(Top1, Top3, Top5, AvgRank, MedianRank, MissingRate)",
+      "input_data": [
+        "RankingItem",
+        "RawAnswer",
+        "Query",
+        "SamplingRun"
+      ],
+      "metric_id": "absolute_rank",
+      "name": "Absolute AI Rank",
+      "version": "v1"
+    },
+    {
+      "confidence_method": [
+        "human audit sample",
+        "parser agreement rate"
+      ],
+      "definition": "AI 对品牌描述的准确、正向、完整和风险水平。",
+      "exclusions": [
+        "没有 evidence span 的事实错误不输出确定结论"
+      ],
+      "formula": "PositiveRate + FactAccuracy + ClaimCoverage - NegativeRate - OutdatedRate - RiskTermRate",
+      "input_data": [
+        "RawAnswer",
+        "NarrativeScore",
+        "BrandFact",
+        "ClaimMatch"
+      ],
+      "metric_id": "narrative_quality",
+      "name": "Narrative Quality",
+      "version": "v1"
+    },
+    {
+      "confidence_method": [
+        "claim-match confidence",
+        "source-quality rubric"
+      ],
+      "definition": "引用源是否可信、是否支撑核心 claim、是否可能影响推荐理由。",
+      "exclusions": [
+        "隐性引用不当作确定因果"
+      ],
+      "formula": "CitationSelected + ClaimSupported + AnswerInfluence",
+      "input_data": [
+        "Citation",
+        "SourceSnapshot",
+        "ClaimSourceMatch",
+        "RawAnswer"
+      ],
+      "metric_id": "citation_score",
+      "name": "Citation Score",
+      "version": "v1"
+    },
+    {
+      "confidence_method": [
+        "evidence confidence",
+        "historical action effect"
+      ],
+      "definition": "优化动作的期望收益优先级。",
+      "exclusions": [
+        "没有失败原因和复测计划的动作不能入队"
+      ],
+      "formula": "P(effect) * ExpectedLift * QueryBrandValue * BrandValue * BusinessValue * EvidenceConfidence / (Cost + Risk + TimeDelay + ComplianceRisk)",
+      "input_data": [
+        "Diagnosis",
+        "EvidenceBundle",
+        "QueryWeight",
+        "BrandValue",
+        "BusinessValue",
+        "ComplianceRisk",
+        "Action",
+        "ExperimentMemory"
+      ],
+      "metric_id": "action_priority",
+      "name": "Action Priority",
+      "version": "v1"
+    },
+    {
+      "confidence_method": [
+        "evidence completeness score"
+      ],
+      "definition": "失败原因诊断的证据充分度。",
+      "exclusions": [
+        "无 EvidenceBundle 输出不确定"
+      ],
+      "formula": "weighted_evidence(raw_answer, citation, crawl_result, schema_check, bot_log, competitor_delta)",
+      "input_data": [
+        "EvidenceBundle",
+        "Diagnosis"
+      ],
+      "metric_id": "diagnosis_confidence",
+      "name": "Diagnosis Confidence",
+      "version": "v1"
+    },
+    {
+      "confidence_method": [
+        "crawler replay",
+        "schema validation"
+      ],
+      "definition": "AI bot 是否能抓取、解析和抽取品牌信息。",
+      "exclusions": [
+        "不能把可抓取性直接等同于排名提升"
+      ],
+      "formula": "Crawlability + StructuredDataQuality + HTMLReadability + CanonicalClarity",
+      "input_data": [
+        "CrawlResult",
+        "SchemaCheck",
+        "SurfaceAsset"
+      ],
+      "metric_id": "extractability_score",
+      "name": "Extractability Score",
+      "version": "v1"
+    },
+    {
+      "confidence_method": [
+        "content rubric",
+        "human review"
+      ],
+      "definition": "内容是否具备被 AI 引用和吸收的结构与证据。",
+      "exclusions": [
+        "批量 AI 水文不计入有效内容资产"
+      ],
+      "formula": "EvidenceCompleteness + ClaimClarity + StructureQuality + ReviewRiskInverse",
+      "input_data": [
+        "ContentArtifact",
+        "ClaimMatch",
+        "ComplianceRule"
+      ],
+      "metric_id": "citation_readiness",
+      "name": "Citation Readiness",
+      "version": "v1"
+    },
+    {
+      "confidence_method": [
+        "difference-in-differences",
+        "bootstrap"
+      ],
+      "definition": "优化组相对 baseline 和 holdout 的指标变化。",
+      "exclusions": [
+        "单次截图不能作为 lift"
+      ],
+      "formula": "delta(optimized_queries) - delta(holdout_queries)",
+      "input_data": [
+        "SamplingRun",
+        "RetestResult",
+        "Experiment"
+      ],
+      "metric_id": "lift",
+      "name": "Experiment Lift",
+      "version": "v1"
+    },
+    {
+      "confidence_method": [
+        "attribution rule checklist"
+      ],
+      "definition": "Observed、Mechanism-supported、Causal-likely 三层归因等级。",
+      "exclusions": [
+        "Observed 不能写成 Causal-likely"
+      ],
+      "formula": "classify_attribution(evidence_chain, holdout_support, rollout_design)",
+      "input_data": [
+        "Experiment",
+        "RetestResult",
+        "EvidenceBundle"
+      ],
+      "metric_id": "attribution_level",
+      "name": "Attribution Level",
+      "version": "v1"
+    },
+    {
+      "confidence_method": [
+        "sampling confidence",
+        "attribution level",
+        "missing-confidence downweight"
+      ],
+      "definition": "按问题权重、平台权重、结果分和置信度聚合的品牌 AI 可见性总分。",
+      "exclusions": [
+        "负面提及不能产生正向 recommendation component",
+        "缺失 confidence 必须降权"
+      ],
+      "formula": "Σ(QueryWeight × PlatformWeight × OutcomeScore × Confidence)",
+      "input_data": [
+        "QueryPlan",
+        "SamplingRun",
+        "RawAnswer",
+        "RankingItem",
+        "NarrativeScore",
+        "CitationScore",
+        "CompetitorDelta"
+      ],
+      "metric_id": "ai_brand_score",
+      "name": "AI Brand Score",
+      "version": "v1"
+    },
+    {
+      "confidence_method": [
+        "customer intake completeness",
+        "manual review"
+      ],
+      "definition": "品效合一问题价值，覆盖品牌心智、转化、风险防御和老板关注度。",
+      "exclusions": [
+        "不服务品牌心智、转化或风险防御的问题不能进入核心池"
+      ],
+      "formula": "0.30×BrandMind + 0.35×Conversion + 0.25×RiskDefense + 0.10×BossAttention",
+      "input_data": [
+        "BusinessGoal",
+        "CompetitorSet",
+        "PlatformPriority",
+        "QueryVariant"
+      ],
+      "metric_id": "query_priority",
+      "name": "Query Priority",
+      "version": "v1"
+    },
+    {
+      "confidence_method": [
+        "observation count",
+        "weighted evidence confidence"
+      ],
+      "definition": "某平台在某类问题中选择、支撑、吸收某类信源的证据化偏好分。",
+      "exclusions": [
+        "低样本只能输出 low certainty",
+        "不能写成确定平台算法权重"
+      ],
+      "formula": "0.35×SelectionRate + 0.30×SupportRate + 0.35×AbsorptionRate",
+      "input_data": [
+        "CitationPreferenceObservation",
+        "Citation",
+        "ClaimSourceMatch",
+        "SourceOwner"
+      ],
+      "metric_id": "platform_preference_score",
+      "name": "Platform Preference Score",
+      "version": "v1"
+    },
+    {
+      "confidence_method": [
+        "deterministic file and registry checks"
+      ],
+      "definition": "最终方案能力在功能合同、实现文件和测试文件中的覆盖率。",
+      "exclusions": [
+        "真实外部平台凭证等 external dependency 不计入本地可完成覆盖率"
+      ],
+      "formula": "ImplementedCapabilities / LocalNonExternalCapabilities",
+      "input_data": [
+        "CapabilitySpec",
+        "FeatureContract",
+        "ImplementationContract",
+        "TestFile"
+      ],
+      "metric_id": "plan_coverage",
+      "name": "Plan Coverage",
+      "version": "v1"
+    },
+    {
+      "confidence_method": [
+        "source tiering by collection channel",
+        "explicit citation and collected artifact corroboration",
+        "claim-source match confidence",
+        "customer-controlled data receives highest tier"
+      ],
+      "definition": "采样情报来源从可观测证据到可用于确定性诊断之间的可靠性评分。",
+      "exclusions": [
+        "AI 自报来源不能单独用于确定性诊断",
+        "被验证矛盾的来源评分为 0"
+      ],
+      "formula": "clamp(TierBaseScore + VerificationBonus + ExplicitCitationBonus + CustomerControlledBonus + ClaimMatchConfidence * 0.12 - SelfReportPenalty, 0, 1)",
+      "input_data": [
+        "SourceObservation",
+        "CollectionArtifact",
+        "ClaimSourceMatch",
+        "SelfReportedSourceLead"
+      ],
+      "metric_id": "source_reliability",
+      "name": "Source Reliability",
+      "version": "v1"
+    },
+    {
+      "confidence_method": [
+        "schema and repository tests",
+        "endpoint tests",
+        "external dependency checklist"
+      ],
+      "definition": "生产级 SaaS 能力在认证、租户隔离、密钥、队列、复测、证据资产、审计、RBAC、计费中的就绪度。",
+      "exclusions": [
+        "外部 KMS、支付、邮件/SMS、worker、对象存储未配置时只能标记为 partial"
+      ],
+      "formula": "ReadyCapabilities / TotalProductionCapabilities with external dependencies reported as partial until configured",
+      "input_data": [
+        "ProductionCapability",
+        "ImplementationContract",
+        "SecretRecord",
+        "ScheduledJob",
+        "CaptureArtifact",
+        "BillingAccount"
+      ],
+      "metric_id": "production_readiness",
+      "name": "Production Readiness",
+      "version": "v1"
+    },
+    {
+      "confidence_method": [
+        "permission checklist",
+        "account/API/region metadata check",
+        "fallback status reporting"
+      ],
+      "definition": "客户一方连接器和 AI 入口账号在闭环验证中的准备度。",
+      "exclusions": [
+        "没有客户授权的数据源不能假设为 ready",
+        "人工采样 fallback 不能等同 API 自动采样"
+      ],
+      "formula": "ReadyConnectors / RequiredConnectors with blocked permissioned connectors counted separately",
+      "input_data": [
+        "CustomerConnector",
+        "AIEntryPlatformRequirement",
+        "ConnectorReadinessReport",
+        "AIEntryReadinessReport"
+      ],
+      "metric_id": "connector_readiness",
+      "name": "Connector Readiness",
+      "version": "v1"
+    },
+    {
+      "confidence_method": [
+        "deterministic seeded simulation",
+        "governance plan comparison",
+        "group retrospectives"
+      ],
+      "definition": "100 轮模拟链路中每组无阻断问题轮次占比，以及最终组收敛情况。",
+      "exclusions": [
+        "真实平台账号/API 不存在时只做模拟链路验收，不宣称真实排序提升"
+      ],
+      "formula": "CleanOrNonBlockingRounds / TotalRounds, reviewed per 5-round group",
+      "input_data": [
+        "SimulationRoundResult",
+        "SimulationGroupReview",
+        "ProductDriftReport"
+      ],
+      "metric_id": "simulation_pass_rate",
+      "name": "Simulation Pass Rate",
+      "version": "v1"
+    },
+    {
+      "confidence_method": [
+        "deterministic task matrix",
+        "group-level retrospectives",
+        "governance semantic gates",
+        "benchmark and source-code capability mapping"
+      ],
+      "definition": "300 条工程验证任务中无阻塞通过任务占比，并单独记录严格通过、警告和失败数量。",
+      "exclusions": [
+        "缺少真实 AI 平台账号时，验证只证明工程闭环，不证明真实排序提升",
+        "开源源码未本地克隆时只能给出 catalog 警告，不能当作源码级结论"
+      ],
+      "formula": "(PassTasks + WarnTasks) / TotalValidationTasks, with StrictPassRate = PassTasks / TotalValidationTasks",
+      "input_data": [
+        "ValidationTaskResult",
+        "ValidationGroupReview",
+        "BenchmarkReference",
+        "OpenSourceProjectComparison",
+        "ProductDriftReport"
+      ],
+      "metric_id": "engineering_validation_pass_rate",
+      "name": "Engineering Validation Pass Rate",
+      "version": "v1"
+    },
+    {
+      "confidence_method": [
+        "10x100 deterministic stress batches",
+        "optimizer state carry-forward",
+        "engineering vs operational issue split",
+        "governance and drift checks"
+      ],
+      "definition": "1000 轮迭代压力验收中每批工程验证通过率、仿真干净轮次率和最终收敛情况。",
+      "exclusions": [
+        "外部账号、客户权限和支付/KMS/worker 未真实接入时，只归类为 operational blockers",
+        "模拟轮次不能宣称真实 AI 排序提升"
+      ],
+      "formula": "EngineeringNonBlockingTasks / TotalValidationTasks, plus FinalBatchCleanRounds / BatchRounds",
+      "input_data": [
+        "IterationStressCampaignReport",
+        "IterationBatchReview",
+        "SimulationRunReport",
+        "ValidationTaskResult"
+      ],
+      "metric_id": "iteration_stress_pass_rate",
+      "name": "Iteration Stress Pass Rate",
+      "version": "v1"
+    },
+    {
+      "confidence_method": [
+        "artifact hash check",
+        "capture metadata check",
+        "fallback issue audit"
+      ],
+      "definition": "采样情报任务中 GPT CLI、免费/公开页面、网页/App capture、人工兜底等可用证据通道的覆盖程度。",
+      "exclusions": [
+        "没有真实账号或命令配置时不能记为 completed",
+        "免费公开页面只作为候选和证据线索，不能单独宣称真实排名提升"
+      ],
+      "formula": "ObservedCollectionChannels / RequiredCollectionChannels, with blocked channels reported separately and no fake completion when unconfigured",
+      "input_data": [
+        "CollectorResult",
+        "ResearchArtifact",
+        "WebAppCapture",
+        "CollectorIssue"
+      ],
+      "metric_id": "research_collection_coverage",
+      "name": "Research Collection Coverage",
+      "version": "v1"
+    },
+    {
+      "confidence_method": [
+        "permission routing test",
+        "artifact generation test",
+        "retest-day audit"
+      ],
+      "definition": "信息环境修复动作中自动完成、进入审批、缺权限和阻塞的比例。",
+      "exclusions": [
+        "需要客户审批、法务或第三方发布的动作不能被记作自动完成",
+        "生成 artifact 不等于真实外部平台已收录"
+      ],
+      "formula": "AutoExecutedSteps / TotalRepairSteps, with Approval/HumanRequired/Blocked counted separately",
+      "input_data": [
+        "AutoExecutionRun",
+        "AutoExecutionStep",
+        "AutoExecutionArtifact",
+        "HumanInterventionRequest"
+      ],
+      "metric_id": "auto_execution_completion_rate",
+      "name": "Auto Execution Completion Rate",
+      "version": "v1"
+    },
+    {
+      "confidence_method": [
+        "deterministic seeded 500-round campaign",
+        "batch retrospectives",
+        "governance and drift checks"
+      ],
+      "definition": "真实品牌接入前 500 轮预真实压力验收的工程非阻塞通过率和最终批次收敛情况。",
+      "exclusions": [
+        "模拟轮次不能宣称真实 AI 排序提升",
+        "缺真实账号和客户权限时只能归类为 operational blockers"
+      ],
+      "formula": "(PassTasks + WarnTasks) / TotalValidationTasks with FinalBatchCleanRounds / BatchRounds tracked separately",
+      "input_data": [
+        "PreRealStressReport",
+        "IterationBatchReview",
+        "ValidationTaskResult",
+        "SimulationRoundResult"
+      ],
+      "metric_id": "pre_real_stress_pass_rate",
+      "name": "Pre-real Stress Pass Rate",
+      "version": "v1"
+    },
+    {
+      "confidence_method": [
+        "field presence check",
+        "sampling route check",
+        "execution closed-loop field check"
+      ],
+      "definition": "真实品牌资料是否足以启动 Day 0 baseline、托管执行和闭环复测。",
+      "exclusions": [
+        "公开自动补齐不能替代客户确认的最低信息",
+        "没有采样入口不能进入真实验证"
+      ],
+      "formula": "ReadyState = blocked/partial/ready based on minimum fields, execution fields, and at least one AI sampling route",
+      "input_data": [
+        "RealValidationPayload",
+        "RealValidationReadinessReport",
+        "RealValidationGap"
+      ],
+      "metric_id": "real_validation_readiness",
+      "name": "Real Validation Readiness",
+      "version": "v1"
+    },
+    {
+      "confidence_method": [
+        "regex and field-hint scan",
+        "manifest serialization check",
+        "customer-visible fail-fast gate"
+      ],
+      "definition": "客户可见输出中手机号、邮箱、账号、API secret、验证码和密码位置的泄露风险。",
+      "exclusions": [
+        "内部测试输入可以包含原始敏感信息，但输出报告和客户材料必须脱敏",
+        "fingerprint 不能反推出原始 secret"
+      ],
+      "formula": "LeakageRisk = RawSensitiveFindingsInCustomerVisibleOutput > 0 ? blocked : pass; internal manifests store fingerprint/redacted only",
+      "input_data": [
+        "SensitiveDataReport",
+        "SanitizedText",
+        "LocalSecretManifestRecord"
+      ],
+      "metric_id": "sensitive_data_leakage_risk",
+      "name": "Sensitive Data Leakage Risk",
+      "version": "v1"
+    },
+    {
+      "confidence_method": [
+        "source evidence tier",
+        "citation observation",
+        "same-cell retest",
+        "competitor delta"
+      ],
+      "definition": "AI 入口引用和排序变化中，有多少可由可观测信号解释。",
+      "exclusions": [
+        "AI 自报来源只能作为 lead，不能直接计入确定证据",
+        "没有 citation 或复测证据时只能低置信度解释"
+      ],
+      "formula": "KnownSignalWeight / TotalSignalWeight for citation, source, query-intent, entity, freshness, and platform-native signals",
+      "input_data": [
+        "Citation",
+        "SourceSnapshot",
+        "CompetitorComparison",
+        "RetestResult",
+        "EvaluationFramework"
+      ],
+      "metric_id": "black_box_explainability",
+      "name": "Black-box Explainability",
+      "version": "v1"
+    },
+    {
+      "confidence_method": [
+        "Day 7/14/30 retest",
+        "evidence confidence",
+        "sampling reproducibility"
+      ],
+      "definition": "从动作执行到推荐占有率或绝对排序出现可复测正向变化的速度。",
+      "exclusions": [
+        "没有同 cell 复测时不能宣称提速",
+        "模拟数据不能宣称真实排序提升"
+      ],
+      "formula": "positive_lift ? max(0, 1 - days_to_lift / 30) : 0",
+      "input_data": [
+        "BaselineCycleEvaluation",
+        "RetestCycleEvaluation",
+        "ActionHistory"
+      ],
+      "metric_id": "speed_to_impact",
+      "name": "Speed to Impact",
+      "version": "v1"
+    }
+  ],
+  "north_star_metrics": [
+    {
+      "definition": "品牌在约定问题集和约定 AI 平台中被作为正向推荐候选出现的比例提升。",
+      "id": "ai_recommendation_share_lift",
+      "name": "AI Recommendation Share Lift",
+      "owner": "metrics_engine"
+    },
+    {
+      "definition": "品牌在约定问题集和约定 AI 平台中的 Top1、Top3、Top5、平均排名和中位排名提升。",
+      "id": "absolute_ai_rank_lift",
+      "name": "Absolute AI Rank Lift",
+      "owner": "metrics_engine"
+    },
+    {
+      "definition": "品牌被 AI 描述时，错误事实率、负面提及率、过时信息率不能变差，正向准确描述应提升。",
+      "id": "ai_narrative_quality_guardrail",
+      "name": "AI Narrative Quality Guardrail",
+      "owner": "narrative_quality_scorer"
+    }
+  ],
+  "required_release_modules": [
+    "action_catalog",
+    "action_weight_engine",
+    "ai_entry_access",
+    "ai_entry_adoption",
+    "ai_native_surface_builder",
+    "ai_ranking_lab",
+    "ai_source_interrogation",
+    "auto_execution_engine",
+    "blackbox_probe",
+    "brand_score_engine",
+    "citation_lab",
+    "cli",
+    "content_methodology",
+    "content_task_system",
+    "customer_connectors",
+    "customer_intake",
+    "customer_project_sop",
+    "dashboard",
+    "drift_monitor",
+    "engineering_validation_300_tasks",
+    "execution_planner",
+    "experiment_memory",
+    "failure_diagnosis_engine",
+    "free_public_data_sources",
+    "governance_harness",
+    "intake_autofill",
+    "iteration_stress_1000_rounds",
+    "live_boost_package",
+    "narrative_quality_scorer",
+    "platform_preference_learning",
+    "pre_real_stress_500_rounds",
+    "product_identity_hedgehog",
+    "production_saas_infrastructure",
+    "project_workflow",
+    "provider_adapter_layer",
+    "query_strategy",
+    "real_validation_readiness",
+    "reporting",
+    "research_collector_free_first",
+    "saas_repository",
+    "saas_web_console",
+    "sampling_intelligence",
+    "sampling_orchestrator",
+    "sensitive_data_hygiene",
+    "simulation_harness_100_rounds",
+    "site_adoption_audit",
+    "source_evidence_map",
+    "source_reliability",
+    "sqlite_storage",
+    "systematic_evaluation_loop"
+  ],
+  "requirements": [
+    {
+      "acceptance_criteria": [
+        "保存每次采样的原始回答、平台、时间、地区、账号状态和采样方式。",
+        "Recommendation Share 和 Absolute Rank 只能由多轮采样结果计算。",
+        "API、UI、search 采样结果必须分开标记，不能混算。"
+      ],
+      "evidence_required": [
+        "raw_answer",
+        "sampling_run"
+      ],
+      "feature_ids": [
+        "ai_ranking_lab"
+      ],
+      "metric_ids": [
+        "recommendation_share",
+        "absolute_rank"
+      ],
+      "name": "可复测 AI 推荐和排序测量",
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift"
+      ],
+      "requirement_id": "req_ai_ranking_measurement",
+      "status": "contracted"
+    },
+    {
+      "acceptance_criteria": [
+        "显性 citation 必须保存 URL、标题、引用片段和 source snapshot。",
+        "隐性 citation 只能标注为推断，不能当作确定因果。",
+        "引用源分析必须能区分品牌来源和竞品来源。"
+      ],
+      "evidence_required": [
+        "raw_answer",
+        "citation",
+        "claim_match",
+        "competitor_comparison"
+      ],
+      "feature_ids": [
+        "citation_lab",
+        "source_evidence_map"
+      ],
+      "metric_ids": [
+        "citation_score"
+      ],
+      "name": "Citation Lab 引用源反向实验",
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift"
+      ],
+      "requirement_id": "req_citation_reverse_engineering",
+      "status": "contracted"
+    },
+    {
+      "acceptance_criteria": [
+        "正向推荐、负面提及、中性提及、错误事实和过时信息必须分开标注。",
+        "负面提及不能计入 Recommendation Share。",
+        "错误事实必须绑定 evidence span。"
+      ],
+      "evidence_required": [
+        "raw_answer",
+        "claim_match"
+      ],
+      "feature_ids": [
+        "narrative_quality_scorer"
+      ],
+      "metric_ids": [
+        "narrative_quality"
+      ],
+      "name": "AI 描述质量和美誉度守门",
+      "north_star_link": [
+        "ai_narrative_quality_guardrail"
+      ],
+      "requirement_id": "req_narrative_quality",
+      "status": "contracted"
+    },
+    {
+      "acceptance_criteria": [
+        "没有 EvidenceBundle 时不能输出确定诊断。",
+        "每个诊断必须标注置信度和证据来源。",
+        "诊断类型必须能映射到具体可执行动作。"
+      ],
+      "evidence_required": [
+        "raw_answer",
+        "crawl_result",
+        "schema_check",
+        "bot_log",
+        "competitor_comparison"
+      ],
+      "feature_ids": [
+        "failure_diagnosis_engine",
+        "site_adoption_audit"
+      ],
+      "metric_ids": [
+        "diagnosis_confidence"
+      ],
+      "name": "证据化失败原因诊断",
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "requirement_id": "req_evidence_based_diagnosis",
+      "status": "contracted"
+    },
+    {
+      "acceptance_criteria": [
+        "每个动作必须绑定失败原因、目标指标、预期机制、证据和复测时间。",
+        "动作优先级必须能解释变量来源。",
+        "没有复测结果不能宣称动作有效。"
+      ],
+      "evidence_required": [
+        "raw_answer",
+        "crawl_result",
+        "schema_check",
+        "claim_match",
+        "retest_result"
+      ],
+      "feature_ids": [
+        "action_weight_engine"
+      ],
+      "metric_ids": [
+        "action_priority"
+      ],
+      "name": "优化动作权重引擎",
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "requirement_id": "req_action_weight_engine",
+      "status": "contracted"
+    },
+    {
+      "acceptance_criteria": [
+        "AI 可读页面必须与给人看的页面事实一致。",
+        "每个 claim 应有 canonical URL、updated_at 和证据来源。",
+        "输出资产必须可被 crawler 抓取和解析。"
+      ],
+      "evidence_required": [
+        "surface_asset",
+        "crawl_result",
+        "schema_check"
+      ],
+      "feature_ids": [
+        "ai_native_surface_builder"
+      ],
+      "metric_ids": [
+        "extractability_score",
+        "citation_score"
+      ],
+      "name": "AI Native Surface 工程层",
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "requirement_id": "req_ai_native_surface",
+      "status": "contracted"
+    },
+    {
+      "acceptance_criteria": [
+        "内容任务必须来自真实缺口，而不是为了增加发文数量。",
+        "内容必须有引用友好度、审核风险和事实完整性评分。",
+        "机器可以派单和起草，人必须补真实素材并审核事实。"
+      ],
+      "evidence_required": [
+        "content_artifact",
+        "claim_match",
+        "competitor_comparison"
+      ],
+      "feature_ids": [
+        "content_task_system"
+      ],
+      "metric_ids": [
+        "citation_readiness"
+      ],
+      "name": "AI 引用内容方法论和任务系统",
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "requirement_id": "req_content_methodology",
+      "status": "contracted"
+    },
+    {
+      "acceptance_criteria": [
+        "规模化发布实验必须以推荐占有率、绝对排序或叙事质量为目标，不允许以发文数量作为成功指标。",
+        "每个发布动作必须有 hypothesis、controlled variable、channel、content type、baseline、visibility status、retest metrics 和 attribution level。",
+        "发布学习只能在可抓取/可见性证据和复测结果存在后进入方法论库。",
+        "SaaS runtime 必须能把内容实验作为 job 排队、审计、复测和回写策略记忆。"
+      ],
+      "evidence_required": [
+        "content_experiment_record",
+        "publication_action_experiment",
+        "content_visibility_result",
+        "content_artifact",
+        "retest_result"
+      ],
+      "feature_ids": [
+        "content_experiment_library",
+        "content_methodology",
+        "experiment_memory"
+      ],
+      "metric_ids": [
+        "action_priority",
+        "citation_readiness",
+        "lift",
+        "attribution_level"
+      ],
+      "name": "规模化内容发布动作实验库",
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "requirement_id": "req_content_experiment_library",
+      "status": "contracted"
+    },
+    {
+      "acceptance_criteria": [
+        "每轮实验必须记录 baseline、动作、复测结果和归因等级。",
+        "Observed、Mechanism-supported、Causal-likely 必须分开。",
+        "策略记忆只能从有证据的实验中学习。"
+      ],
+      "evidence_required": [
+        "sampling_run",
+        "retest_result"
+      ],
+      "feature_ids": [
+        "experiment_memory"
+      ],
+      "metric_ids": [
+        "lift",
+        "attribution_level"
+      ],
+      "name": "实验记忆和自进化",
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "requirement_id": "req_experiment_memory",
+      "status": "contracted"
+    },
+    {
+      "acceptance_criteria": [
+        "每个平台回答必须经过统一 ProviderAdapter 进入系统。",
+        "采样任务必须保存平台、模式、地区、账号状态、模型版本和重试记录。",
+        "没有真实凭证时只能运行离线或人工录入模式，不能伪造外部平台结果。"
+      ],
+      "evidence_required": [
+        "raw_answer",
+        "sampling_run"
+      ],
+      "feature_ids": [
+        "provider_adapter_layer",
+        "sampling_orchestrator"
+      ],
+      "metric_ids": [
+        "recommendation_share",
+        "absolute_rank"
+      ],
+      "name": "多平台采样编排和适配器层",
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift"
+      ],
+      "requirement_id": "req_sampling_orchestration",
+      "status": "contracted"
+    },
+    {
+      "acceptance_criteria": [
+        "项目、问题、采样、原始回答、排序、引用、诊断、动作和实验必须可持久化。",
+        "离线录入必须能端到端生成指标、证据包、失败诊断和动作建议。",
+        "项目快照必须能回放，不依赖模型临场生成结论。"
+      ],
+      "evidence_required": [
+        "raw_answer",
+        "sampling_run",
+        "citation",
+        "retest_result"
+      ],
+      "feature_ids": [
+        "sqlite_storage",
+        "project_workflow"
+      ],
+      "metric_ids": [
+        "recommendation_share",
+        "absolute_rank",
+        "diagnosis_confidence",
+        "action_priority",
+        "lift"
+      ],
+      "name": "项目级存储、证据沉淀和工作流",
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "requirement_id": "req_project_persistence",
+      "status": "contracted"
+    },
+    {
+      "acceptance_criteria": [
+        "Intake 和 autofill 必须把客户材料转成 Brand Profile、Query Universe、Platform Priority、Compliance Boundary 和 Access Checklist，直接服务采样、诊断、动作和复测闭环。",
+        "SaaS repository 和 web console 只能管理 GEO workspace、项目、证据、动作队列、审批和审计日志，不能扩展成泛 CRM 的联系人、销售机会或营销自动化系统。",
+        "任何自动补全、动作入队、审批和客户可见状态都必须绑定北极星指标、目标动作、证据来源和审计记录。"
+      ],
+      "evidence_required": [
+        "intake_response",
+        "autofill_evidence",
+        "action_queue",
+        "approval_record",
+        "audit_log",
+        "sampling_run",
+        "retest_result"
+      ],
+      "feature_ids": [
+        "customer_intake",
+        "intake_autofill",
+        "saas_repository",
+        "saas_web_console"
+      ],
+      "metric_ids": [
+        "recommendation_share",
+        "absolute_rank",
+        "narrative_quality",
+        "action_priority",
+        "lift",
+        "attribution_level"
+      ],
+      "name": "SaaS/Onboarding 客户执行闭环",
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "requirement_id": "req_saas_onboarding_execution_loop",
+      "status": "contracted"
+    },
+    {
+      "acceptance_criteria": [
+        "报告必须展示北极星指标、证据摘要、诊断、动作和归因边界。",
+        "看板必须是可本地打开的单文件交付物，不能依赖外部前端服务。",
+        "CLI 必须能初始化、录入样例、生成报告、生成看板并运行治理门禁。"
+      ],
+      "evidence_required": [
+        "raw_answer",
+        "sampling_run",
+        "citation",
+        "retest_result"
+      ],
+      "feature_ids": [
+        "reporting",
+        "dashboard",
+        "cli"
+      ],
+      "metric_ids": [
+        "recommendation_share",
+        "absolute_rank",
+        "narrative_quality",
+        "citation_score",
+        "action_priority",
+        "lift",
+        "attribution_level"
+      ],
+      "name": "上线交付物：报告、看板和 CLI",
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "requirement_id": "req_product_outputs",
+      "status": "contracted"
+    },
+    {
+      "acceptance_criteria": [
+        "问题池覆盖品牌心智、高转化、风险防御。",
+        "AI Brand Score 可解释。"
+      ],
+      "evidence_required": [
+        "query_plan",
+        "sampling_protocol",
+        "brand_score_breakdown"
+      ],
+      "feature_ids": [
+        "query_strategy",
+        "brand_score_engine"
+      ],
+      "metric_ids": [
+        "query_priority",
+        "ai_brand_score"
+      ],
+      "name": "品效合一问题权重和 AI Brand Score",
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "requirement_id": "req_query_strategy_and_brand_score",
+      "status": "contracted"
+    },
+    {
+      "acceptance_criteria": [
+        "区分 selection/support/absorption。",
+        "输出平台信源缺口但不声称破解算法。"
+      ],
+      "evidence_required": [
+        "platform_preference_observation",
+        "citation",
+        "claim_match"
+      ],
+      "feature_ids": [
+        "platform_preference_learning"
+      ],
+      "metric_ids": [
+        "platform_preference_score"
+      ],
+      "name": "平台引用偏好学习",
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift"
+      ],
+      "requirement_id": "req_platform_preference_learning",
+      "status": "contracted"
+    },
+    {
+      "acceptance_criteria": [
+        "动作不能是泛建议。",
+        "内容不能以数量为目标。",
+        "执行包必须可复测、可审批、可审计。"
+      ],
+      "evidence_required": [
+        "content_artifact",
+        "execution_plan",
+        "action_queue",
+        "approval_record",
+        "audit_log"
+      ],
+      "feature_ids": [
+        "action_catalog",
+        "content_methodology",
+        "execution_planner"
+      ],
+      "metric_ids": [
+        "action_priority",
+        "citation_readiness"
+      ],
+      "name": "细颗粒动作、内容方法论和托管执行包",
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "requirement_id": "req_managed_execution_depth",
+      "status": "contracted"
+    },
+    {
+      "acceptance_criteria": [
+        "自动列出方案能力缺口。",
+        "不会把外部依赖误报为本地完成。"
+      ],
+      "evidence_required": [
+        "drift_report"
+      ],
+      "feature_ids": [
+        "drift_monitor"
+      ],
+      "metric_ids": [
+        "plan_coverage"
+      ],
+      "name": "最终方案覆盖审计和漂移报告",
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "requirement_id": "req_plan_drift_monitor",
+      "status": "contracted"
+    },
+    {
+      "acceptance_criteria": [
+        "自检机制自身必须有 feature contract。",
+        "drift monitor 必须能发现未覆盖方案能力。"
+      ],
+      "evidence_required": [
+        "drift_report"
+      ],
+      "feature_ids": [
+        "governance_harness",
+        "drift_monitor"
+      ],
+      "metric_ids": [
+        "plan_coverage"
+      ],
+      "name": "Governance Harness 自身纳入监督",
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "requirement_id": "req_governance_harness_self_coverage",
+      "status": "contracted"
+    },
+    {
+      "acceptance_criteria": [
+        "客户提供材料、内部动作、交付产出、证据要求和退出门槛必须结构化。",
+        "SOP 必须覆盖 intake、问题池、Day 0 baseline、诊断、动作执行、Day 7/14/30 复测和学习闭环。"
+      ],
+      "evidence_required": [
+        "sop_step",
+        "intake_response",
+        "execution_plan"
+      ],
+      "feature_ids": [
+        "customer_project_sop",
+        "customer_intake",
+        "execution_planner"
+      ],
+      "metric_ids": [
+        "plan_coverage"
+      ],
+      "name": "客户项目交付 SOP 固化",
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "requirement_id": "req_customer_project_sop",
+      "status": "contracted"
+    },
+    {
+      "acceptance_criteria": [
+        "必须明确 AI 入口采样、搜索数据、公开网页、客户一方数据和人工采样五类通道。",
+        "AI 自报来源只能作为线索，不能单独作为确定性诊断证据。",
+        "必须输出员工需要准备的账号、手机号、API key、客户权限、发布权限和执行团队清单。",
+        "每个采样结论必须能回到来源等级、采集方式、哈希或引用证据。"
+      ],
+      "evidence_required": [
+        "source_observation",
+        "collection_artifact",
+        "self_reported_source_lead",
+        "collector_requirement",
+        "sampling_run",
+        "raw_answer"
+      ],
+      "feature_ids": [
+        "sampling_intelligence",
+        "source_reliability",
+        "ai_source_interrogation",
+        "provider_adapter_layer",
+        "sampling_orchestrator"
+      ],
+      "metric_ids": [
+        "source_reliability",
+        "plan_coverage"
+      ],
+      "name": "稳定采样情报系统",
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "requirement_id": "req_sampling_intelligence_sources",
+      "status": "contracted"
+    },
+    {
+      "acceptance_criteria": [
+        "必须区分免费候选发现和可靠排名证据。",
+        "必须说明 Common Crawl、SearXNG、官网抓取、Search Console、Bing Webmaster、GA4、日志和 feed 的适用边界。",
+        "免费源不足以支持 live SERP 确定性 claims 时必须升级或降级归因。"
+      ],
+      "evidence_required": [
+        "public_data_source",
+        "collection_artifact",
+        "source_observation"
+      ],
+      "feature_ids": [
+        "free_public_data_sources",
+        "sampling_intelligence",
+        "source_reliability"
+      ],
+      "metric_ids": [
+        "source_reliability",
+        "plan_coverage"
+      ],
+      "name": "免费/公开数据源策略",
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "requirement_id": "req_free_public_data_sources",
+      "status": "contracted"
+    },
+    {
+      "acceptance_criteria": [
+        "必须覆盖官网/CMS、Search Console、Bing Webmaster、GA4、服务器日志、商品 feed。",
+        "无权限时必须输出 fallback 和置信度降级。",
+        "所有客户数据必须 workspace/project scoped。"
+      ],
+      "evidence_required": [
+        "customer_connector",
+        "collector_requirement",
+        "source_observation",
+        "bot_log",
+        "crawl_result",
+        "schema_check"
+      ],
+      "feature_ids": [
+        "customer_connectors",
+        "sampling_intelligence",
+        "source_reliability"
+      ],
+      "metric_ids": [
+        "connector_readiness",
+        "source_reliability"
+      ],
+      "name": "客户一方连接器闭环验证",
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "requirement_id": "req_customer_connector_closed_loop",
+      "status": "contracted"
+    },
+    {
+      "acceptance_criteria": [
+        "必须覆盖 ChatGPT、豆包、Kimi、元宝、DeepSeek、Perplexity、Gemini。",
+        "每次采样必须记录账号、地区、模型、语言、模式、时间和证据。",
+        "API、UI、搜索、人工采样不能混算。"
+      ],
+      "evidence_required": [
+        "ai_entry_account",
+        "manual_capture_sop",
+        "sampling_run",
+        "raw_answer",
+        "capture_artifact"
+      ],
+      "feature_ids": [
+        "ai_entry_access",
+        "sampling_intelligence",
+        "provider_adapter_layer"
+      ],
+      "metric_ids": [
+        "connector_readiness",
+        "source_reliability"
+      ],
+      "name": "真实 AI 入口账号/API/人工采样接入",
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "requirement_id": "req_ai_entry_access",
+      "status": "contracted"
+    },
+    {
+      "acceptance_criteria": [
+        "必须实现用户登录、租户隔离、密钥引用、任务队列、定时复测、采样资产、审计、RBAC、计费。",
+        "API key 不能明文存储。",
+        "外部 KMS、支付、对象存储、worker 未配置时必须标记为 partial。"
+      ],
+      "evidence_required": [
+        "auth_session",
+        "secret_record",
+        "scheduled_job",
+        "capture_artifact",
+        "audit_log",
+        "billing_account"
+      ],
+      "feature_ids": [
+        "production_saas_infrastructure",
+        "saas_repository",
+        "saas_web_console"
+      ],
+      "metric_ids": [
+        "production_readiness",
+        "plan_coverage"
+      ],
+      "name": "生产级 SaaS 工程底座",
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "requirement_id": "req_production_saas_infrastructure",
+      "status": "contracted"
+    },
+    {
+      "acceptance_criteria": [
+        "必须跑 100 轮，每 5 轮一组，共 20 组。",
+        "每组必须产出问题计数、通过率、北极星指标、复盘动作和下一组参数优化。",
+        "必须把仿真结果与产品方案/governance/drift monitor 对齐。",
+        "模拟数据不能伪装成真实平台商业结果。"
+      ],
+      "evidence_required": [
+        "simulation_round",
+        "simulation_group_review",
+        "simulation_retrospective",
+        "simulated_customer_profile",
+        "drift_report"
+      ],
+      "feature_ids": [
+        "simulation_harness_100_rounds",
+        "sampling_intelligence",
+        "customer_connectors",
+        "ai_entry_access",
+        "production_saas_infrastructure",
+        "governance_harness"
+      ],
+      "metric_ids": [
+        "simulation_pass_rate",
+        "plan_coverage",
+        "production_readiness",
+        "connector_readiness"
+      ],
+      "name": "100 轮模拟用户/监督/评审/复盘机制",
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "requirement_id": "req_simulation_harness_100_rounds",
+      "status": "contracted"
+    },
+    {
+      "acceptance_criteria": [
+        "必须默认生成并执行 300 条指定工程验证任务。",
+        "必须覆盖功能闭环、API/页面跳转、压力测试、权威 benchmark 映射和 GEO 开源项目源码对比。",
+        "必须输出 JSON 和 Markdown 报告，报告中包含每组复盘和查漏建议。",
+        "模拟、源码扫描和 benchmark 对齐不能伪装成真实平台排序提升。"
+      ],
+      "evidence_required": [
+        "validation_task",
+        "benchmark_reference",
+        "open_source_comparison",
+        "stress_result",
+        "drift_report"
+      ],
+      "feature_ids": [
+        "engineering_validation_300_tasks",
+        "simulation_harness_100_rounds",
+        "governance_harness"
+      ],
+      "metric_ids": [
+        "engineering_validation_pass_rate",
+        "simulation_pass_rate",
+        "plan_coverage"
+      ],
+      "name": "300 条工程化验收、压力测试、benchmark 对齐和开源源码对比",
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "requirement_id": "req_engineering_validation_300_tasks",
+      "status": "contracted"
+    },
+    {
+      "acceptance_criteria": [
+        "必须支持默认 1000 轮，分 10 批，每批 100 轮。",
+        "每批必须同时产出 100 轮仿真复盘和工程验证任务结果。",
+        "每批结束后必须把 optimizer state 传到下一批，形成迭代优化而不是十次孤立测试。",
+        "必须区分代码工程问题和外部/运营阻塞，不把缺真实账号误判为代码 bug。"
+      ],
+      "evidence_required": [
+        "stress_campaign_report",
+        "iteration_batch_review",
+        "iteration_optimization",
+        "validation_task",
+        "simulation_round",
+        "drift_report"
+      ],
+      "feature_ids": [
+        "iteration_stress_1000_rounds",
+        "simulation_harness_100_rounds",
+        "engineering_validation_300_tasks",
+        "governance_harness"
+      ],
+      "metric_ids": [
+        "iteration_stress_pass_rate",
+        "engineering_validation_pass_rate",
+        "simulation_pass_rate",
+        "plan_coverage"
+      ],
+      "name": "1000 轮分十批迭代压力验收",
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "requirement_id": "req_iteration_stress_1000_rounds",
+      "status": "contracted"
+    },
+    {
+      "acceptance_criteria": [
+        "早期可用 GPT CLI、免费/公开页面、网页/App 采样和人工兜底跑通链路。",
+        "网页/App 真实采样必须能保留 answer、显性引用、账号/地区/模型信息、截图路径或页面快照路径。",
+        "没有 GPT CLI、搜索 API 或真实账号时必须降级为 partial/fallback，不能伪造平台结果。",
+        "每个早期免费通道必须标明后期可替换的生产级采集方式。"
+      ],
+      "evidence_required": [
+        "research_artifact",
+        "web_app_capture",
+        "page_snapshot",
+        "capture_artifact",
+        "raw_answer",
+        "collection_artifact"
+      ],
+      "feature_ids": [
+        "research_collector_free_first",
+        "sampling_intelligence",
+        "ai_entry_access"
+      ],
+      "metric_ids": [
+        "research_collection_coverage",
+        "source_reliability",
+        "connector_readiness"
+      ],
+      "name": "GPT CLI + 免费搜索 + 网页/App 采样 + 人工兜底采样情报",
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "requirement_id": "req_research_collector_free_first",
+      "status": "contracted"
+    },
+    {
+      "acceptance_criteria": [
+        "系统必须把动作计划变成可发布的 llms、schema、feed、FAQ、内容稿、第三方信源 brief 或修复包。",
+        "默认是 Human-in-the-loop，不是 Human-first；有权限且低风险的动作自动执行，必要审批、法务、外部发布和缺权限才找人。",
+        "每个修复动作必须绑定目标指标、失败原因、证据后验要求和复测时间。",
+        "不能只输出报告，必须输出可执行 artifact、审批请求和复测计划。"
+      ],
+      "evidence_required": [
+        "auto_execution_artifact",
+        "human_intervention_request",
+        "repair_execution_run",
+        "surface_asset",
+        "approval_record",
+        "audit_log"
+      ],
+      "feature_ids": [
+        "auto_execution_engine",
+        "action_catalog",
+        "ai_native_surface_builder",
+        "execution_planner"
+      ],
+      "metric_ids": [
+        "auto_execution_completion_rate",
+        "action_priority",
+        "plan_coverage"
+      ],
+      "name": "自动修信息环境执行引擎",
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "requirement_id": "req_auto_execution_engine",
+      "status": "contracted"
+    },
+    {
+      "acceptance_criteria": [
+        "真实品牌接入前必须能默认跑 500 轮预真实压力验收。",
+        "500 轮必须分批复盘、携带 optimizer state，并区分工程问题和外部/运营阻塞。",
+        "报告必须明确模拟验证边界，不能宣称真实 AI 排序提升。"
+      ],
+      "evidence_required": [
+        "pre_real_stress_report",
+        "iteration_batch_review",
+        "iteration_optimization",
+        "drift_report"
+      ],
+      "feature_ids": [
+        "pre_real_stress_500_rounds",
+        "iteration_stress_1000_rounds",
+        "governance_harness"
+      ],
+      "metric_ids": [
+        "pre_real_stress_pass_rate",
+        "iteration_stress_pass_rate",
+        "plan_coverage"
+      ],
+      "name": "500 轮预真实验证压力验收",
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "requirement_id": "req_pre_real_stress_500_rounds",
+      "status": "contracted"
+    },
+    {
+      "acceptance_criteria": [
+        "必须区分 Day 0 baseline 最低信息、托管执行闭环信息和 AI 采样入口。",
+        "缺真实账号、GPT CLI、免费搜索或人工兜底采样人时必须阻止真实验证。",
+        "资料够 Day 0 但不够执行闭环时必须标记 partial，而不是假装完整。"
+      ],
+      "evidence_required": [
+        "real_validation_payload",
+        "real_validation_readiness_report",
+        "intake_response",
+        "ai_entry_account"
+      ],
+      "feature_ids": [
+        "real_validation_readiness",
+        "customer_intake",
+        "ai_entry_access"
+      ],
+      "metric_ids": [
+        "real_validation_readiness",
+        "connector_readiness",
+        "research_collection_coverage"
+      ],
+      "name": "真实品牌信息接入前置校验",
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "requirement_id": "req_real_validation_readiness",
+      "status": "contracted"
+    },
+    {
+      "acceptance_criteria": [
+        "产品对外品牌统一为刺猬 / Hedgehog。",
+        "GEO 作为业务类别和方法论保留，不误删指标、论文和行业语义。"
+      ],
+      "evidence_required": [
+        "product_identity_config"
+      ],
+      "feature_ids": [
+        "product_identity_hedgehog"
+      ],
+      "metric_ids": [
+        "plan_coverage"
+      ],
+      "name": "产品品牌命名为刺猬 / Hedgehog",
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "requirement_id": "req_product_identity_hedgehog",
+      "status": "contracted"
+    },
+    {
+      "acceptance_criteria": [
+        "手机号、邮箱、账号、API secret、验证码、密码位置不得进入客户可见报告。",
+        "测试期允许本地读取原始材料，但输出 sanitized text 和 secret manifest。",
+        "生产期只存外部 KMS/env 引用、fingerprint 和 redacted preview。"
+      ],
+      "evidence_required": [
+        "sensitive_data_report",
+        "secret_manifest_record",
+        "secret_record",
+        "audit_log"
+      ],
+      "feature_ids": [
+        "sensitive_data_hygiene",
+        "production_saas_infrastructure"
+      ],
+      "metric_ids": [
+        "sensitive_data_leakage_risk",
+        "production_readiness"
+      ],
+      "name": "敏感信息脱敏和本地密钥清单",
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "requirement_id": "req_sensitive_data_hygiene",
+      "status": "contracted"
+    },
+    {
+      "acceptance_criteria": [
+        "必须把品牌排序作为主目标，核心产品只作为品牌证据节点加权。",
+        "必须把 AI 入口引用逻辑拆成可观测信号，并能解释动作为什么可能影响排序。",
+        "必须计算 Day 0/7/14/30 的 lift、归因等级和 speed-to-impact。",
+        "必须生成下一轮动作 backlog，支持持续迭代。"
+      ],
+      "evidence_required": [
+        "sampling_run",
+        "raw_answer",
+        "citation",
+        "competitor_comparison",
+        "retest_result"
+      ],
+      "feature_ids": [
+        "systematic_evaluation_loop",
+        "brand_score_engine",
+        "query_strategy",
+        "experiment_memory",
+        "action_weight_engine"
+      ],
+      "metric_ids": [
+        "recommendation_share",
+        "absolute_rank",
+        "narrative_quality",
+        "citation_score",
+        "black_box_explainability",
+        "speed_to_impact"
+      ],
+      "name": "系统评估、黑盒反推和提速迭代机制",
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "requirement_id": "req_systematic_evaluation_loop",
+      "status": "contracted"
+    },
+    {
+      "requirement_id": "req_blackbox_live_boost_closed_loop",
+      "name": "黑盒探测到真实修复闭环",
+      "north_star_link": [
+        "ai_recommendation_share_lift",
+        "absolute_ai_rank_lift",
+        "ai_narrative_quality_guardrail"
+      ],
+      "feature_ids": [
+        "blackbox_probe",
+        "ai_entry_adoption",
+        "live_boost_package",
+        "experiment_memory",
+        "action_weight_engine"
+      ],
+      "metric_ids": [
+        "recommendation_share",
+        "absolute_rank",
+        "black_box_explainability",
+        "speed_to_impact",
+        "action_priority"
+      ],
+      "evidence_required": [
+        "raw_answer",
+        "sampling_run",
+        "self_reported_source_lead",
+        "auto_execution_artifact",
+        "retest_result"
+      ],
+      "acceptance_criteria": [
+        "同一问题必须支持 30/100/300+ 轮分层采样和定期复测。",
+        "入口采纳逻辑必须以分布、引用、追问线索和复测结果共同推断。",
+        "动作包必须能进入发布、发布后可见性验证、复测归因和策略记忆库。"
+      ],
+      "status": "contracted"
+    }
+  ],
+  "review_gates": [
+    {
+      "failure_rule": "No north-star link, no core development.",
+      "gate_id": "north_star_alignment",
+      "name": "North-star alignment",
+      "questions": [
+        "Which north-star metric does this feature support?",
+        "Does it improve recommendation, rank, or narrative quality?"
+      ]
+    },
+    {
+      "failure_rule": "No registry trace, no acceptance.",
+      "gate_id": "plan_traceability",
+      "name": "Plan traceability",
+      "questions": [
+        "Which product-plan capability does this implement?",
+        "Is it present in the traceability registry?"
+      ]
+    },
+    {
+      "failure_rule": "No EvidenceBundle, no deterministic conclusion.",
+      "gate_id": "evidence_integrity",
+      "name": "Evidence integrity",
+      "questions": [
+        "Does every deterministic output have evidence?",
+        "Can the user inspect raw evidence?"
+      ]
+    },
+    {
+      "failure_rule": "No MetricContract, no dashboard or report metric.",
+      "gate_id": "metric_explainability",
+      "name": "Metric explainability",
+      "questions": [
+        "Does every score have a formula?",
+        "Are variables and data sources versioned?"
+      ]
+    },
+    {
+      "failure_rule": "No replayable test, no done status.",
+      "gate_id": "test_coverage",
+      "name": "Test coverage",
+      "questions": [
+        "Are parser, scoring, boundary, and negative cases covered?",
+        "Can samples be replayed?"
+      ]
+    },
+    {
+      "failure_rule": "Overclaiming or causal language without attribution blocks release.",
+      "gate_id": "customer_language_safety",
+      "name": "Customer language safety",
+      "questions": [
+        "Does the output overclaim causality?",
+        "Does it promise guaranteed ranking?"
+      ]
+    }
+  ],
+  "version": "2026-05-13-release"
+}

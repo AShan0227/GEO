@@ -1,4 +1,4 @@
-# KK · 5 分钟让 AI 看见你
+# KK · 5 分钟改善 AI 可读信息环境
 
 > 开源 GEO 工具 · 给小品牌、个人创作者、独立开发者
 > Open source GEO toolkit for the rest of us
@@ -15,13 +15,13 @@
 
 ### 是什么
 
-KK 是一个 [Claude Code](https://claude.com/claude-code) skill，帮**小品牌、个人创作者、独立开发者** 5 分钟内让 AI（ChatGPT、Perplexity、Claude、Gemini、豆包、元宝、Kimi 等）能"看见你"。
+KK 是一个 [Claude Code](https://claude.com/claude-code) skill，帮**小品牌、个人创作者、独立开发者** 5 分钟内改善 AI（ChatGPT、Perplexity、Claude、Gemini、豆包、元宝、Kimi 等）可抓取、可理解、可引用的信息环境。
 
 不是给企业的复杂 SaaS，是给所有人的简单工具。
 
 **核心定位**：
-- ✅ 5 分钟基础部署（Phase 0）→ 让 AI 至少能找到你
-- ✅ 完整 5 阶段流程（Phase 1-5）→ 系统化提升 AI 推荐排名
+- ✅ 5 分钟基础部署（Phase 0）→ 补齐 AI 可读基础资产
+- ✅ 完整 5 阶段流程（Phase 1-5）→ 系统化监测和优化 AI 推荐可见度
 - ✅ 中文 + 英文双语（覆盖国内 7 + 海外 5 个 AI）
 - ✅ 开源 + 免费 MIT 协议
 
@@ -90,7 +90,7 @@ KK 不限品类。任何想被 AI 推荐的品牌/内容创作者都能用：
 
 - ✅ **V1.3（当前）**：完整顾问能力 + 多品牌实证 + V2 开发框架
   - 5 阶段流程：诊断 / 部署 / 投放 / 合规 / 自动化预览
-  - OpenAI Commerce Feed (ChatGPT Shopping 直通)
+  - OpenAI Commerce Feed 模板（需平台审核，不保证收录或展示）
   - 12 个 AI 平台采集机制详细汇总（含国内 7 个）
   - 4 个真实品牌 Day 0 baseline / 初测案例（KK / 火火兔 / if 果酒 / 普渡机器人）
   - 14 个 GEO 竞品深度情报（Profound / PallasAI / AthenaHQ / Bluefish 等）
@@ -171,7 +171,7 @@ KK 由 [GEO Lab] 团队开源维护。我们做电商服务，KK 是我们送给
 
 ### What is KK
 
-KK is a [Claude Code](https://claude.com/claude-code) skill that helps brands get systematically recommended by AI assistants (ChatGPT, Perplexity, Claude, Gemini, Grok, Doubao, Yuanbao, Kimi, etc.).
+KK is a [Claude Code](https://claude.com/claude-code) skill that helps brands build auditable, AI-readable information assets and monitor recommendation visibility across AI assistants (ChatGPT, Perplexity, Claude, Gemini, Grok, Doubao, Yuanbao, Kimi, etc.).
 
 Not another audit-and-score tool. KK actually **does the work**.
 

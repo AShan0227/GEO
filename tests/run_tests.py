@@ -11,6 +11,7 @@ see tests/scenarios.md and the post-deployment verification protocol.
 import json
 import csv
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -19,6 +20,7 @@ DEPLOY = REPO_ROOT / "templates" / "deploy"
 CONTENT = REPO_ROOT / "templates" / "content"
 KNOWLEDGE = REPO_ROOT / "knowledge"
 WORKFLOWS = REPO_ROOT / "workflows"
+GOVERNANCE = REPO_ROOT / "governance"
 
 passed = 0
 failed = 0
@@ -289,6 +291,46 @@ def test_strategy_doc():
     check("STRATEGY.md exists", (REPO_ROOT / "STRATEGY.md").exists())
 
 
+def test_governance_harness():
+    """Product governance contracts must be complete and traceable."""
+    print("\n=== Product Governance Harness ===")
+
+    registry = GOVERNANCE / "registry.json"
+    checker = GOVERNANCE / "check_governance.py"
+    readme = GOVERNANCE / "README.md"
+
+    check("governance/README.md exists", readme.exists())
+    check("governance/registry.json exists", registry.exists())
+    check("governance/check_governance.py exists", checker.exists())
+
+    if registry.exists() and checker.exists():
+        result = subprocess.run(
+            [sys.executable, str(checker), "--registry", str(registry), "--json"],
+            cwd=REPO_ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        passed_governance = result.returncode == 0
+        check("governance harness passes", passed_governance,
+              result.stderr.strip() or result.stdout.strip())
+
+
+def test_core_unit_tests():
+    """Core GEO modules must pass offline unit tests."""
+    print("\n=== Core GEO Unit Tests ===")
+
+    result = subprocess.run(
+        [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-p", "test_*.py"],
+        cwd=REPO_ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    output = (result.stdout + "\n" + result.stderr).strip()
+    check("geo_core unit tests pass", result.returncode == 0, output)
+
+
 def test_v2_development():
     """V2 development specs must exist."""
     print("\n=== V2 Development ===")
@@ -354,6 +396,8 @@ def main():
     test_automation_matrix()
     test_v2_development()
     test_strategy_doc()
+    test_governance_harness()
+    test_core_unit_tests()
 
     print("\n" + "=" * 60)
     print(f"PASSED: {passed}")
